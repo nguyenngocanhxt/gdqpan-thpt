@@ -780,6 +780,22 @@ footer{font-size:14px}
 @media (max-width:720px){ #task .toolbar{grid-template-columns:minmax(0,1fr)} }
 .nop-flow .fl small{font-size:14px} .nop-flow .fl b{font-size:15.5px}
 #so .seg{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%} #so .hp-top b{font-size:16px}
+/* thanh menu giống trang GDQP-AN (24/12/2026) */
+@media (min-width:721px){
+ .nav{background:#3d5230;border-bottom:3px solid #c9a13b;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+ .nav button{min-height:50px;padding:0 16px;font-size:14px;letter-spacing:.02em;color:#f3f5ee}
+ .nav button:hover{background:#2a3a20}
+ .nav button[data-v="home"]{background:#2a3a20}
+ .nav button[aria-current="page"]{background:#2a3a20;color:#fff;box-shadow:inset 0 -3px 0 #e3c36a}
+}
+@media (min-width:721px) and (max-width:1100px){ .nav button{padding:0 12px;font-size:13px} }
+@media (min-width:721px) and (max-width:880px){ .nav button{padding:0 9px;font-size:12px} }
+@media (max-width:720px){
+ .nav{background:#16220f;border-top:3px solid #c9a13b;box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+ .nav button{padding:8px 0 7px;color:#c9d2bd}
+ .nav button[aria-current="page"]{background:#2f4426;color:#f3d27a}
+ .nav button[aria-current="page"] i{color:#f3d27a}
+}
 </style>
 </head>
 <body>
