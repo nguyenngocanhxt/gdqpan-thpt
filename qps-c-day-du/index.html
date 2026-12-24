@@ -1389,8 +1389,9 @@ function renderHonor(){
 document.addEventListener("click",e=>{ const b=e.target.closest(".hp-mo"); if(b){ const mo=b.previousElementSibling.classList.toggle("gon"); b.textContent=mo?"Đọc cả nhận xét":"Thu gọn"; b.setAttribute("aria-expanded",!mo); } });
 
 function groups(){
-  const set=new Set([...(D?D.ds:[]),...(D?D.lop.map(x=>x.lop):[])]);
-  for(const k of KHOI) for(let i=1;i<=SO_LOP;i++) set.add(k+"A"+i);   // mỗi khối luôn đủ 12 lớp
+  const coDs=!!(D&&D.ds&&D.ds.length);   // 24/12/2026: có danh sách lớp (dslop) thì chỉ hiện đúng các lớp đó
+  const set=new Set(coDs?D.ds:[...(D?D.lop.map(x=>x.lop):[])]);
+  if(!coDs) for(const k of KHOI) for(let i=1;i<=SO_LOP;i++) set.add(k+"A"+i);
   const g={}; for(const k of KHOI) g["k"+k]=[];
   for(const c of set){ const k=String(c).slice(0,2); if(g["k"+k]) g["k"+k].push(c); }
   for(const k in g) g[k].sort((a,b)=>(parseInt(a.split("A")[1])||0)-(parseInt(b.split("A")[1])||0));
@@ -1457,13 +1458,23 @@ async function load(){
       }
     } else if(window.DEMO_CSV){ text=window.DEMO_CSV; }
     else { $("banner").innerHTML='<div class="banner">Trang chưa được nối với Google Sheets. Thầy dán link CSV vào dòng <b>CSV_URL</b> trong file.</div>'; return; }
-    D=build(parseCSV(text)); store.set("gdqp_cache",text); $("banner").innerHTML="";
+    D=build(parseCSV(text)); applyKhoi(); store.set("gdqp_cache",text); $("banner").innerHTML="";
   }catch(e){
     const c=store.get("gdqp_cache");
-    if(c){ D=build(parseCSV(c)); $("banner").innerHTML='<div class="banner">Không tải được dữ liệu mới, đang hiện bản đã lưu trên máy em.</div>'; }
+    if(c){ D=build(parseCSV(c)); applyKhoi(); $("banner").innerHTML='<div class="banner">Không tải được dữ liệu mới, đang hiện bản đã lưu trên máy em.</div>'; }
     else { $("banner").innerHTML='<div class="banner">Chưa tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang.</div>'; return; }
   }
   render();
+}
+
+function applyKhoi(){
+  const ks=[...new Set((D&&D.ds||[]).map(c=>String(c).slice(0,2)))].filter(k=>/^1[0-2]$/.test(k)).sort();
+  if(!ks.length) return;
+  KHOI.length=0; KHOI.push(...ks);
+  D.nv=D.nv.filter(n=>KHOI.includes(String(n.khoi)));
+  document.querySelectorAll("[data-pk],[data-tk],#lkSeg [data-k]").forEach(b=>{ const v=b.dataset.pk||b.dataset.tk||b.dataset.k; b.hidden=!KHOI.includes(String(v)); });
+  if(lk!=null&&!KHOI.includes(String(lk))) lk=+KHOI[0];
+  if(!KHOI.includes(String(khoiOf(cls)))) cls=D.ds.includes("11A1")?"11A1":D.ds[0];
 }
 
 function pickClass(c){ pkOpen=false; cls=c; selWeek=null; repWeek=null; store.set("gdqp_lop",c); history.replaceState(null,"","#"+c); render(); }
