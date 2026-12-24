@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhận diện deepfake, giữ an toàn thông tin</title>
+<meta name="claude:search" content="Infographic cho học sinh lớp 10 môn Giáo dục quốc phòng và an ninh, Bài 6: một số hiểu biết về an ninh mạng theo SGK tr. 31 – 35 và Luật An ninh mạng 2025. Dấu hiệu nhận biết video, cuộc gọi giả mạo deepfake và cách xác minh, những thông tin không nhập vào chatbot AI và mạng xã hội, mật khẩu mạnh, xác thực hai lớp, nhóm hành vi bị nghiêm cấm trên không gian mạng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1e6,#141a12);--card:light-dark(#ffffff,#1d2519);--ink:light-dark(#1c2418,#ecf0e4);
+--mute:light-dark(#5a6452,#a9b39d);--line:light-dark(#dcd6c2,#34402d);
+--olive:light-dark(#2f4a22,#9cc27a);--deep:#22361a;--sand:light-dark(#e9e2c9,#2a3323);
+--red:light-dark(#c62828,#ff6b5e);--gold:#f2c14e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding:0 14px 40px}
+header{background:var(--deep);color:#f4f1e6;padding:22px 18px 0;border-radius:0 0 22px 22px;margin:0 -14px}
+header .sch{font-size:13px;color:#d9e6c8}
+h1{font-size:clamp(28px,7vw,44px);line-height:1.06;margin:6px 0 8px;font-weight:800;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+header .sub{font-size:15px;color:#d9e6c8;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags span{background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:3px 10px;font-size:13px}
+.hero{background:#3e5c2c;border-radius:16px 16px 0 0;padding:10px 8px 4px}
+.hero svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:#e6efd9;text-align:center;padding:4px 6px 12px}
+h2{font-size:24px;line-height:1.15;margin:30px 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--olive);border-radius:14px;padding:12px}
+.tile h3{display:flex;gap:8px;align-items:center}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--olive);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.use{background:var(--sand);border-radius:10px;padding:6px 10px;font-size:15px;margin:6px 0}
+.note{color:var(--red);font-weight:700}
+ul,ol{margin:4px 0;padding-left:20px}li{margin:3px 0}
+.bars div{display:grid;grid-template-columns:minmax(7em,38%) minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.bars i{display:block;height:22px;border-radius:6px;background:var(--olive);color:var(--bg);font-style:normal;font-size:13px;font-weight:700;padding:1px 8px;white-space:nowrap}
+.bars i.r{background:var(--red);color:#fff}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:var(--card);border:2px solid var(--olive);border-radius:10px;padding:4px 9px;font-weight:700;font-size:15px}
+.flow b{color:var(--red)}
+.flow span.end{background:var(--red);border-color:var(--red);color:#fff}
+.warn{background:light-dark(#fff3f1,#3a1e1b);border:1px solid var(--red);border-radius:12px;padding:10px 12px;margin:10px 0}
+.warn b{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{background:var(--deep);color:#fff;font-size:14px}
+td:first-child{font-weight:700;color:var(--olive)}
+.memo{background:var(--deep);color:#f4f1e6;border-radius:16px;padding:16px;margin:16px 0}
+.memo .big{font-size:clamp(20px,5.4vw,28px);font-weight:800;line-height:1.2;color:var(--gold)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+summary{cursor:pointer;padding:12px 14px;min-height:44px;font-weight:700}
+details div{padding:0 14px 12px}
+footer{font-size:13px;color:var(--mute);margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:600px){table{font-size:13px}}
+</style><style id="ve-lai">
+.vl-bar{position:sticky;top:0;z-index:50;background:#1b2913;border-bottom:2px solid #c9a13b;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.vl-bar a,.vl-cuoi a{display:inline-flex;align-items:center;gap:8px;color:#f3d27a;font-weight:700;font-size:15px;text-decoration:none;padding:6px 12px 6px 8px;border-radius:999px;border:1.5px solid rgba(243,210,122,.55);background:rgba(243,210,122,.08)}
+.vl-bar a:active,.vl-cuoi a:active{background:rgba(243,210,122,.2)}
+.vl-bar svg,.vl-cuoi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vl-cuoi{text-align:center;padding:22px 16px calc(28px + env(safe-area-inset-bottom));font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.vl-cuoi a{background:#1b2913;border-color:#c9a13b;padding:12px 22px;font-size:16px}
+@media print{.vl-bar,.vl-cuoi{display:none}}
+</style></head><body><div class="vl-bar"><a href="../../" data-ve><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Về trang Chuẩn bị bài</a></div><div class="wrap">
+<!--title:Nhận diện deepfake, giữ an toàn thông tin-->
+<!--search:Infographic cho học sinh lớp 10 môn Giáo dục quốc phòng và an ninh, Bài 6: một số hiểu biết về an ninh mạng theo SGK tr. 31 – 35 và Luật An ninh mạng 2025. Dấu hiệu nhận biết video, cuộc gọi giả mạo deepfake và cách xác minh, những thông tin không nhập vào chatbot AI và mạng xã hội, mật khẩu mạnh, xác thực hai lớp, nhóm hành vi bị nghiêm cấm trên không gian mạng.-->
+<header><div class="sch">GDQP&amp;AN 10 · Bài 6 · Tuần 23 – 24</div>
+<h1>Thấy lạ: <em>dừng lại, gọi lại số quen</em></h1>
+<div class="sub">Một số hiểu biết về an ninh mạng (SGK tr. 31 – 35; Luật An ninh mạng số 116/2025/QH15). Nhận diện cuộc gọi giả mạo, bảo vệ thông tin cá nhân.</div>
+<div class="tags"><span>Deepfake</span><span>Thông tin cá nhân</span><span>Mật khẩu mạnh</span><span>Xác thực hai lớp</span><span>Hành vi bị cấm</span></div>
+<div class="hero"><svg viewBox="0 0 720 260" role="img" aria-label="Điện thoại đang gọi video với các dấu hiệu bất thường được đánh dấu">
+<g font-family="Be Vietnam Pro,Arial" font-size="15" fill="#f4f1e6">
+<rect x="260" y="14" width="200" height="236" rx="26" fill="#14200f" stroke="#cfe0b8" stroke-width="3"/>
+<rect x="274" y="40" width="172" height="150" rx="10" fill="#5b7a48"/>
+<circle cx="360" cy="100" r="34" fill="#e8c9a6"/><rect x="318" y="134" width="84" height="56" rx="20" fill="#2f4a22"/>
+<path d="M344 112 q16 10 32 0" stroke="#7a3b2a" stroke-width="4" fill="none"/>
+<circle cx="347" cy="94" r="4" fill="#222"/><circle cx="373" cy="94" r="4" fill="#222"/>
+<rect x="290" y="205" width="60" height="30" rx="15" fill="#c62828"/><rect x="370" y="205" width="60" height="30" rx="15" fill="#2e7d32"/>
+<text x="320" y="225" text-anchor="middle" font-size="13">Tắt</text><text x="400" y="225" text-anchor="middle" font-size="13">Nghe</text>
+<g fill="#f2c14e" font-weight="700"><circle cx="230" cy="70" r="14"/><circle cx="230" cy="130" r="14"/><circle cx="490" cy="70" r="14"/><circle cx="490" cy="130" r="14"/></g>
+<g fill="#22361a" font-weight="800" text-anchor="middle" font-size="14"><text x="230" y="75">1</text><text x="230" y="135">2</text><text x="490" y="75">3</text><text x="490" y="135">4</text></g>
+<g stroke="#f2c14e" stroke-width="2"><line x1="244" y1="70" x2="330" y2="80"/><line x1="244" y1="130" x2="345" y2="112"/><line x1="476" y1="70" x2="440" y2="60"/><line x1="476" y1="130" x2="420" y2="150"/></g>
+<text x="210" y="75" text-anchor="end">Viền mặt nhoè</text><text x="210" y="135" text-anchor="end">Miệng lệch tiếng</text>
+<text x="510" y="75">Hình giật, gọi rất ngắn</text><text x="510" y="135">“Chuyển tiền gấp”</text>
+</g></svg></div>
+<div class="cap">Hình và giọng có thể giả rất giống. Yêu cầu chuyển tiền, gửi mã OTP là dấu hiệu báo động dù hình giống thật.</div>
+</header>
+
+<h2>Dấu hiệu video, cuộc gọi giả mạo</h2>
+<div class="grid">
+<div class="tile"><h3><span class="n">1</span>Hình ảnh</h3><p>Khuôn mặt mờ, nhoè ở viền tóc, cằm; ít chớp mắt, cử động cứng; ánh sáng, bóng đổ không tự nhiên; cố để mạng chập chờn.</p></div>
+<div class="tile"><h3><span class="n">2</span>Âm thanh</h3><p>Khẩu hình không khớp tiếng; giọng đều, thiếu cảm xúc, ngắt quãng; tạp âm lạ.</p></div>
+<div class="tile"><h3><span class="n">3</span>Nội dung</h3><p>Gấp gáp, đe doạ; mượn tiền, chuyển tiền; xin mã OTP; bảo cài ứng dụng, bấm đường link.</p></div>
+<div class="tile"><h3><span class="n">4</span>Cách liên lạc</h3><p>Tài khoản mới tạo, số lạ; gọi vài giây rồi tắt, chuyển sang nhắn tin.</p></div>
+</div>
+<div class="flow"><span>Tắt máy</span><b>→</b><span>Gọi lại số quen</span><b>→</b><span>Hỏi câu chỉ người thật biết</span><b>→</b><span>Hỏi người thân khác</span><b>→</b><span class="end">Không chuyển tiền</span></div>
+
+<h2>Đừng nhập vào chatbot AI, mạng xã hội</h2>
+<div class="card bars">
+<div><span>Mật khẩu, OTP, PIN</span><i class="r" style="width:100%">Không bao giờ</i></div>
+<div><span>Số định danh, ảnh căn cước</span><i class="r" style="width:95%">Không</i></div>
+<div><span>Số tài khoản, thẻ ngân hàng</span><i class="r" style="width:90%">Không</i></div>
+<div><span>Địa chỉ nhà, vị trí lúc này</span><i style="width:80%">Hạn chế tối đa</i></div>
+<div><span>Họ tên kèm trường, lớp</span><i style="width:70%">Không cần khi nhờ AI</i></div>
+<div><span>Ảnh riêng tư, ảnh người khác</span><i style="width:65%">Phải xin phép</i></div>
+<div><span>Hồ sơ sức khoẻ, lịch đi vắng</span><i style="width:60%">Giữ riêng</i></div>
+</div>
+
+<h2>Khoá cửa cho tài khoản</h2>
+<div class="grid g3">
+<div class="tile"><h3>Mật khẩu mạnh</h3><p>Ít nhất 12 kí tự: chữ hoa, chữ thường, số, kí tự đặc biệt. Không dùng ngày sinh, tên, số điện thoại.</p></div>
+<div class="tile"><h3>Xác thực hai lớp</h3><p>Bật cho email, mạng xã hội. Lộ mật khẩu, kẻ gian vẫn chưa vào được.</p></div>
+<div class="tile"><h3>Thói quen an toàn</h3><p>Cập nhật phần mềm; đăng xuất ở máy lạ; tránh wifi công cộng khi đăng nhập; không mở thư, link lạ.</p></div>
+</div>
+
+<h2>Hành vi bị nghiêm cấm trên không gian mạng</h2>
+<div class="card"><ul>
+<li>Đăng tải, phát tán thông tin sai sự thật, xuyên tạc, xúc phạm danh dự, nhân phẩm người khác.</li>
+<li>Tấn công mạng, khủng bố mạng, gián điệp mạng; phát tán mã độc, tin nhắn rác.</li>
+<li>Xâm nhập trái phép hệ thống, tài khoản của người khác.</li>
+<li>Tổ chức, lôi kéo, kích động chống Nhà nước; cản trở lực lượng bảo vệ an ninh mạng.</li></ul>
+<p class="note">Chia sẻ lại thông tin xúc phạm người khác cũng là vi phạm.</p></div>
+
+<div class="memo"><div class="big">Nghĩ trước khi đăng · kiểm chứng trước khi chia sẻ</div><p>Ảnh do AI tạo phải ghi rõ “ảnh do AI tạo”.</p></div>
+
+<h2>Tự kiểm tra</h2>
+<details><summary>“Mẹ” gọi video 5 giây rồi nhắn: “Chuyển gấp 5 triệu”. Em làm gì?</summary><div>Không chuyển. Gọi lại số điện thoại quen của mẹ hoặc hỏi người thân khác; báo bố mẹ, thầy cô; trình báo công an nếu bị lừa.</div></details>
+<details><summary>Bình đăng thông tin cá nhân của An lên mạng kèm lời chê bai. Ai vi phạm?</summary><div>Bình vi phạm (đăng thông tin cá nhân, xúc phạm danh dự, nhân phẩm người khác). Người chia sẻ lại cũng vi phạm.</div></details>
+
+<footer>Trường THPT Xuân Trường · Tổ GDTC – GDQP&AN · Theo SGK Giáo dục quốc phòng và an ninh. Tài liệu học tập, không thay thế hướng dẫn trực tiếp của giáo viên.</footer>
+</div><div class="vl-cuoi"><a href="../../" data-ve><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Xem xong, về trang Chuẩn bị bài</a></div><script>(function(){document.querySelectorAll('a[data-ve]').forEach(function(a){a.addEventListener('click',function(e){try{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin){e.preventDefault();history.back();}}catch(_){}});});})();</script></body></html>

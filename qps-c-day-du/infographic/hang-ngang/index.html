@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chỉ huy tiểu đội hàng ngang</title>
+<meta name="claude:search" content="Infographic cho học sinh lớp 10 môn Giáo dục quốc phòng và an ninh: thứ tự động tác chỉ huy đội hình tiểu đội 1 hàng ngang và 2 hàng ngang theo SGK. Có sơ đồ đội hình, khẩu lệnh dự lệnh và động lệnh, việc của tiểu đội trưởng và chiến sĩ ở từng bước, bảng so sánh và câu hỏi tự kiểm tra bấm để xem đáp án. Nền xanh quân phục, chữ đỏ cho động lệnh, xem tốt trên điện thoại.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bảng huấn luyện điều lệnh – rõ, dứt khoát, như hiệu lệnh trên thao trường
+   IDEA: tấm bảng sa bàn thao trường; mỗi bước là một hiệu lệnh
+   PICTURE: sơ đồ đội hình có đường di chuyển của tiểu đội trưởng (động)
+   COLOUR and TYPE: xanh quân phục + cát thao trường + đỏ động lệnh; Be Vietnam Pro
+   LAYOUT: một cột cho điện thoại, thẻ bước có hai vai Chỉ huy / Chiến sĩ */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1e6,#141a12);--card:light-dark(#ffffff,#1d2519);--ink:light-dark(#1c2418,#ecf0e4);
+--mute:light-dark(#5a6452,#a9b39d);--line:light-dark(#dcd6c2,#34402d);
+--olive:light-dark(#2f4a22,#9cc27a);--deep:#22361a;--sand:light-dark(#e9e2c9,#2a3323);
+--red:light-dark(#c62828,#ff6b5e);--gold:#f2c14e;--blue:light-dark(#1f4fa0,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+header.hero{background:var(--deep);color:#f4f1e6;padding:22px 18px 0;border-radius:0 0 22px 22px;margin:0 -14px}
+.hero .sch{font-size:13px;color:#d9e6c8;opacity:.9}
+.hero h1{font-size:clamp(26px,7vw,40px);line-height:1.08;margin:6px 0 8px;text-wrap:balance;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{font-size:14px;color:#d9e6c8;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags span{background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:3px 10px;font-size:13px}
+.ground{background:#3e5c2c;border-radius:16px 16px 0 0;padding:8px 6px 4px;position:relative}
+.ground svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:#e6efd9;text-align:center;padding:2px 6px 12px}
+h2{font-size:24px;line-height:1.15;margin:30px 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin:12px 0}
+.use{display:flex;flex-wrap:wrap;gap:6px}
+.use span{background:var(--sand);border-radius:8px;padding:4px 10px;font-size:14px}
+.legend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:14px}
+.legend div{background:var(--sand);border-radius:10px;padding:8px 10px}
+.dl{font-weight:500}.ddl{color:var(--red);font-weight:800}
+.cmd{display:inline-block;background:var(--sand);border-left:4px solid var(--red);border-radius:8px;padding:6px 10px;margin:4px 0;font-weight:500}
+.only{display:inline-block;font-size:12px;font-weight:700;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:2px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.road a{display:block;text-decoration:none;color:#fff;background:var(--deep);border-radius:12px;padding:10px 6px;text-align:center;min-height:44px;position:relative}
+.road a b{display:block;font-size:22px;color:var(--gold);line-height:1}
+.road a span{font-size:13px;font-weight:700}
+.road a small{display:block;font-size:12px;color:#cfdcbf;margin-top:2px}
+.step{border-top:6px solid var(--olive)}
+.shead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--olive);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px}
+.shead h3{margin:0;font-size:20px}
+.roles{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:8px}
+@media(min-width:620px){.roles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.role{border-radius:12px;padding:10px 12px;background:var(--sand)}
+.role h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.c{background:var(--red)}.dot.s{background:#fff;border:2px solid var(--ink)}
+ol.do{margin:0;padding-left:20px}ol.do li{margin:4px 0}
+.fig2{background:#3e5c2c;border-radius:12px;margin:10px 0 4px;padding:4px}
+.fig2 svg{display:block;width:100%;height:auto}
+.count{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.count span{background:var(--card);border:2px solid var(--olive);border-radius:10px;padding:4px 9px;font-weight:700;font-size:15px}
+.count span.end{background:var(--red);border-color:var(--red);color:#fff}
+.warn{background:light-dark(#fff3f1,#3a1e1b);border:1px solid var(--red);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+.warn b{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{background:var(--deep);color:#fff;font-size:14px}
+th:first-child{border-radius:10px 0 0 0}th:last-child{border-radius:0 10px 0 0}
+td:first-child{font-weight:700;color:var(--olive)}
+.same{color:var(--mute)}
+.memo{background:var(--deep);color:#f4f1e6;border-radius:16px;padding:16px;margin:14px 0}
+.memo .big{font-size:clamp(20px,5.6vw,28px);font-weight:800;line-height:1.2;color:var(--gold)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+summary{cursor:pointer;padding:12px 14px;min-height:44px;font-weight:700;list-style:none;display:flex;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"?";flex:none;width:24px;height:24px;border-radius:50%;background:var(--olive);color:var(--bg);display:grid;place-items:center;font-size:14px}
+details[open] summary::before{content:"✓";background:var(--red);color:#fff}
+details>div{padding:0 14px 12px 46px;color:var(--ink)}
+summary:focus-visible,.road a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.task{border:2px dashed var(--olive)}
+.foot{text-align:center;font-size:13px;color:var(--mute);margin-top:24px}
+.foot a{color:var(--olive)}
+@media(prefers-reduced-motion:reduce){.mv{display:none}}
+@media print{@page{size:A4;margin:10mm}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.memo,details,.road{break-inside:avoid}.mv{display:none}h2{break-after:avoid}}
+@media(max-width:380px){.road a span{font-size:12px}.road a small{display:none}}
+</style>
+<style id="ve-lai">
+.vl-bar{position:sticky;top:0;z-index:50;background:#1b2913;border-bottom:2px solid #c9a13b;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.vl-bar a,.vl-cuoi a{display:inline-flex;align-items:center;gap:8px;color:#f3d27a;font-weight:700;font-size:15px;text-decoration:none;padding:6px 12px 6px 8px;border-radius:999px;border:1.5px solid rgba(243,210,122,.55);background:rgba(243,210,122,.08)}
+.vl-bar a:active,.vl-cuoi a:active{background:rgba(243,210,122,.2)}
+.vl-bar svg,.vl-cuoi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vl-cuoi{text-align:center;padding:22px 16px calc(28px + env(safe-area-inset-bottom));font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.vl-cuoi a{background:#1b2913;border-color:#c9a13b;padding:12px 22px;font-size:16px}
+@media print{.vl-bar,.vl-cuoi{display:none}}
+</style></head>
+<body><div class="vl-bar"><a href="../../" data-ve><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Về trang Chuẩn bị bài</a></div>
+<div class="wrap">
+
+<header class="hero">
+ <div class="sch">GDQP&amp;AN 10 · Bài 10. Đội ngũ tiểu đội · Tuần 15</div>
+ <h1>Thứ tự động tác chỉ huy <em>đội hình tiểu đội hàng ngang</em></h1>
+ <div class="sub">Tóm tắt đúng theo SGK GDQP&amp;AN 10 (Kết nối tri thức với cuộc sống), tr. 60 – 62. Xem kĩ trước tiết học.</div>
+ <div class="tags"><span>1 hàng ngang: 4 bước</span><span>2 hàng ngang: không điểm số</span><span>Gián cách 70 cm</span></div>
+ <div class="ground">
+  <svg viewBox="0 0 360 250" role="img" aria-label="Sơ đồ đội hình tiểu đội 1 hàng ngang: tiểu đội trưởng đứng bên phải số 1 làm chuẩn, sau đó ra phía trước chính giữa đội hình cách 3 đến 5 bước">
+   <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2c14e"/></marker>
+    <marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+   </defs>
+   <line x1="180" y1="34" x2="180" y2="10" stroke="#fff" stroke-width="2" marker-end="url(#aw)" opacity=".8"/>
+   <text x="190" y="22" fill="#fff" font-size="11" opacity=".85">Phía trước</text>
+   <path id="p1" d="M322 192 L192 72" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+   <line x1="150" y1="62" x2="196" y2="62" stroke="#fff" stroke-dasharray="4 4" opacity=".6"/>
+   <line x1="20" y1="174" x2="300" y2="174" stroke="#fff" stroke-dasharray="4 4" opacity=".35"/>
+   <line x1="172" y1="80" x2="172" y2="168" stroke="#fff" stroke-width="1.5" marker-start="url(#aw)" marker-end="url(#aw)"/>
+   <rect x="112" y="112" width="54" height="20" rx="5" fill="#22361a"/>
+   <text x="139" y="126" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">3–5 bước</text>
+   <circle cx="172" cy="62" r="13" fill="#c62828" stroke="#fff" stroke-width="2"/>
+   <text x="172" y="66" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">TĐT</text>
+   <text x="210" y="50" fill="#f2c14e" font-size="11" font-weight="700">Vị trí đôn đốc, chỉ huy</text>
+   <g font-size="12" font-weight="700" text-anchor="middle">
+    <g fill="#fff" stroke="#22361a" stroke-width="2">
+     <circle cx="32" cy="192" r="13"/><circle cx="66" cy="192" r="13"/><circle cx="100" cy="192" r="13"/><circle cx="134" cy="192" r="13"/>
+     <circle cx="168" cy="192" r="13"/><circle cx="202" cy="192" r="13"/><circle cx="236" cy="192" r="13"/><circle cx="270" cy="192" r="13"/>
+    </g>
+    <g fill="#22361a"><text x="32" y="196">8</text><text x="66" y="196">7</text><text x="100" y="196">6</text><text x="134" y="196">5</text><text x="168" y="196">4</text><text x="202" y="196">3</text><text x="236" y="196">2</text><text x="270" y="196">1</text></g>
+   </g>
+   <circle cx="322" cy="192" r="13" fill="none" stroke="#ff8a80" stroke-width="2" stroke-dasharray="4 3"/>
+   <text x="322" y="196" fill="#ffcdc8" font-size="9" font-weight="700" text-anchor="middle">TĐT</text>
+   <text x="322" y="222" fill="#ffcdc8" font-size="10" text-anchor="middle">đứng làm</text>
+   <text x="322" y="234" fill="#ffcdc8" font-size="10" text-anchor="middle">chuẩn</text>
+   <circle class="mv" r="9" fill="#c62828" opacity=".9"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.25;.8;1" calcMode="linear"><mpath href="#p1"/></animateMotion></circle>
+   <line x1="236" y1="212" x2="270" y2="212" stroke="#f2c14e" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+   <text x="253" y="228" fill="#f2c14e" font-size="11" font-weight="700" text-anchor="middle">70 cm</text>
+   <text x="32" y="222" fill="#e6efd9" font-size="10" text-anchor="start">← bên trái</text>
+   <text x="150" y="240" fill="#e6efd9" font-size="10" text-anchor="middle">Chiến sĩ số 1 → 8 đứng bên trái TĐT, từ phải sang trái</text>
+  </svg>
+  <div class="cap">Hình theo SGK (Hình 10.1). Đỏ: tiểu đội trưởng (TĐT) · Trắng: chiến sĩ · Nét đứt vàng: đường di chuyển của TĐT.</div>
+ </div>
+</header>
+
+<h2>Trường hợp vận dụng</h2>
+<div class="card">
+ <p>Đội hình tiểu đội hàng ngang thường dùng khi:</p>
+ <div class="use"><span>Học tập</span><span>Hạ đạt mệnh lệnh</span><span>Sinh hoạt</span><span>Kiểm tra</span><span>Điểm nghiệm</span><span>Khám súng</span><span>Giá súng</span></div>
+</div>
+
+<h2>Đọc khẩu lệnh cho đúng</h2>
+<div class="legend">
+ <div><span class="dl">Tiểu đội 1, thành 1 hàng ngang</span><br><small>Dự lệnh: hô kéo dài, để cả tiểu đội chuẩn bị.</small></div>
+ <div><span class="ddl">TẬP HỢP</span><br><small>Động lệnh: hô to, dứt khoát. Nghe dứt động lệnh mới làm.</small></div>
+</div>
+
+<h2>4 bước của đội hình 1 hàng ngang</h2>
+<nav class="road" aria-label="Các bước">
+ <a href="#b1"><b>1</b><span>Tập hợp</span><small>TẬP HỢP</small></a>
+ <a href="#b2"><b>2</b><span>Điểm số</span><small>ĐIỂM SỐ</small></a>
+ <a href="#b3"><b>3</b><span>Chỉnh đốn</span><small>THẲNG · THÔI</small></a>
+ <a href="#b4"><b>4</b><span>Giải tán</span><small>GIẢI TÁN</small></a>
+</nav>
+
+<section class="card step" id="b1">
+ <div class="shead"><div class="num">1</div><h3>Tập hợp</h3></div>
+ <div class="cmd">Tiểu đội X, thành 1 hàng ngang – <span class="ddl">TẬP HỢP</span></div>
+ <p>Có dự lệnh và động lệnh: “Tiểu đội X, thành 1 hàng ngang” là dự lệnh, “TẬP HỢP” là động lệnh.</p>
+ <div class="roles">
+  <div class="role"><h4><span class="dot c"></span>Tiểu đội trưởng</h4>
+   <ol class="do">
+    <li>Xác định vị trí và hướng tập hợp.</li>
+    <li>Quay về phía chiến sĩ, đứng nghiêm hô <b>“Tiểu đội X”</b>. Có tiểu đội khác học bên cạnh thì hô rõ phiên hiệu (ví dụ “Tiểu đội 1”); không có thì chỉ hô “Tiểu đội”.</li>
+    <li>Khi cả tiểu đội đã sẵn sàng chờ lệnh, hô tiếp <b>“Thành 1 hàng ngang – <span class="ddl">TẬP HỢP</span>”</b>.</li>
+    <li>Quay về hướng định tập hợp, đứng nghiêm làm chuẩn.</li>
+    <li>Khi đã có 2 – 3 chiến sĩ vào vị trí: quay nửa bên trái, đi đều ra phía trước, chính giữa đội hình, cách <b>3 – 5 bước</b>, quay vào đội hình đôn đốc tập hợp.</li>
+   </ol></div>
+  <div class="role"><h4><span class="dot s"></span>Chiến sĩ</h4>
+   <ol class="do">
+    <li>Nghe hô “Tiểu đội”: toàn tiểu đội quay về phía tiểu đội trưởng, đứng nghiêm chờ lệnh.</li>
+    <li>Nghe dứt “TẬP HỢP”: nhanh chóng, im lặng chạy vào, đứng bên trái tiểu đội trưởng thành 1 hàng ngang.</li>
+    <li>Thứ tự từ phải sang trái: số 1 đến số 8.</li>
+    <li>Gián cách <b>70 cm</b> (khoảng cách giữa hai gót chân của hai người đứng cạnh nhau) hoặc <b>20 cm</b> (khoảng cách giữa hai cánh tay).</li>
+    <li>Đứng vào vị trí thì tự động dóng hàng cho đúng gián cách, sau đó <b>đứng nghỉ</b>.</li>
+   </ol></div>
+ </div>
+</section>
+
+<section class="card step" id="b2">
+ <div class="shead"><div class="num">2</div><h3>Điểm số</h3></div>
+ <div class="cmd"><span class="ddl">ĐIỂM SỐ</span> <span class="only">chỉ có động lệnh</span></div>
+ <div class="count" aria-label="Thứ tự điểm số"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span class="end">HẾT</span></div>
+ <div class="roles">
+  <div class="role"><h4><span class="dot c"></span>Tiểu đội trưởng</h4>
+   <ol class="do"><li>Đứng ở vị trí chỉ huy, hô “ĐIỂM SỐ”.</li><li>Theo dõi, nghe tiểu đội điểm số to, rõ, liên tục.</li></ol></div>
+  <div class="role"><h4><span class="dot s"></span>Chiến sĩ</h4>
+   <ol class="do">
+    <li>Từ phải sang trái, lần lượt điểm số từ 1 đến hết tiểu đội.</li>
+    <li>Khi điểm số của mình: kết hợp <b>quay mặt sang trái 45°</b>, điểm xong quay mặt trở lại.</li>
+    <li>Người đứng cuối <b>không quay mặt</b>; điểm số của mình xong hô <b class="ddl">“HẾT”</b>.</li>
+    <li>Trước khi điểm số phải đứng nghiêm. Nếu đang nghỉ thì về nghiêm rồi mới điểm số, điểm xong trở lại đứng nghỉ.</li>
+   </ol></div>
+ </div>
+ <div class="warn"><b>Yêu cầu:</b> hô to, rõ, gọn, dứt khoát, liên tục.</div>
+</section>
+
+<section class="card step" id="b3">
+ <div class="shead"><div class="num">3</div><h3>Chỉnh đốn hàng ngũ</h3></div>
+ <p>Trước khi chỉnh đốn, tiểu đội trưởng hô <span class="ddl">“NGHIÊM”</span>.</p>
+ <div class="cmd">Nhìn bên phải (trái) – <span class="ddl">THẲNG</span></div>
+ <div class="cmd"><span class="ddl">THÔI</span> <span class="only">chỉ có động lệnh</span></div>
+ <div class="fig2">
+  <svg viewBox="0 0 360 150" role="img" aria-label="Tiểu đội trưởng đứng cách người làm chuẩn 2 đến 3 bước, nhìn dọc hàng để kiểm tra gót chân và ngực của chiến sĩ trên một đường thẳng">
+   <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2c14e"/></marker></defs>
+   <line x1="14" y1="78" x2="300" y2="78" stroke="#f2c14e" stroke-width="1.5" stroke-dasharray="5 4"/>
+   <g fill="#fff" stroke="#22361a" stroke-width="2">
+    <circle cx="30" cy="78" r="12"/><circle cx="62" cy="78" r="12"/><circle cx="94" cy="78" r="12"/><circle cx="126" cy="78" r="12"/>
+    <circle cx="158" cy="70" r="12"/><circle cx="190" cy="78" r="12"/><circle cx="222" cy="78" r="12"/><circle cx="254" cy="78" r="12"/>
+   </g>
+   <g font-size="11" font-weight="700" text-anchor="middle" fill="#22361a"><text x="30" y="82">8</text><text x="62" y="82">7</text><text x="94" y="82">6</text><text x="126" y="82">5</text><text x="158" y="74">4</text><text x="190" y="82">3</text><text x="222" y="82">2</text><text x="254" y="82">1</text></g>
+   <text x="135" y="40" fill="#ffcdc8" font-size="11" text-anchor="middle">Số 4 lệch lên trước</text><text x="135" y="54" fill="#ffcdc8" font-size="11" font-weight="700" text-anchor="middle">TĐT hô “Số 4 – XUỐNG”</text>
+   <circle cx="320" cy="78" r="13" fill="#c62828" stroke="#fff" stroke-width="2"/>
+   <text x="320" y="82" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">TĐT</text>
+   <line x1="268" y1="104" x2="306" y2="104" stroke="#fff" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+   <text x="287" y="120" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2 – 3 bước</text>
+   <text x="254" y="56" fill="#f2c14e" font-size="10" font-weight="700" text-anchor="middle">làm chuẩn</text>
+   <text x="180" y="140" fill="#e6efd9" font-size="10.5" text-anchor="middle">Gót chân và ngực trên một đường thẳng là được</text>
+  </svg>
+ </div>
+ <div class="roles">
+  <div class="role"><h4><span class="dot c"></span>Tiểu đội trưởng</h4>
+   <ol class="do">
+    <li>Hô “NGHIÊM”, rồi hô “Nhìn bên phải (trái) – THẲNG”.</li>
+    <li>Tiểu đội dóng hàng xong, hô “THÔI”.</li>
+    <li>Kiểm tra gián cách giữa các chiến sĩ.</li>
+    <li>Quay nửa bên trái (phải), đi đều về phía người làm chuẩn, cách <b>2 – 3 bước</b> quay vào đội hình kiểm tra hàng ngang.</li>
+    <li>Chiến sĩ nào chưa thẳng: hô <b>“Đồng chí X (hoặc số X) – <span class="ddl">LÊN</span>”</b> hoặc <b class="ddl">“XUỐNG”</b>. Thẳng rồi thì hô <b class="ddl">“ĐƯỢC”</b>.</li>
+    <li>Sửa người đứng gần người làm chuẩn trước; có thể qua phải (trái) một bước để kiểm tra; có thể sửa 3 – 4 chiến sĩ cùng lúc.</li>
+    <li>Chỉnh đốn xong, về vị trí chỉ huy.</li>
+   </ol></div>
+  <div class="role"><h4><span class="dot s"></span>Chiến sĩ</h4>
+   <ol class="do">
+    <li>Nghe dứt “THẲNG”: người làm chuẩn (đứng đầu bên phải hoặc bên trái đội hình) vẫn nhìn thẳng.</li>
+    <li>Các chiến sĩ khác quay mặt <b>hết cỡ</b> sang bên phải (trái), xê dịch lên xuống để dóng hàng cho thẳng.</li>
+    <li>Nghe dứt “THÔI”: tất cả quay mặt trở lại nhìn thẳng phía trước, đứng nghiêm.</li>
+    <li>Nghe gọi tên hoặc số của mình: quay mặt về hướng tiểu đội trưởng, làm theo lệnh; nghe “ĐƯỢC” thì quay mặt về hướng cũ.</li>
+   </ol></div>
+ </div>
+</section>
+
+<section class="card step" id="b4">
+ <div class="shead"><div class="num">4</div><h3>Giải tán</h3></div>
+ <div class="cmd"><span class="ddl">GIẢI TÁN</span> <span class="only">chỉ có động lệnh</span></div>
+ <p>Nghe dứt động lệnh “GIẢI TÁN”, mọi người trong tiểu đội nhanh chóng tản ra. Nếu đang đứng nghỉ thì phải trở về tư thế nghiêm rồi mới tản ra.</p>
+</section>
+
+<h2>Đội hình tiểu đội 2 hàng ngang</h2>
+<div class="card">
+ <p>Các bước cơ bản giống đội hình 1 hàng ngang, chỉ khác mấy điểm sau.</p>
+ <div class="cmd">Tiểu đội thành 2 hàng ngang – <span class="ddl">TẬP HỢP</span></div>
+ <div class="fig2">
+  <svg viewBox="0 0 360 230" role="img" aria-label="Sơ đồ đội hình tiểu đội 2 hàng ngang: hàng trên số lẻ 7 5 3 1, hàng dưới số chẵn 8 6 4 2, cự li giữa hai hàng 1 mét">
+   <defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2c14e"/></marker>
+   <marker id="aw3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+   <path id="p2" d="M300 132 L196 52" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar3)"/>
+   <circle cx="180" cy="42" r="13" fill="#c62828" stroke="#fff" stroke-width="2"/>
+   <text x="180" y="46" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">TĐT</text>
+   <line x1="180" y1="60" x2="180" y2="114" stroke="#fff" stroke-width="1.5" marker-start="url(#aw3)" marker-end="url(#aw3)"/>
+   <rect x="118" y="76" width="54" height="20" rx="5" fill="#22361a"/>
+   <text x="145" y="90" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">3–5 bước</text>
+   <g fill="#fff" stroke="#22361a" stroke-width="2">
+    <circle cx="90" cy="132" r="13"/><circle cx="150" cy="132" r="13"/><circle cx="210" cy="132" r="13"/><circle cx="260" cy="132" r="13"/>
+    <circle cx="90" cy="186" r="13"/><circle cx="150" cy="186" r="13"/><circle cx="210" cy="186" r="13"/><circle cx="260" cy="186" r="13"/>
+   </g>
+   <g font-size="12" font-weight="700" text-anchor="middle" fill="#22361a"><text x="90" y="136">7</text><text x="150" y="136">5</text><text x="210" y="136">3</text><text x="260" y="136">1</text><text x="90" y="190">8</text><text x="150" y="190">6</text><text x="210" y="190">4</text><text x="260" y="190">2</text></g>
+   <circle cx="300" cy="132" r="13" fill="none" stroke="#ff8a80" stroke-width="2" stroke-dasharray="4 3"/>
+   <text x="300" y="136" fill="#ffcdc8" font-size="9" font-weight="700" text-anchor="middle">TĐT</text>
+   <circle class="mv" r="9" fill="#c62828" opacity=".9"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.25;.8;1" calcMode="linear"><mpath href="#p2"/></animateMotion></circle>
+   <line x1="40" y1="146" x2="40" y2="172" stroke="#f2c14e" stroke-width="1.5" marker-start="url(#ar3)" marker-end="url(#ar3)"/>
+   <text x="34" y="163" fill="#f2c14e" font-size="12" font-weight="700" text-anchor="end">1 m</text>
+   <text x="330" y="136" fill="#e6efd9" font-size="10">số lẻ</text>
+   <text x="300" y="190" fill="#e6efd9" font-size="10">số chẵn</text>
+   <text x="180" y="218" fill="#e6efd9" font-size="10" text-anchor="middle">Hình theo SGK (Hình 10.2)</text>
+  </svg>
+ </div>
+ <ol class="do">
+  <li><b>Khẩu lệnh:</b> “Tiểu đội thành 2 hàng ngang – TẬP HỢP”.</li>
+  <li><b>Vị trí:</b> các số lẻ đứng hàng trên, các số chẵn đứng hàng dưới.</li>
+  <li><b>Cự li</b> giữa hàng trên và hàng dưới là <b>1 m</b>.</li>
+  <li><b>Không điểm số.</b> Thứ tự còn: Tập hợp → Chỉnh đốn hàng ngũ → Giải tán.</li>
+ </ol>
+</div>
+
+<h2>So sánh nhanh</h2>
+<div class="card">
+ <table class="stack">
+  <thead><tr><th>Nội dung</th><th>1 hàng ngang</th><th>2 hàng ngang</th></tr></thead>
+  <tbody>
+   <tr><td>Khẩu lệnh tập hợp</td><td>Tiểu đội X, thành 1 hàng ngang – TẬP HỢP</td><td>Tiểu đội thành 2 hàng ngang – TẬP HỢP</td></tr>
+   <tr><td>Vị trí chiến sĩ</td><td>Bên trái TĐT, số 1 → 8 từ phải sang trái</td><td>Số lẻ hàng trên, số chẵn hàng dưới</td></tr>
+   <tr><td>Gián cách</td><td>70 cm (gót – gót) hoặc 20 cm (giữa hai cánh tay)</td><td class="same">Như 1 hàng ngang</td></tr>
+   <tr><td>Cự li giữa hai hàng</td><td class="same">Không có</td><td>1 m</td></tr>
+   <tr><td>Điểm số</td><td>Có</td><td>Không điểm số</td></tr>
+   <tr><td>Số bước</td><td>4: tập hợp, điểm số, chỉnh đốn, giải tán</td><td>3: tập hợp, chỉnh đốn, giải tán</td></tr>
+  </tbody>
+ </table>
+</div>
+
+<div class="memo">
+ <div style="font-size:14px;color:#d9e6c8">Mẹo nhớ thứ tự</div>
+ <div class="big">Tập hợp → Điểm số → Chỉnh đốn → Giải tán</div>
+ <p style="margin-top:8px">Nhớ 4 chữ đầu: <b>T – Đ – C – G</b>. Hai hàng ngang thì bỏ chữ Đ.</p>
+</div>
+
+<h2>Điểm chú ý</h2>
+<div class="card">
+ <p>Khi tập hợp nên <b>tránh hướng gió, hướng mặt trời chiếu thẳng vào mặt người học</b>, vì ảnh hưởng đến kết quả học tập.</p>
+ <p>Người chỉ huy: đứng nghiêm khi hô, dự lệnh rõ, động lệnh dứt khoát. Chiến sĩ: chỉ làm khi nghe dứt động lệnh, im lặng, nhanh chóng.</p>
+</div>
+
+<h2>Tự kiểm tra (bấm để xem đáp án)</h2>
+<details><summary>Đội hình 1 hàng ngang gồm mấy bước, theo thứ tự nào?</summary><div>4 bước: Tập hợp → Điểm số → Chỉnh đốn hàng ngũ → Giải tán.</div></details>
+<details><summary>Trong khẩu lệnh “Tiểu đội 1, thành 1 hàng ngang – TẬP HỢP”, đâu là động lệnh?</summary><div>“TẬP HỢP” là động lệnh; “Tiểu đội 1, thành 1 hàng ngang” là dự lệnh.</div></details>
+<details><summary>Những khẩu lệnh nào chỉ có động lệnh?</summary><div>“ĐIỂM SỐ”, “THÔI”, “GIẢI TÁN” (và “NGHIÊM”).</div></details>
+<details><summary>Gián cách giữa hai chiến sĩ đứng cạnh nhau là bao nhiêu?</summary><div>70 cm tính từ gót chân người này đến gót chân người kia, hoặc 20 cm tính giữa hai cánh tay.</div></details>
+<details><summary>Khi nào tiểu đội trưởng ra phía trước đôn đốc? Đứng cách bao xa?</summary><div>Khi đã có 2 – 3 chiến sĩ vào vị trí: quay nửa bên trái, đi đều ra phía trước chính giữa đội hình, cách 3 – 5 bước, quay vào đội hình.</div></details>
+<details><summary>Người đứng cuối hàng điểm số thế nào?</summary><div>Không quay mặt; điểm số của mình xong thì hô “HẾT”.</div></details>
+<details><summary>Kiểm tra hàng ngang thế nào là thẳng?</summary><div>Tiểu đội trưởng đứng cách người làm chuẩn 2 – 3 bước, nhìn dọc hàng: gót chân và ngực các chiến sĩ nằm trên một đường thẳng là được.</div></details>
+<details><summary>Đội hình 2 hàng ngang khác 1 hàng ngang ở những điểm nào?</summary><div>Khẩu lệnh “Tiểu đội thành 2 hàng ngang – TẬP HỢP”; số lẻ hàng trên, số chẵn hàng dưới; cự li hai hàng 1 m; không điểm số.</div></details>
+
+<h2>Sản phẩm em nộp</h2>
+<div class="card task">
+ <p><b>Sơ đồ đội hình 1 hàng ngang và 2 hàng ngang tự vẽ</b> (chụp ảnh), có chú thích:</p>
+ <ol class="do">
+  <li>Vị trí tiểu đội trưởng lúc làm chuẩn và vị trí chỉ huy (cách 3 – 5 bước).</li>
+  <li>Số thứ tự chiến sĩ đúng chiều từ phải sang trái; 2 hàng ngang: lẻ trên, chẵn dưới.</li>
+  <li>Gián cách 70 cm (hoặc 20 cm) và cự li hai hàng 1 m.</li>
+  <li>Thứ tự các bước và khẩu lệnh, động lệnh viết chữ in hoa.</li>
+ </ol>
+ <p style="color:var(--red);font-weight:700">Tự vẽ tay, không chép ảnh mạng, không dùng AI.</p>
+</div>
+
+<div class="foot">Trường THPT Xuân Trường · Tổ GDTC – GDQP&amp;AN · Năm học 2026 – 2027<br>Nội dung theo SGK GDQP&amp;AN 10, Bài 10, tr. 60 – 62 · Nộp bài, lịch học: <a href="https://quocphongsoxt.netlify.app/">quocphongsoxt.netlify.app</a></div>
+</div>
+<script>
+{
+ if(/png/.test(location.search)){for(const d of document.querySelectorAll('details'))d.open=true;for(const m of document.querySelectorAll('.mv'))m.remove()}
+}
+</script>
+<script>{const lab=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};lab();new MutationObserver(lab).observe(document,{childList:true,subtree:true})}</script>
+<style>@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td:first-child{padding-inline-start:0;font-size:15px}.stack td:first-child::before{display:none}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-weight:500}}</style>
+<div class="vl-cuoi"><a href="../../" data-ve><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Xem xong, về trang Chuẩn bị bài</a></div><script>(function(){document.querySelectorAll('a[data-ve]').forEach(function(a){a.addEventListener('click',function(e){try{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin){e.preventDefault();history.back();}}catch(_){}});});})();</script></body>
+</html>

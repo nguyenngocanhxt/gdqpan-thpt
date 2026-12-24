@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện tập lợi dụng địa hình, địa vật</title>
+<meta name="claude:search" content="Infographic cho học sinh lớp 11 môn Giáo dục quốc phòng và an ninh, tuần 17: luyện tập lợi dụng vật che khuất, vật che đỡ và vượt qua địa hình trống trải theo SGK tr. 50 – 53; sơ đồ làn tập, hai bước tập chậm và tập tổng hợp, ba vai trưởng nhóm, người sửa tập, người tập, mẫu bảng phân công của tổ, bảng lỗi để sửa tập, câu hỏi tự kiểm tra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Bảng huấn luyện thao trường: xanh quân phục + cát + đỏ hướng địch (cùng bộ với tuần 15, 16) */
+
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1e6,#141a12);--card:light-dark(#ffffff,#1d2519);--ink:light-dark(#1c2418,#ecf0e4);
+--mute:light-dark(#5a6452,#a9b39d);--line:light-dark(#dcd6c2,#34402d);
+--olive:light-dark(#2f4a22,#9cc27a);--deep:#22361a;--sand:light-dark(#e9e2c9,#2a3323);
+--red:light-dark(#c62828,#ff6b5e);--gold:#f2c14e;--blue:light-dark(#1f4fa0,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+header.hero{background:var(--deep);color:#f4f1e6;padding:22px 18px 0;border-radius:0 0 22px 22px;margin:0 -14px}
+.hero .sch{font-size:13px;color:#d9e6c8;opacity:.9}
+.hero h1{font-size:clamp(26px,7vw,40px);line-height:1.08;margin:6px 0 8px;text-wrap:balance;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{font-size:14px;color:#d9e6c8;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags span{background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:3px 10px;font-size:13px}
+.ground{background:#3e5c2c;border-radius:16px 16px 0 0;padding:8px 6px 4px;position:relative}
+.ground svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:#e6efd9;text-align:center;padding:2px 6px 12px}
+h2{font-size:24px;line-height:1.15;margin:30px 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin:12px 0}
+.use{display:flex;flex-wrap:wrap;gap:6px}
+.use span{background:var(--sand);border-radius:8px;padding:4px 10px;font-size:14px}
+.legend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:14px}
+.legend div{background:var(--sand);border-radius:10px;padding:8px 10px}
+.dl{font-weight:500}.ddl{color:var(--red);font-weight:800}
+.cmd{display:inline-block;background:var(--sand);border-left:4px solid var(--red);border-radius:8px;padding:6px 10px;margin:4px 0;font-weight:500}
+.only{display:inline-block;font-size:12px;font-weight:700;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:2px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.road a{display:block;text-decoration:none;color:#fff;background:var(--deep);border-radius:12px;padding:10px 6px;text-align:center;min-height:44px;position:relative}
+.road a b{display:block;font-size:22px;color:var(--gold);line-height:1}
+.road a span{font-size:13px;font-weight:700}
+.road a small{display:block;font-size:12px;color:#cfdcbf;margin-top:2px}
+.step{border-top:6px solid var(--olive)}
+.shead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--olive);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px}
+.shead h3{margin:0;font-size:20px}
+.roles{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:8px}
+@media(min-width:620px){.roles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.role{border-radius:12px;padding:10px 12px;background:var(--sand)}
+.role h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.c{background:var(--red)}.dot.s{background:#fff;border:2px solid var(--ink)}
+ol.do{margin:0;padding-left:20px}ol.do li{margin:4px 0}
+.fig2{background:#3e5c2c;border-radius:12px;margin:10px 0 4px;padding:4px}
+.fig2 svg{display:block;width:100%;height:auto}
+.count{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.count span{background:var(--card);border:2px solid var(--olive);border-radius:10px;padding:4px 9px;font-weight:700;font-size:15px}
+.count span.end{background:var(--red);border-color:var(--red);color:#fff}
+.warn{background:light-dark(#fff3f1,#3a1e1b);border:1px solid var(--red);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+.warn b{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{background:var(--deep);color:#fff;font-size:14px}
+th:first-child{border-radius:10px 0 0 0}th:last-child{border-radius:0 10px 0 0}
+td:first-child{font-weight:700;color:var(--olive)}
+.same{color:var(--mute)}
+.memo{background:var(--deep);color:#f4f1e6;border-radius:16px;padding:16px;margin:14px 0}
+.memo .big{font-size:clamp(20px,5.6vw,28px);font-weight:800;line-height:1.2;color:var(--gold)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+summary{cursor:pointer;padding:12px 14px;min-height:44px;font-weight:700;list-style:none;display:flex;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"?";flex:none;width:24px;height:24px;border-radius:50%;background:var(--olive);color:var(--bg);display:grid;place-items:center;font-size:14px}
+details[open] summary::before{content:"✓";background:var(--red);color:#fff}
+details>div{padding:0 14px 12px 46px;color:var(--ink)}
+summary:focus-visible,.road a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.task{border:2px dashed var(--olive)}
+.foot{text-align:center;font-size:13px;color:var(--mute);margin-top:24px}
+.foot a{color:var(--olive)}
+@media(prefers-reduced-motion:reduce){.mv{display:none}}
+@media print{@page{size:A4;margin:10mm}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.memo,details,.road{break-inside:avoid}.mv{display:none}h2{break-after:avoid}}
+@media(max-width:380px){.road a span{font-size:12px}.road a small{display:none}}
+.three{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:640px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.three .card{margin:0;border-top:6px solid var(--olive)}
+.three .card.b{border-top-color:#8a5a00}.three .card.c{border-top-color:var(--red)}
+.road2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.road2 a{padding:14px 10px}
+.road2 a small{font-size:13px}
+.roles3{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:620px){.roles3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:8px;margin:5px 0;font-size:15px}
+.chk li::before{content:"";flex:none;width:18px;height:18px;border:2px solid var(--olive);border-radius:4px;margin-top:3px}
+.scroll{overflow-x:auto}
+.sample{font-size:12px;color:var(--mute);margin-top:4px}
+td.c{text-align:center;color:var(--ink)}
+</style>
+<style id="ve-lai">
+.vl-bar{position:sticky;top:0;z-index:50;background:#1b2913;border-bottom:2px solid #c9a13b;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.vl-bar a,.vl-cuoi a{display:inline-flex;align-items:center;gap:8px;color:#f3d27a;font-weight:700;font-size:15px;text-decoration:none;padding:6px 12px 6px 8px;border-radius:999px;border:1.5px solid rgba(243,210,122,.55);background:rgba(243,210,122,.08)}
+.vl-bar a:active,.vl-cuoi a:active{background:rgba(243,210,122,.2)}
+.vl-bar svg,.vl-cuoi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vl-cuoi{text-align:center;padding:22px 16px calc(28px + env(safe-area-inset-bottom));font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.vl-cuoi a{background:#1b2913;border-color:#c9a13b;padding:12px 22px;font-size:16px}
+@media print{.vl-bar,.vl-cuoi{display:none}}
+</style></head>
+<body><div class="vl-bar"><a href="../../" data-ve><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Về trang Chuẩn bị bài</a></div>
+<div class="wrap">
+
+<header class="hero">
+ <div class="sch">GDQP&amp;AN 11 · Bài 8. Lợi dụng địa hình, địa vật · Tiết 3 · Tuần 17</div>
+ <h1>Luyện tập theo nhóm: <em>ai chỉ huy, ai sửa tập, tập gì trước</em></h1>
+ <div class="sub">Theo SGK GDQP&amp;AN 11 (Kết nối tri thức với cuộc sống), tr. 50 – 53. Tổ đọc kĩ, rồi lập bảng phân công luyện tập.</div>
+ <div class="tags"><span>Bước 1: tập chậm</span><span>Bước 2: tập tổng hợp</span><span>Luân phiên trưởng nhóm</span><span>Tuần 18: kiểm tra cuối kì I</span></div>
+ <div class="ground">
+  <svg viewBox="0 0 360 260" role="img" aria-label="Sơ đồ một làn tập: người tập lợi dụng bụi cây là vật che khuất, vọt tiến qua khoảng trống trải, rồi nằm bắn phía sau bên phải bồn cây xây là vật che đỡ; trưởng nhóm đứng bên cạnh chỉ huy, người sửa tập quan sát; địch ở phía trên">
+   <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2c14e"/></marker></defs>
+   <rect x="120" y="8" width="120" height="22" rx="6" fill="#c62828"/>
+   <text x="180" y="23" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">HƯỚNG ĐỊCH</text>
+   <g>
+    <circle cx="74" cy="196" r="26" fill="#5f8a3a"/><circle cx="58" cy="184" r="18" fill="#6f9c46"/><circle cx="92" cy="182" r="18" fill="#6f9c46"/>
+    <text x="74" y="236" fill="#e6efd9" font-size="11" font-weight="700" text-anchor="middle">Bụi cây</text>
+    <text x="74" y="250" fill="#e6efd9" font-size="10" text-anchor="middle">vật che khuất</text>
+   </g>
+   <rect x="120" y="96" width="120" height="70" rx="8" fill="#a89a6a" opacity=".55"/>
+   <text x="180" y="126" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Khoảng trống trải</text>
+   <text x="180" y="140" fill="#fff" font-size="10" text-anchor="middle">vọt tiến, tư thế thấp</text>
+   <rect x="262" y="58" width="74" height="26" rx="5" fill="#9b8f7a" stroke="#fff" stroke-width="1.5"/>
+   <circle cx="299" cy="58" r="16" fill="#6f9c46"/>
+   <text x="254" y="58" fill="#e6efd9" font-size="11" font-weight="700" text-anchor="end">Bồn cây xây</text>
+   <text x="254" y="72" fill="#e6efd9" font-size="10" text-anchor="end">vật che đỡ</text>
+   <path id="p1" d="M86 214 L110 176 L150 150 L210 116 L270 108 L318 100" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+   <text x="344" y="128" fill="#f2c14e" font-size="10" font-weight="700" text-anchor="end">nằm bắn: sau</text>
+   <text x="344" y="140" fill="#f2c14e" font-size="10" font-weight="700" text-anchor="end">bên phải vật</text>
+   <circle cx="30" cy="120" r="12" fill="#c62828" stroke="#fff" stroke-width="2"/><text x="30" y="124" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">TN</text>
+   <text x="46" y="112" fill="#ffcdc8" font-size="10">trưởng nhóm</text><text x="46" y="124" fill="#ffcdc8" font-size="10">chỉ huy, nêu</text><text x="46" y="136" fill="#ffcdc8" font-size="10">tình huống</text>
+   <circle cx="200" cy="214" r="12" fill="#1f4fa0" stroke="#fff" stroke-width="2"/><text x="200" y="218" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">ST</text>
+   <text x="218" y="210" fill="#cfe0ff" font-size="10">người sửa tập</text><text x="218" y="222" fill="#cfe0ff" font-size="10">quan sát, sửa lỗi</text>
+   <circle class="mv" r="8" fill="#fff" stroke="#22361a" stroke-width="2"><animateMotion dur="4.5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.15;.85;1" calcMode="linear"><mpath href="#p1"/></animateMotion></circle>
+  </svg>
+  <div class="cap">Một làn tập mẫu trên sân trường. Trắng: người tập · Đỏ: trưởng nhóm (TN) · Xanh: người sửa tập (ST). Vị trí vật chỉ là ví dụ.</div>
+ </div>
+</header>
+
+<h2>1. Ôn lại 3 hành động</h2>
+<div class="three">
+ <div class="card"><h3>Vật che khuất</h3><p>Đi khom, bò, lê, trườn; ẩn nấp đứng, quỳ, nằm – <b>thấp và nhỏ hơn vật</b>. Vị trí tuỳ độ kín đáo, ánh sáng.</p><p style="color:var(--mute);font-size:14px">Bí mật, không làm rung động, thay đổi hình dạng, màu sắc vật. Dùng vũ khí bị phát hiện: rời vị trí ngay.</p></div>
+ <div class="card b"><h3>Vật che đỡ</h3><p>Vận động, ẩn nấp như vật che khuất. Bắn súng, ném lựu đạn: chủ yếu <b>phía sau hoặc sau bên phải</b> vật; đứng, quỳ, nằm tuỳ vật cao hay thấp.</p><p style="color:var(--mute);font-size:14px">Vừa diệt địch, vừa bảo vệ được mình.</p></div>
+ <div class="card c"><h3>Địa hình trống trải</h3><p>Lợi dụng lúc địch sơ hở, sương mù, khói bụi… <b>vọt tiến</b> nhanh qua. Ban đêm: nguỵ trang, tư thế thấp, nghiêng mình, tiến thẳng hướng địch.</p><p style="color:var(--mute);font-size:14px">Không nhấp nhổm, không làm rung động nguỵ trang.</p></div>
+</div>
+
+<h2>2. Hai bước luyện tập theo nhóm</h2>
+<div class="road road2">
+ <a><b>1</b><span>TẬP CHẬM</span><small>chậm đến nhanh dần, sửa tập cho nhau</small></a>
+ <a><b>2</b><span>TẬP TỔNG HỢP</span><small>nhanh, sát thực tế chiến đấu, vẫn sửa tập</small></a>
+</div>
+<p style="color:var(--mute)">Luyện tập cá nhân: từng người tự nghiên cứu, thực hiện động tác, xác định vị trí, cách lợi dụng vật che khuất, che đỡ, vượt địa hình trống trải. Luyện tập theo nhóm: <b>luân phiên ở cương vị trưởng nhóm</b> chỉ huy nhóm luyện tập.</p>
+
+<h2>3. Ba vai trong mỗi lượt tập</h2>
+<div class="roles3">
+ <div class="role"><h4><span class="dot c"></span>Trưởng nhóm</h4>Nêu tình huống (hướng địch, vật lợi dụng), hô lệnh bắt đầu, giữ trật tự, an toàn, chuyển lượt.</div>
+ <div class="role"><h4><span class="dot" style="background:#1f4fa0"></span>Người sửa tập</h4>Không tập lượt đó. Quan sát theo bảng lỗi ở mục 5, chỉ ra 1 – 2 lỗi và cách sửa ngay sau lượt tập.</div>
+ <div class="role"><h4><span class="dot s"></span>Người tập</h4>Làm đúng động tác, nghe sửa, tập lại chỗ sai. Hết lượt, đổi vai theo bảng.</div>
+</div>
+
+<h2>4. Mẫu bảng phân công (tổ 8 bạn)</h2>
+<div class="card scroll">
+ <table>
+  <tr><th>Lượt</th><th>Trưởng nhóm</th><th>Sửa tập</th><th>Nội dung</th><th>Bước</th></tr>
+  <tr><td>1</td><td class="c">STT 3</td><td class="c">STT 11</td><td>Vật che khuất</td><td>Tập chậm</td></tr>
+  <tr><td>2</td><td class="c">STT 11</td><td class="c">STT 17</td><td>Vật che đỡ</td><td>Tập chậm</td></tr>
+  <tr><td>3</td><td class="c">STT 17</td><td class="c">STT 24</td><td>Địa hình trống trải</td><td>Tập chậm</td></tr>
+  <tr><td>4</td><td class="c">STT 24</td><td class="c">STT 28</td><td>Vật che khuất</td><td>Tổng hợp</td></tr>
+  <tr><td>5</td><td class="c">STT 28</td><td class="c">STT 33</td><td>Vật che đỡ</td><td>Tổng hợp</td></tr>
+  <tr><td>6</td><td class="c">STT 33</td><td class="c">STT 38</td><td>Địa hình trống trải</td><td>Tổng hợp</td></tr>
+  <tr><td>7</td><td class="c">STT 38</td><td class="c">STT 41</td><td>Che khuất → trống trải → che đỡ</td><td>Tổng hợp</td></tr>
+  <tr><td>8</td><td class="c">STT 41</td><td class="c">STT 3</td><td>Che khuất → trống trải → che đỡ</td><td>Tổng hợp</td></tr>
+ </table>
+ <div class="sample">Số thứ tự trong bảng là ví dụ. Người tập: các bạn còn lại của tổ. Mỗi bạn chỉ huy 1 lượt, sửa tập 1 lượt; mỗi nội dung tập chậm trước, tổng hợp sau.</div>
+</div>
+
+<h2>5. Bảng lỗi cho người sửa tập</h2>
+<div class="three">
+ <div class="card"><h3>Che khuất</h3><ul class="chk"><li>Nhô đầu, lưng cao hơn vật</li><li>Làm rung cây, đổi hình dạng vật</li><li>Đứng sai phía khi ta sáng hơn địch</li></ul></div>
+ <div class="card b"><h3>Che đỡ</h3><ul class="chk"><li>Nằm bắn bên trái hoặc phía trước vật</li><li>Tư thế không hợp với độ cao của vật</li><li>Lộ thân người ra ngoài vật</li></ul></div>
+ <div class="card c"><h3>Trống trải</h3><ul class="chk"><li>Vọt tiến chậm, chạy thẳng người</li><li>Nhấp nhổm, đổi tư thế đột ngột</li><li>Dừng lại giữa khoảng trống</li></ul></div>
+</div>
+
+<div class="warn"><b>An toàn:</b> mặc trang phục GDQP&amp;AN, đi giày; tập bò, trườn, vọt tiến đúng khu vực thầy chỉ định; không giẫm lên bồn cây, không làm gãy cây, hỏng cỏ; không xô đẩy khi tập tổng hợp.</div>
+
+<h2>Tự kiểm tra</h2>
+<details><summary>Hai bước luyện tập theo nhóm là gì, bước nào trước?</summary><div>Bước 1 tập chậm (chậm đến nhanh dần, sửa tập cho nhau), rồi Bước 2 tập tổng hợp (nhanh, sát thực tế chiến đấu).</div></details>
+<details><summary>Bắn súng sau vật che đỡ thì chọn phía nào?</summary><div>Chủ yếu phía sau hoặc phía sau bên phải vật.</div></details>
+<details><summary>Vượt qua địa hình trống trải ban ngày cần làm gì?</summary><div>Triệt để lợi dụng lúc địch sơ hở hoặc sương mù, khói bụi…, dùng động tác vọt tiến để nhanh chóng vượt qua; không nhấp nhổm.</div></details>
+<details><summary>Vận dụng: kể 1 vật che khuất, 1 vật che đỡ trong sân trường em.</summary><div>Ví dụ: bụi cây cảnh, hàng rào cây xanh (che khuất); gốc cây to, bồn cây xây, tường, cột nhà (che đỡ). Đối chiếu với 2 ảnh sân tập tuần 15.</div></details>
+
+<div class="card task">
+ <h3>Nhiệm vụ của tổ em (nộp qua Form, chọn “Tuần 17”)</h3>
+ <p>Tổ trưởng cùng tổ lập <b>bảng phân công luyện tập</b> theo phiếu nhiệm vụ: đủ lượt, đủ 3 vai, đủ 3 nội dung, đúng 2 bước. Mỗi bạn ghi phần việc của mình và câu Vận dụng, <b>tự nộp</b> (ảnh hoặc Word) trước 21h00 tối hôm trước tiết GDQP. Tự làm, không dùng AI.</p>
+</div>
+
+<div class="foot">GDQP&amp;AN 11 · Trường THPT Xuân Trường · Tuần 17 · <a href="https://quocphongsoxt.netlify.app/">quocphongsoxt.netlify.app</a></div>
+</div>
+<div class="vl-cuoi"><a href="../../" data-ve><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Xem xong, về trang Chuẩn bị bài</a></div><script>(function(){document.querySelectorAll('a[data-ve]').forEach(function(a){a.addEventListener('click',function(e){try{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin){e.preventDefault();history.back();}}catch(_){}});});})();</script></body>
+</html>

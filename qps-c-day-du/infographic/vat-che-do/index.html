@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lợi dụng vật che đỡ, vượt địa hình trống trải</title>
+<meta name="claude:search" content="Infographic cho học sinh lớp 11 môn Giáo dục quốc phòng và an ninh, tuần 16: Bài 8 tiết 2 – mục đích, vị trí, tư thế lợi dụng vật che đỡ; vượt qua địa hình trống trải theo SGK tr. 52 – 53; bảng so sánh với vật che khuất để học sinh tự điền; câu hỏi tự kiểm tra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bảng huấn luyện điều lệnh – rõ, dứt khoát, như hiệu lệnh trên thao trường
+   IDEA: tấm bảng sa bàn thao trường; mỗi bước là một hiệu lệnh
+   PICTURE: sơ đồ đội hình có đường di chuyển của tiểu đội trưởng (động)
+   COLOUR and TYPE: xanh quân phục + cát thao trường + đỏ động lệnh; Be Vietnam Pro
+   LAYOUT: một cột cho điện thoại, thẻ bước có hai vai Chỉ huy / Chiến sĩ */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1e6,#141a12);--card:light-dark(#ffffff,#1d2519);--ink:light-dark(#1c2418,#ecf0e4);
+--mute:light-dark(#5a6452,#a9b39d);--line:light-dark(#dcd6c2,#34402d);
+--olive:light-dark(#2f4a22,#9cc27a);--deep:#22361a;--sand:light-dark(#e9e2c9,#2a3323);
+--red:light-dark(#c62828,#ff6b5e);--gold:#f2c14e;--blue:light-dark(#1f4fa0,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+header.hero{background:var(--deep);color:#f4f1e6;padding:22px 18px 0;border-radius:0 0 22px 22px;margin:0 -14px}
+.hero .sch{font-size:13px;color:#d9e6c8;opacity:.9}
+.hero h1{font-size:clamp(26px,7vw,40px);line-height:1.08;margin:6px 0 8px;text-wrap:balance;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{font-size:14px;color:#d9e6c8;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags span{background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:3px 10px;font-size:13px}
+.ground{background:#3e5c2c;border-radius:16px 16px 0 0;padding:8px 6px 4px;position:relative}
+.ground svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:#e6efd9;text-align:center;padding:2px 6px 12px}
+h2{font-size:24px;line-height:1.15;margin:30px 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin:12px 0}
+.use{display:flex;flex-wrap:wrap;gap:6px}
+.use span{background:var(--sand);border-radius:8px;padding:4px 10px;font-size:14px}
+.legend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:14px}
+.legend div{background:var(--sand);border-radius:10px;padding:8px 10px}
+.dl{font-weight:500}.ddl{color:var(--red);font-weight:800}
+.cmd{display:inline-block;background:var(--sand);border-left:4px solid var(--red);border-radius:8px;padding:6px 10px;margin:4px 0;font-weight:500}
+.only{display:inline-block;font-size:12px;font-weight:700;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:2px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.road a{display:block;text-decoration:none;color:#fff;background:var(--deep);border-radius:12px;padding:10px 6px;text-align:center;min-height:44px;position:relative}
+.road a b{display:block;font-size:22px;color:var(--gold);line-height:1}
+.road a span{font-size:13px;font-weight:700}
+.road a small{display:block;font-size:12px;color:#cfdcbf;margin-top:2px}
+.step{border-top:6px solid var(--olive)}
+.shead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--olive);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px}
+.shead h3{margin:0;font-size:20px}
+.roles{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:8px}
+@media(min-width:620px){.roles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.role{border-radius:12px;padding:10px 12px;background:var(--sand)}
+.role h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.c{background:var(--red)}.dot.s{background:#fff;border:2px solid var(--ink)}
+ol.do{margin:0;padding-left:20px}ol.do li{margin:4px 0}
+.fig2{background:#3e5c2c;border-radius:12px;margin:10px 0 4px;padding:4px}
+.fig2 svg{display:block;width:100%;height:auto}
+.count{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.count span{background:var(--card);border:2px solid var(--olive);border-radius:10px;padding:4px 9px;font-weight:700;font-size:15px}
+.count span.end{background:var(--red);border-color:var(--red);color:#fff}
+.warn{background:light-dark(#fff3f1,#3a1e1b);border:1px solid var(--red);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+.warn b{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{background:var(--deep);color:#fff;font-size:14px}
+th:first-child{border-radius:10px 0 0 0}th:last-child{border-radius:0 10px 0 0}
+td:first-child{font-weight:700;color:var(--olive)}
+.same{color:var(--mute)}
+.memo{background:var(--deep);color:#f4f1e6;border-radius:16px;padding:16px;margin:14px 0}
+.memo .big{font-size:clamp(20px,5.6vw,28px);font-weight:800;line-height:1.2;color:var(--gold)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+summary{cursor:pointer;padding:12px 14px;min-height:44px;font-weight:700;list-style:none;display:flex;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"?";flex:none;width:24px;height:24px;border-radius:50%;background:var(--olive);color:var(--bg);display:grid;place-items:center;font-size:14px}
+details[open] summary::before{content:"✓";background:var(--red);color:#fff}
+details>div{padding:0 14px 12px 46px;color:var(--ink)}
+summary:focus-visible,.road a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.task{border:2px dashed var(--olive)}
+.foot{text-align:center;font-size:13px;color:var(--mute);margin-top:24px}
+.foot a{color:var(--olive)}
+@media(prefers-reduced-motion:reduce){.mv{display:none}}
+@media print{@page{size:A4;margin:10mm}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.memo,details,.road{break-inside:avoid}.mv{display:none}h2{break-after:avoid}}
+@media(max-width:380px){.road a span{font-size:12px}.road a small{display:none}}
+</style>
+<body><div class="vl-bar"><a href="../../" data-ve><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Về trang Chuẩn bị bài</a></div>
+<div class="wrap">
+
+<header class="hero">
+ <div class="sch">GDQP&amp;AN 11 · Bài 8. Lợi dụng địa hình, địa vật · Tiết 2 · Tuần 16</div>
+ <h1>Lợi dụng <em>vật che đỡ</em> và vượt qua <em>địa hình trống trải</em></h1>
+ <div class="sub">Tóm tắt đúng theo SGK GDQP&amp;AN 11 (Kết nối tri thức với cuộc sống), tr. 52 – 53. Đọc kĩ, rồi tự so sánh với vật che khuất đã học ở tiết 1.</div>
+ <div class="tags"><span>Che đỡ = che giấu + tránh đạn</span><span>Vị trí: sau hoặc sau bên phải</span><span>Trống trải: vọt tiến nhanh</span></div>
+ <div class="ground">
+  <svg viewBox="0 0 360 232" role="img" aria-label="Sơ đồ nhìn từ trên xuống: địch ở phía trên, vật che đỡ là gốc cây và bồn cây ở giữa; vị trí lợi dụng ở phía sau hoặc phía sau bên phải vật; đạn bắn thẳng bị vật che đỡ chặn lại">
+   <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2c14e"/></marker>
+    <marker id="rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff8a80"/></marker>
+   </defs>
+   <rect x="120" y="10" width="120" height="26" rx="6" fill="#7a1f1f"/>
+   <text x="180" y="28" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">HƯỚNG ĐỊCH</text>
+   <line x1="150" y1="40" x2="164" y2="92" stroke="#ff8a80" stroke-width="2" marker-end="url(#rd)"/>
+   <line x1="196" y1="40" x2="190" y2="92" stroke="#ff8a80" stroke-width="2" marker-end="url(#rd)"/>
+   <text x="236" y="70" fill="#ffcdc8" font-size="11">đạn bắn thẳng,</text>
+   <text x="236" y="83" fill="#ffcdc8" font-size="11">mảnh bom, mảnh đạn</text>
+   <rect x="130" y="96" width="100" height="34" rx="10" fill="#8d6e4a" stroke="#f4f1e6" stroke-width="2"/>
+   <text x="180" y="118" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">VẬT CHE ĐỠ</text>
+   <circle cx="168" cy="160" r="13" fill="#2f4a22" stroke="#f2c14e" stroke-width="2.5"/>
+   <text x="168" y="164" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">TA</text>
+   <circle cx="248" cy="156" r="13" fill="#2f4a22" stroke="#f2c14e" stroke-width="2.5" stroke-dasharray="4 3"/>
+   <text x="248" y="160" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">TA</text>
+   <text x="168" y="188" fill="#f2c14e" font-size="11" font-weight="700" text-anchor="middle">phía sau</text>
+   <text x="272" y="184" fill="#f2c14e" font-size="11" font-weight="700" text-anchor="middle">sau bên phải</text>
+   <text x="180" y="208" fill="#e6efd9" font-size="10.5" text-anchor="middle">Bắn súng, ném lựu đạn, làm công sự:</text><text x="180" y="222" fill="#e6efd9" font-size="10.5" text-anchor="middle">chủ yếu ở phía sau hoặc phía sau bên phải vật</text>
+  </svg>
+  <div class="cap">Sơ đồ nhìn từ trên xuống. Vàng: vị trí lợi dụng · Đỏ: hướng đạn của địch.</div>
+ </div>
+</header>
+
+<h2>Nhắc lại tiết 1: 2 câu hỏi phân loại</h2>
+<div class="card">
+ <p>Nấp sau vật, <b>địch có nhìn thấy em không?</b> Thấy → địa hình trống trải. Không thấy → <b>đạn bắn thẳng có xuyên qua không?</b> Xuyên qua → <b>vật che khuất</b> (bụi cây, tán lá, rào nứa…). Khó xuyên qua → <b>vật che đỡ</b> (gốc cây to, tường, mô đất, bờ ruộng cao…).</p>
+</div>
+
+<h2>b) Lợi dụng vật che đỡ</h2>
+<section class="card step">
+ <div class="shead"><div class="num">1</div><h3>Mục đích</h3></div>
+ <p>Để <b>che giấu hành động</b>, <b>tránh được đạn bắn thẳng, mảnh bom, mảnh đạn</b> của địch gây ra.</p>
+</section>
+<section class="card step">
+ <div class="shead"><div class="num">2</div><h3>Vị trí lợi dụng</h3></div>
+ <ol class="do">
+  <li>Để che giấu hành động khi quan sát, vận động, ẩn nấp: vị trí lợi dụng cơ bản <b>giống như lợi dụng vật che khuất kín đáo</b>.</li>
+  <li>Để bắn súng, ném lựu đạn, làm công sự, bố trí vật cản: vị trí chủ yếu ở <b>phía sau hoặc phía sau bên phải vật</b>.</li>
+ </ol>
+</section>
+<section class="card step">
+ <div class="shead"><div class="num">3</div><h3>Tư thế, động tác</h3></div>
+ <div class="roles">
+  <div class="role"><h4><span class="dot s"></span>Khi vận động, ẩn nấp</h4>
+   <p>Tương tự như khi lợi dụng vật che khuất: khom, bò, lê, trườn; đứng, quỳ, nằm… <b>thấp và nhỏ hơn vật lợi dụng</b>.</p></div>
+  <div class="role"><h4><span class="dot c"></span>Khi sử dụng vũ khí tiêu diệt địch</h4>
+   <p>Căn cứ vật lợi dụng cao hay thấp để chọn tư thế <b>đứng, quỳ, nằm bắn</b> hoặc <b>ném lựu đạn</b> cho phù hợp, nhưng chủ yếu phải <b>lấy yếu tố thuận lợi để tiêu diệt địch, đồng thời bảo vệ được mình</b>.</p></div>
+ </div>
+</section>
+
+<h2>c) Vượt qua địa hình trống trải</h2>
+<section class="card step">
+ <div class="shead"><div class="num">1</div><h3>Mục đích</h3></div>
+ <p>Nhằm <b>tránh địch phát hiện</b>, hoặc nếu bị phát hiện thì địch vẫn <b>khó phân biệt giữa ta và địa hình, địa vật</b> xung quanh.</p>
+</section>
+<section class="card step">
+ <div class="shead"><div class="num">2</div><h3>Tư thế, động tác</h3></div>
+ <div class="roles">
+  <div class="role"><h4><span class="dot c"></span>Khi vận động</h4>
+   <ol class="do">
+    <li>Triệt để lợi dụng lúc <b>địch sơ hở</b> hoặc <b>sương mù, khói bụi</b>… dùng động tác <b>vọt tiến</b> để nhanh chóng vượt qua.</li>
+    <li>Ban đêm, nếu không vọt tiến được: <b>nguỵ trang thích hợp</b>, tư thế thấp, nghiêng mình thu nhỏ mục tiêu, khéo léo, thận trọng tiến thẳng về hướng địch.</li>
+    <li>Chú ý: <b>không nhấp nhổm</b>, không làm rung động nguỵ trang.</li>
+   </ol></div>
+  <div class="role"><h4><span class="dot s"></span>Khi ẩn nấp và quan sát</h4>
+   <ol class="do">
+    <li>Chủ yếu lợi dụng địa hình, địa vật có <b>màu sắc thích hợp</b>.</li>
+    <li>Dùng <b>tư thế thấp</b> để thu nhỏ mục tiêu.</li>
+    <li>Hành động khôn khéo, thận trọng; <b>không thay đổi hình dáng, tư thế đột ngột</b> và không rung động nguỵ trang.</li>
+   </ol></div>
+ </div>
+</section>
+
+<h2>Đặt cạnh nhau để so sánh</h2>
+<div class="card">
+ <table class="stack">
+  <thead><tr><th>Nội dung</th><th>Vật che khuất</th><th>Vật che đỡ</th></tr></thead>
+  <tbody>
+   <tr><td>Mục đích</td><td>Giữ kín hành động khi quan sát, vận động, ẩn nấp, làm công sự…</td><td><i>Em tự điền vào phiếu</i></td></tr>
+   <tr><td>Vị trí</td><td>Phía sau, bên cạnh hoặc phía trước; sát gần hay xa tuỳ độ kín đáo, màu sắc, ánh sáng</td><td><i>Em tự điền vào phiếu</i></td></tr>
+   <tr><td>Tư thế khi vận động, ẩn nấp</td><td>Khom, bò, lê, trườn; đứng, quỳ, nằm – thấp, nhỏ hơn vật</td><td><i>Em tự điền vào phiếu</i></td></tr>
+   <tr><td>Khi dùng vũ khí</td><td class="same">SGK không nêu riêng</td><td><i>Em tự điền vào phiếu</i></td></tr>
+  </tbody>
+ </table>
+ <p style="font-size:14px;color:var(--mute)">Cột “Vật che đỡ” để trống có chủ ý: em đọc SGK tr. 52 rồi tự điền vào phiếu, sau đó rút ra 2 điểm khác nhau.</p>
+</div>
+
+<div class="memo">
+ <div style="font-size:14px;color:#d9e6c8">Nhớ nhanh</div>
+ <div class="big">Che khuất: địch không thấy. Che đỡ: địch không thấy và đạn khó xuyên.</div>
+ <p style="margin-top:8px">Trống trải: chờ thời cơ (sơ hở, sương mù, khói bụi) → vọt tiến; không vọt được → nguỵ trang, thấp, nghiêng mình, không nhấp nhổm.</p>
+</div>
+
+<h2>Tự kiểm tra (bấm để xem đáp án)</h2>
+<details><summary>Lợi dụng vật che đỡ để làm gì?</summary><div>Che giấu hành động, tránh được đạn bắn thẳng, mảnh bom, mảnh đạn của địch.</div></details>
+<details><summary>Khi bắn súng, ném lựu đạn, vị trí lợi dụng vật che đỡ ở đâu?</summary><div>Chủ yếu ở phía sau hoặc phía sau bên phải vật.</div></details>
+<details><summary>Tư thế khi dùng vũ khí sau vật che đỡ chọn theo gì?</summary><div>Theo vật lợi dụng cao hay thấp: đứng, quỳ, nằm bắn hoặc ném lựu đạn; chủ yếu lấy yếu tố thuận lợi để tiêu diệt địch, đồng thời bảo vệ được mình.</div></details>
+<details><summary>Vượt qua địa hình trống trải ban ngày, nên lợi dụng thời cơ nào?</summary><div>Lúc địch sơ hở hoặc sương mù, khói bụi…; dùng động tác vọt tiến để nhanh chóng vượt qua.</div></details>
+<details><summary>Khi vượt qua địa hình trống trải cần chú ý những gì? (câu hỏi SGK)</summary><div>Không nhấp nhổm, không làm rung động nguỵ trang; dùng tư thế thấp, nghiêng mình thu nhỏ mục tiêu; ẩn nấp, quan sát thì chọn chỗ có màu sắc thích hợp, không thay đổi hình dáng, tư thế đột ngột.</div></details>
+
+<h2>Sản phẩm em nộp</h2>
+<div class="card task">
+ <p><b>2 điểm khác nhau giữa lợi dụng vật che khuất và vật che đỡ</b> (ảnh ghi chép hoặc file Word), mỗi điểm ghi rõ:</p>
+ <ol class="do">
+  <li>So sánh về mặt nào (mục đích, vị trí, tư thế khi dùng vũ khí…).</li>
+  <li>Vật che khuất thế nào – vật che đỡ thế nào (đúng ý SGK).</li>
+  <li>Ví dụ 1 vật trong sân trường em (lấy từ ảnh sân tập tuần trước).</li>
+ </ol>
+ <p style="color:var(--red);font-weight:700">Tự đọc SGK, tự viết; không dùng AI, không chép bài bạn.</p>
+</div>
+
+<div class="foot">Trường THPT Xuân Trường · Tổ GDTC – GDQP&amp;AN · Năm học 2026 – 2027<br>Nội dung theo SGK GDQP&amp;AN 11, Bài 8, tr. 51 – 53 · Nộp bài, lịch học: <a href="https://quocphongsoxt.netlify.app/">quocphongsoxt.netlify.app</a></div>
+</div>
+
+<script>
+{
+ if(/png/.test(location.search)){for(const d of document.querySelectorAll('details'))d.open=true;for(const m of document.querySelectorAll('.mv'))m.remove()}
+}
+</script>
+<script>{const lab=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};lab();new MutationObserver(lab).observe(document,{childList:true,subtree:true})}</script>
+<style>@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td:first-child{padding-inline-start:0;font-size:15px}.stack td:first-child::before{display:none}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-weight:500}}</style>
+<div class="vl-cuoi"><a href="../../" data-ve><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Xem xong, về trang Chuẩn bị bài</a></div><script>(function(){document.querySelectorAll('a[data-ve]').forEach(function(a){a.addEventListener('click',function(e){try{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin){e.preventDefault();history.back();}}catch(_){}});});})();</script></body>
+</html>
