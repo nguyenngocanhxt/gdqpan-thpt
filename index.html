@@ -479,14 +479,15 @@ body{font-family:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;letter-spac
 /* Quốc phòng số đồng bộ với các mục khác */
 .qps{background:transparent!important;color:var(--ink)!important;border-top:0!important;margin-top:0!important;padding:46px 0 0!important}
 .qps .ttl{color:var(--ink)!important}.qps .lead{color:var(--muted)!important}
-.qps .row5{grid-template-columns:repeat(5,1fr);overflow:visible;padding-bottom:0;gap:16px}
-.qps .tile{background:var(--card)!important;border:1px solid var(--line)!important;border-top:3px solid transparent!important;border-radius:12px;box-shadow:var(--shadow);padding:20px 18px;display:flex;flex-direction:column}
+.qps .row5{grid-template-columns:repeat(3,1fr);overflow:visible;padding-bottom:0;gap:18px}
+.qps .tile{background:var(--card)!important;border:1px solid var(--line)!important;border-top:3px solid transparent!important;border-radius:12px;box-shadow:var(--shadow);padding:22px;display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-content:start}
 .qps .tile:hover{border-top-color:var(--gold)!important;background:var(--card)!important;box-shadow:0 12px 28px rgba(22,34,15,.14)}
-.qps .tile svg{width:44px;height:44px;padding:10px;border-radius:12px;background:linear-gradient(135deg,#3d5230,#2a3a20);box-sizing:border-box}
-.qps .tile b{margin:14px 0 4px;font-size:15px;white-space:nowrap;color:var(--ink);line-height:1.35}
-.qps .tile p{color:var(--muted)!important;font-size:13.5px}
-@media (max-width:1100px){.qps .row5{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:760px){.qps{padding:30px 0 0!important}.qps .wrap{padding:0 14px}.qps .row5{grid-template-columns:repeat(2,1fr);gap:12px}.qps .tile{padding:16px 14px}.qps .tile b{font-size:14px;white-space:normal}.qps .tile:last-child{grid-column:1/-1}}
+.qps .tile svg{grid-row:1/4;width:44px;height:44px;padding:10px;border-radius:12px;background:linear-gradient(135deg,#3d5230,#2a3a20);box-sizing:border-box}
+.qps .tile b{margin:0 0 4px;font-size:16.5px;color:var(--ink);line-height:1.35}
+.qps .tile p{margin:0 0 8px!important;color:var(--muted)!important;font-size:14px}
+.qps .tile:after{content:"Mở công cụ →";font-size:13.5px;font-weight:700;color:var(--red);grid-column:2}
+@media (max-width:900px){.qps .row5{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.qps{padding:30px 0 0!important}.qps .wrap{padding:0 14px}.qps .row5{grid-template-columns:1fr;gap:12px}.qps .tile{padding:16px}}
 .sec.wrap{padding-left:20px;padding-right:20px}
 @media (max-width:760px){.sec.wrap{padding-left:14px;padding-right:14px}.g3{gap:12px}.it{padding:16px}}
 .sw{display:inline-flex;background:var(--oll);border-radius:999px;padding:4px;margin:-6px 0 18px 17px}
