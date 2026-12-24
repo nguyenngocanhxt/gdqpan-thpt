@@ -796,6 +796,12 @@ footer{font-size:14px}
  .nav button[aria-current="page"]{background:#2f4426;color:#f3d27a}
  .nav button[aria-current="page"] i{color:#f3d27a}
 }
+/* mục Trợ lý chuẩn bị bài trên thanh menu (24/12/2026) */
+@media (max-width:720px){
+ #nav.mo .nv-p{width:236px}
+ #nav.mo .nv-p[data-v=so]{border-radius:0}
+ #nav.mo .nv-tl{bottom:calc(100% + 174px);border-radius:12px 12px 0 0}
+}
 </style>
 </head>
 <body>
@@ -824,6 +830,7 @@ footer{font-size:14px}
     <button type="button" class="nv-p" data-v="so"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 3v18M12.500 8H16M12.500 12H16"/></svg></i><span class="lf">Sổ quản lý</span><span class="ls">Sổ QL</span></button>
     <button type="button" class="nv-p" data-v="lich"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg></i><span class="lf">Lịch 35 tuần</span><span class="ls">Lịch</span></button>
     <button type="button" class="nv-p" data-v="hd"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.1"/></svg></i><span class="lf">Hướng dẫn</span><span class="ls">Hướng dẫn</span></button>
+    <button type="button" class="nv-p nv-tl" title="Mở trợ lý ở thẻ mới"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H11l-5 4.5V16H4Z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/></svg></i><span class="lf">Trợ lý chuẩn bị bài</span><span class="ls">Trợ lý</span></button>
     <button type="button" class="nv-them" id="nvThem" aria-expanded="false"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></i><span class="ls">Thêm</span></button>
   </div>
 </nav>
@@ -1806,6 +1813,10 @@ document.addEventListener("click",e=>{
   document.querySelector("main.wrap").style.minHeight="100vh";
   window.scrollTo({top:y});
 });
+</script>
+<script>
+/* mục Trợ lý chuẩn bị bài: mở trợ lý ở thẻ mới (24/12/2026) */
+document.addEventListener("click",e=>{ if(e.target.closest("#nav .nv-tl")) window.open(TRO_LY,"_blank","noopener"); });
 </script>
 </body>
 </html>
