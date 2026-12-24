@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<script>window.DEMO_CSV="cauhinh,tuan,17\ncauhinh,tuandau,11\ndslop,10A1,40\ndslop,10A6,40\ndslop,11A1,40\nlich,17,2026-12-21\nnv,17,10,Bài mẫu khối 10 (bản xem trước),Nội dung mẫu,SGK trang mẫu,Việc mẫu,Sản phẩm mẫu,1,Video mẫu,https://www.youtube.com/watch?v=v-6boxc1SNc,Infographic: Trang mẫu,https://quocphongsoxt.netlify.app/infographic/hang-doc/,Trang tra cứu mẫu,https://thuvienphapluat.vn\nnv,17,11,Bài mẫu khối 11 (bản xem trước),Nội dung mẫu,SGK trang mẫu,Việc mẫu,Sản phẩm mẫu,1\ncauhinh,td_ten,ngan\ncauhinh,td_link,an\nbangvang,10A1,16,Nguyễn Văn Mẫu,Nhận xét mẫu của thầy cho bài được tuyên dương.,https://drive.google.com/file/d/MAU/view\nbangvang,11A1,16,Trần Thị Thử,Nhận xét mẫu thứ hai.,https://drive.google.com/file/d/MAU2/view\n";</script>
+<script>window.DEMO_CSV="cauhinh,tuan,17\ncauhinh,tuandau,11\ndslop,10A1,40\ndslop,10A6,40\ndslop,11A1,40\nlich,17,2026-12-21\nnv,17,10,Bài mẫu khối 10 (bản xem trước),Nội dung mẫu,SGK trang mẫu,Việc mẫu,Sản phẩm mẫu,1,Video mẫu,https://www.youtube.com/watch?v=v-6boxc1SNc,Infographic: Trang mẫu,https://quocphongsoxt.netlify.app/infographic/hang-doc/,Trang tra cứu mẫu,https://thuvienphapluat.vn\nnv,17,11,Bài mẫu khối 11 (bản xem trước),Nội dung mẫu,SGK trang mẫu,Việc mẫu,Sản phẩm mẫu,1\ncauhinh,td_ten,ngan\ncauhinh,td_an,10A1:16\nbangvang,10A1,16,Nguyễn Văn Mẫu,Nhận xét mẫu của thầy cho bài được tuyên dương.,https://drive.google.com/file/d/MAU/view\nbangvang,11A1,16,Trần Thị Thử,Nhận xét mẫu thứ hai.,https://drive.google.com/file/d/MAU2/view\n";</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chuẩn bị bài GDQP&amp;AN – THPT Xuân Trường</title>
@@ -1363,7 +1363,9 @@ function renderHonor(){
   if(w==null){ $("honor").innerHTML='<section class="card"><p class="empty">Bảng vàng sẽ cập nhật sau khi thầy duyệt bài tuyên dương của từng lớp.</p></section>'; return; }
   const tenNgan=(D.cfg.td_ten||"").toLowerCase()==="ngan", anLink=(D.cfg.td_link||"").toLowerCase()==="an";
   const tenHien=t=>{ const p=String(t||"").trim().split(/\s+/); return tenNgan&&p.length>1?p[p.length-1]:String(t||"").trim(); };
-  const person=x0=>{ const x=anLink?{...x0,link:""}:x0; return `<article class="hp"><div class="hp-top"><svg class="hp-kh" viewBox="0 0 130 172" aria-hidden="true"><use href="#ghShield"/></svg><div><b>${esc(tenHien(x.ten))}</b><small>Lớp ${esc(x.lop)}</small></div></div>
+  const anDs=String(D.cfg.td_an||"").split(/[\s,;]+/).filter(Boolean).map(v=>v.includes(":")?v.toUpperCase():v);
+  const anBai=x=>{ const id=driveId(x.link||""); return anDs.includes(String(x.lop).trim().toUpperCase()+":"+(+x.tuan))||(!!id&&anDs.includes(id)); };
+  const person=x0=>{ const x=(anLink||anBai(x0))?{...x0,link:""}:x0; return `<article class="hp"><div class="hp-top"><svg class="hp-kh" viewBox="0 0 130 172" aria-hidden="true"><use href="#ghShield"/></svg><div><b>${esc(tenHien(x.ten))}</b><small>Lớp ${esc(x.lop)}</small></div></div>
       ${x.link?thumb(x.link):""}
       ${x.nx?`<p class="hp-nx${x.nx.length>170?" gon":""}">${esc(x.nx)}</p>${x.nx.length>170?'<button type="button" class="hp-mo" aria-expanded="false">Đọc cả nhận xét</button>':""}`:""}
       ${x.link?`<a class="hp-view" href="${esc(x.link)}" target="_blank" rel="noopener">Xem sản phẩm</a>`:""}</article>`; };
