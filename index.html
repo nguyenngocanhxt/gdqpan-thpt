@@ -611,9 +611,12 @@ body{overflow-x:visible!important}
 :root{--wmax:1200px}
 @media (min-width:761px){
  :root{--wmax:min(1280px,calc(100vw - 160px))}
- .hero{background-color:#0d150a!important;background-image:url('hero-d-trong.svg'),url('hero-d-cumbanhrang.svg'),url('hero-d-nen2.svg'),linear-gradient(#0d150a,#0d150a)!important;background-size:380px 380px,380px 361px,2057px 600px,100% 100%!important;background-position:calc(min(50vw - 650px,240px) - 380px) center,max(calc(50vw + 650px),calc(100vw - 240px)) center,min(calc(50vw - 797px),calc(100vw - 1517px)) center,0 0!important;background-repeat:no-repeat!important}
+ .hero{background-color:#0d150a!important;background-image:url('hero-d-trong.svg'),url('hero-d-cumbanhrang.svg'),url('hero-d-nen-song.svg'),linear-gradient(90deg,rgba(5,9,8,.6),rgba(5,9,8,.3) 42%,rgba(5,9,8,0) 62%),url('hero-d-song.svg')!important;background-size:380px 380px,380px 361px,2057px 600px,100% 100%,cover!important;background-position:calc(min(50vw - 650px,240px) - 380px) center,max(calc(50vw + 650px),calc(100vw - 240px)) center,min(calc(50vw - 797px),calc(100vw - 1517px)) center,0 0,center bottom!important;background-repeat:no-repeat!important}
  .hero>div{max-width:calc(var(--wmax) - 40px)!important}
 }
+</style>
+<style>/* nền sông Thạch Hãn thả hoa đăng 27/7 */
+@media (max-width:760px){.hero{background-color:#05090a!important;background-image:url('hero-d-m.svg'),linear-gradient(112deg,rgba(22,34,15,0) 64%,rgba(163,23,29,.42) 64.2%,rgba(120,13,19,.6) 100%),linear-gradient(rgba(5,9,8,.45),rgba(5,9,8,.45)),url('hero-d-song.svg')!important;background-size:124px 124px,100% 100%,100% 100%,cover!important;background-position:right 2px top 20px,0 0,0 0,center bottom!important;background-repeat:no-repeat!important}}
 </style>
 </body>
 </html>
