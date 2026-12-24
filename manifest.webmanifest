@@ -1,6 +1,6 @@
 {
-  "name": "Giáo dục quốc phòng và an ninh THPT",
-  "short_name": "GDQP-AN",
+  "name": "QPTHPT",
+  "short_name": "QPTHPT",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f180a",
