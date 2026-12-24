@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="960 110 480 480"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121c0c"/><stop offset=".55" stop-color="#1f2e16"/><stop offset="1" stop-color="#2e4322"/></linearGradient>
-<radialGradient id="glow" cx="1200" cy="350" r="360" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e2b444" stop-opacity=".34"/><stop offset=".5" stop-color="#e2b444" stop-opacity=".1"/><stop offset="1" stop-color="#e2b444" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow" cx="1200" cy="350" r="235" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e2b444" stop-opacity=".34"/><stop offset=".5" stop-color="#e2b444" stop-opacity=".1"/><stop offset="1" stop-color="#e2b444" stop-opacity="0"/></radialGradient>
 <radialGradient id="tl" cx="85%" cy="0%" r="60%"><stop offset="0" stop-color="#d9a62b" stop-opacity=".22"/><stop offset="1" stop-color="#d9a62b" stop-opacity="0"/></radialGradient>
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#d9a62b" stroke-opacity=".05"/></pattern>
 <linearGradient id="shr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8262d"/><stop offset="1" stop-color="#6e0f14"/></linearGradient>
