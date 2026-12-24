@@ -66,13 +66,21 @@ body:has(.pg:target) .tabbar a[href="#top"],body:has(#them:target) .tabbar a[hre
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1b2913">
 <meta name="apple-mobile-web-app-title" content="QPTHPT">
+<style>
+.list .hd a{font-size:13px;color:var(--red);font-weight:600;text-decoration:none}
+a.nw{color:inherit;text-decoration:none}a.nw:hover b{color:var(--red)}
+.nw .ng{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.it span.dcn{color:var(--muted);font-weight:600}
+.it a{font-size:13.5px;font-weight:700;color:var(--red);text-decoration:none}
+.send span.sm{opacity:.75;cursor:default}
+</style>
 </head>
 <body>
 <header>
 <div class="tb" style="background:#16220f;color:#dfe6d4;font-size:13px">
 <div style="max-width:var(--wmax,1200px);margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px">
-<span>Đường dây nóng: <span style="color:#e3c36a">[điền số]</span> · Email: <span style="color:#e3c36a">[điền email]</span></span>
-<span class="tb-soc">Facebook · Youtube · Zalo</span>
+<span>Liên hệ, góp ý: <a href="#hoi-dap" style="color:#e3c36a">mục Hỏi đáp, góp ý</a></span>
+<span class="tb-soc">Học liệu miễn phí · Năm học 2026–2027</span>
 </div>
 </div>
 <div style="background:var(--card);border-bottom:1px solid var(--line)">
@@ -134,7 +142,7 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 @media (max-width:960px){.two{grid-template-columns:1fr}}
 .feat{display:grid;grid-template-columns:1.1fr 1fr;gap:0;overflow:hidden}
 @media (max-width:700px){.feat{grid-template-columns:1fr}}
-.feat .img{min-height:300px;background:#3d5230 url('hero.jpg') center 35%/cover}
+.feat .img{min-height:300px;background:#3d5230 url('hero-vintage.jpg') 80% 50%/cover}
 .list{padding:8px 20px}
 .list .hd{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:2px solid var(--ol)}
 .list .hd b{font-size:16px;color:var(--ol)}
@@ -173,17 +181,17 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 .side a.q{flex:1}
 </style>
 <div class="wrap home" id="tin-noi-bat" style="padding-top:28px">
-<h2 class="ttl">Tin nổi bật <small>Thứ Tư, 23/12/2026</small></h2>
+<h2 class="ttl">Tin nổi bật <small id="homnay"></small></h2><script>(function(){var e=document.getElementById("homnay");if(!e)return;var t=new Date().toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"});e.textContent=t.charAt(0).toUpperCase()+t.slice(1);})();</script>
 <div class="two">
 <div>
 <div class="box feat">
-<div class="img fimg"><img src="hero.jpg" alt="Học sinh trong giờ học GDQP-AN"><div class="cap"><em>Hoạt động học sinh</em><b>Học sinh trong giờ thực hành GDQP-AN</b><span>[Ngày đăng]</span></div></div>
+<div class="img fimg"><img src="hero-vintage.jpg" alt="Mũ cối, ba lô và thư cũ – truyền thống người lính" style="object-position:80% 50%"><div class="cap"><em>Thông báo</em><b>Ra mắt Cổng học liệu GDQP-AN khối THPT</b><span>24/12/2026</span></div></div>
 <div class="list">
-<div class="hd"><b>Tin tức – Sự kiện</b><span>Xem tất cả →</span></div>
-<div class="nw"><span class="t"></span><div><b>Hội thao Giáo dục quốc phòng và an ninh</b><span class="ph">[Ngày đăng]</span></div></div>
-<div class="nw"><span class="t"></span><div><b>Tập huấn chuyên môn cho giáo viên GDQP-AN</b><span class="ph">[Ngày đăng]</span></div></div>
-<div class="nw"><span class="t"></span><div><b>Ra mắt bộ câu hỏi trắc nghiệm trực tuyến theo bài</b><span class="ph">[Ngày đăng]</span></div></div>
-<div class="nw"><span class="t"></span><div><b>Hướng dẫn chuẩn bị bài ở nhà cho học sinh</b><span class="ph">[Ngày đăng]</span></div></div>
+<div class="hd"><b>Tin tức – Sự kiện</b><a href="#tin-tuc">Xem tất cả →</a></div>
+<a class="nw" href="#van-ban"><span class="t"></span><div><b>Thông tư 89/2026/TT-BGDĐT sửa đổi quy định đánh giá học sinh THCS, THPT có hiệu lực</b><span class="ng">01/12/2026</span></div></a>
+<a class="nw" href="#van-ban"><span class="t"></span><div><b>Bộ GD&amp;ĐT hướng dẫn nhiệm vụ GDQP-AN năm học 2026–2027 (Công văn 5628/BGDĐT-GDQPAN)</b><span class="ng">20/08/2026</span></div></a>
+<a class="nw" href="#van-ban"><span class="t"></span><div><b>Kế hoạch Hội thi giáo viên dạy giỏi môn GDQP-AN năm 2026 (476/KH-BGDĐT)</b><span class="ng">26/03/2026</span></div></a>
+<div class="nw"><span class="t"></span><div><b>Tin hoạt động, hội thao, tập huấn của các trường sẽ được đăng khi có bài viết.</b><span class="ng">Đang cập nhật</span></div></div>
 </div>
 </div>
 </div>
@@ -285,12 +293,12 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 <h2 class="ttl">Tài liệu giáo viên</h2><div class="sw"><a class="on" href="#giao-vien">Giáo viên</a><a href="#hoc-sinh">Học sinh</a></div>
 <p class="lead">Sáu nhóm tài liệu theo quy trình: lập kế hoạch, lên lớp, đánh giá, lưu hồ sơ, bồi dưỡng.</p>
 <div class="g3">
-<div class="box it"><i>01</i><div><b>Kế hoạch dạy học</b><p>Phân phối chương trình lớp 10, 11, 12; kế hoạch tổ và cá nhân.</p><span>Xem tài liệu →</span></div></div>
-<div class="box it"><i>02</i><div><b>Kế hoạch bài dạy</b><p>Giáo án theo từng bài SGK, tiết lý thuyết và thực hành.</p><span>Xem tài liệu →</span></div></div>
-<div class="box it"><i>03</i><div><b>Bài giảng, video kỹ thuật</b><p>Slide trình chiếu; video điều lệnh, băng bó, sơ cứu.</p><span>Xem tài liệu →</span></div></div>
-<div class="box it"><i>04</i><div><b>Kiểm tra, đánh giá</b><p>Đề, hướng dẫn chấm, ma trận, bản đặc tả, phiếu chấm.</p><span>Xem tài liệu →</span></div></div>
-<div class="box it"><i>05</i><div><b>Hồ sơ, biểu mẫu</b><p>Sổ điểm, mẫu đánh giá thường xuyên, mẫu báo cáo.</p><span>Xem tài liệu →</span></div></div>
-<div class="box it"><i>06</i><div><b>Bồi dưỡng chuyên môn</b><p>Tập huấn, sáng kiến kinh nghiệm, ứng dụng AI trong dạy học.</p><span>Xem tài liệu →</span></div></div>
+<div class="box it"><i>01</i><div><b>Kế hoạch dạy học</b><p>Phân phối chương trình lớp 10, 11, 12; kế hoạch tổ và cá nhân.</p><span class="dcn">Đang cập nhật</span></div></div>
+<div class="box it"><i>02</i><div><b>Kế hoạch bài dạy</b><p>Giáo án theo từng bài SGK, tiết lý thuyết và thực hành.</p><span class="dcn">Đang cập nhật</span></div></div>
+<div class="box it"><i>03</i><div><b>Bài giảng, video kỹ thuật</b><p>Slide trình chiếu; video điều lệnh, băng bó, sơ cứu.</p><span class="dcn">Đang cập nhật</span></div></div>
+<div class="box it"><i>04</i><div><b>Kiểm tra, đánh giá</b><p>Đề, hướng dẫn chấm, ma trận, bản đặc tả, phiếu chấm.</p><span class="dcn">Đang cập nhật</span></div></div>
+<div class="box it"><i>05</i><div><b>Hồ sơ, biểu mẫu</b><p>Sổ điểm, mẫu đánh giá thường xuyên, mẫu báo cáo.</p><span class="dcn">Đang cập nhật</span></div></div>
+<div class="box it"><i>06</i><div><b>Bồi dưỡng chuyên môn</b><p>Tập huấn, sáng kiến kinh nghiệm, ứng dụng AI trong dạy học.</p><span class="dcn">Đang cập nhật</span></div></div>
 </div>
 </section>
 
@@ -355,20 +363,20 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 <h2 class="ttl">Tin tức – Sự kiện</h2>
 <p class="lead">Hoạt động, hội thao, tập huấn và thông báo mới của môn học.</p>
 <div class="box list" style="padding:6px 22px">
-<div class="nw"><span class="t p" style="background:#3d5230 url('hero.jpg') center/cover"></span><div><b>Học sinh trong giờ thực hành GDQP-AN</b><span class="ph">[Ngày đăng]</span></div></div>
-<div class="nw"><span class="t"></span><div><b>Hội thao Giáo dục quốc phòng và an ninh</b><span class="ph">[Ngày đăng]</span></div></div>
-<div class="nw"><span class="t"></span><div><b>Tập huấn chuyên môn cho giáo viên GDQP-AN</b><span class="ph">[Ngày đăng]</span></div></div>
-<div class="nw"><span class="t"></span><div><b>Ra mắt bộ câu hỏi trắc nghiệm trực tuyến theo bài</b><span class="ph">[Ngày đăng]</span></div></div>
-<div class="nw"><span class="t"></span><div><b>Hướng dẫn chuẩn bị bài ở nhà cho học sinh</b><span class="ph">[Ngày đăng]</span></div></div>
+<div class="nw"><span class="t p" style="background:#3d5230 url('hero-vintage.jpg') 80% 50%/cover"></span><div><b>Ra mắt Cổng học liệu GDQP-AN khối THPT</b><span class="ng">24/12/2026</span></div></div>
+<a class="nw" href="#van-ban"><span class="t"></span><div><b>Thông tư 89/2026/TT-BGDĐT sửa đổi quy định đánh giá học sinh THCS, THPT có hiệu lực</b><span class="ng">01/12/2026</span></div></a>
+<a class="nw" href="#van-ban"><span class="t"></span><div><b>Bộ GD&amp;ĐT hướng dẫn nhiệm vụ GDQP-AN năm học 2026–2027 (Công văn 5628/BGDĐT-GDQPAN)</b><span class="ng">20/08/2026</span></div></a>
+<a class="nw" href="#van-ban"><span class="t"></span><div><b>Kế hoạch Hội thi giáo viên dạy giỏi môn GDQP-AN năm 2026 (476/KH-BGDĐT)</b><span class="ng">26/03/2026</span></div></a>
+<div class="nw"><span class="t"></span><div><b>Tin hoạt động, hội thao, tập huấn của các trường sẽ được đăng khi có bài viết.</b><span class="ng">Đang cập nhật</span></div></div>
 </div>
 </section>
 <section id="cong-dong" class="sec wrap pg">
 <h2 class="ttl">Cộng đồng giáo viên</h2>
 <p class="lead">Kết nối giáo viên GDQP-AN các trường, sinh hoạt chuyên môn, cùng nhau tiến bộ.</p>
 <div class="g3">
-<div class="box it"><i>MG</i><div><b>Mạng lưới giáo viên</b><p>Danh sách thầy cô theo tỉnh, nhóm trao đổi chung.</p><span>Tham gia →</span></div></div>
-<div class="box it"><i>SH</i><div><b>Sinh hoạt chuyên môn</b><p>Lịch sinh hoạt trực tuyến, tài liệu từng buổi.</p><span>Xem lịch →</span></div></div>
-<div class="box it"><i>CS</i><div><b>Chia sẻ tài liệu</b><p>Tài liệu thầy cô đóng góp, góp ý thẩm định chéo.</p><span>Gửi tài liệu →</span></div></div>
+<div class="box it"><i>MG</i><div><b>Mạng lưới giáo viên</b><p>Danh sách thầy cô theo tỉnh, nhóm trao đổi chung.</p><span class="dcn">Sắp mở</span></div></div>
+<div class="box it"><i>SH</i><div><b>Sinh hoạt chuyên môn</b><p>Lịch sinh hoạt trực tuyến, tài liệu từng buổi.</p><span class="dcn">Sắp mở</span></div></div>
+<div class="box it"><i>CS</i><div><b>Chia sẻ tài liệu</b><p>Tài liệu thầy cô đóng góp, góp ý thẩm định chéo.</p><a href="#hoi-dap">Góp ý →</a></div></div>
 </div>
 </section>
 
@@ -379,10 +387,10 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 <div class="box">
 <details open><summary>Tài liệu trên trang có mất phí không?</summary><p>Không. Toàn bộ tài liệu được chia sẻ miễn phí cho giáo viên và học sinh.</p></details>
 <details><summary>Văn bản trên trang có phải bản chính thức không?</summary><p>Trang tổng hợp để tra cứu nhanh. Khi làm căn cứ pháp lý, thầy cô đối chiếu với bản gốc do cơ quan ban hành công bố.</p></details>
-<details><summary>Làm thế nào để đóng góp tài liệu?</summary><p>Thầy cô bấm "Gửi tài liệu" và điền thông tin. Ban quản trị xem xét trước khi đưa lên trang.</p></details>
+<details><summary>Làm thế nào để đóng góp tài liệu?</summary><p>Form nhận tài liệu đang được chuẩn bị. Khi mở, thầy cô điền thông tin và gửi tệp; ban quản trị xem xét, đối chiếu SGK trước khi đưa lên trang.</p></details>
 <details><summary>Học sinh dùng trang như thế nào?</summary><p>Chọn khối lớp ở mục Tài liệu học sinh, học theo từng bài, sau đó làm bài trắc nghiệm ở mục Quốc phòng số.</p></details>
 </div>
-<div class="send"><b>Gửi tài liệu, góp ý</b><p>Đóng góp tài liệu hay, báo lỗi hoặc đề xuất nội dung mới cho trang.</p><span>Gửi tài liệu</span></div>
+<div class="send"><b>Gửi tài liệu, góp ý</b><p>Đóng góp tài liệu hay, báo lỗi hoặc đề xuất nội dung mới cho trang. Form nhận tài liệu đang được chuẩn bị và sẽ mở tại đây.</p><span class="sm">Sắp mở</span></div>
 </div>
 </section>
 </main>
@@ -397,11 +405,11 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 </style>
 <footer class="foot">
 <div class="fc">
-<div><b>Giới thiệu</b><p>Cổng học liệu dùng chung dành cho giáo viên và học sinh các trường THPT, do giáo viên xây dựng và đóng góp. Đây không phải cổng thông tin chính thức của cơ quan nhà nước.</p><p style="color:#e3c36a;font-style:italic">Ban quản trị: [điền tên, đơn vị]</p></div>
+<div><b>Giới thiệu</b><p>Cổng học liệu dùng chung dành cho giáo viên và học sinh các trường THPT, do giáo viên xây dựng và đóng góp. Đây không phải cổng thông tin chính thức của cơ quan nhà nước.</p><p>Ban quản trị: thầy Nguyễn Ngọc Anh, giáo viên GDQP-AN, Trường THPT Xuân Trường.</p></div>
 <div><b>Chuyên mục</b><p><a href="#van-ban">Văn bản pháp lý</a></p><p><a href="#giao-vien">Tài liệu giáo viên</a></p><p><a href="#hoc-sinh">Tài liệu học sinh</a></p><p><a href="#quoc-phong-so">Quốc phòng số</a></p></div>
 <div><b>Kết nối</b><p><a href="#tin-tuc">Tin tức – Sự kiện</a></p><p><a href="#cong-dong">Cộng đồng giáo viên</a></p><p><a href="#hoi-dap">Hỏi đáp, góp ý</a></p></div>
 </div>
-<div class="cp">© 2026 GDQP-AN THPT. Chữ nghiêng màu vàng trong ngoặc [ ] là chỗ cần điền thông tin thật.</div>
+<div class="cp">© 2026 GDQP-AN THPT. Cập nhật lần cuối: 24/12/2026.</div>
 </footer>
 <style>
 /* Bản làm đẹp giao diện */
