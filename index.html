@@ -56,7 +56,7 @@ header>div:nth-child(2)>div{padding:10px 14px!important;gap:10px!important;flex-
 .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;height:68px;background:#16220f;border-top:3px solid #c9a13b;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#c9d2bd;font-size:11.5px;font-weight:600;border-radius:10px;cursor:pointer}
 .tabbar svg{width:21px;height:21px}
-.tabbar .on,body:has(#van-ban:target) .tabbar a[href="#van-ban"],body:has(#giao-vien:target) .tabbar a[href="#giao-vien"],body:has(#hoc-sinh:target) .tabbar a[href="#giao-vien"],body:has(#quoc-phong-so:target) .tabbar a[href="#quoc-phong-so"],body:has(#them:target) .tabbar a[href="#danh-muc"]{background:#2f4426;color:#f3d27a}
+.tabbar .on,body:has(#van-ban:target) .tabbar a[href="#van-ban"],body:has(#giao-vien:target) .tabbar a[href="#giao-vien"],body:has(#quoc-phong-so:target) .tabbar a[href="#quoc-phong-so"],body:has(#them:target) .tabbar a[href="#danh-muc"]{background:#2f4426;color:#f3d27a}
 body:has(.pg:target) .tabbar a[href="#top"],body:has(#them:target) .tabbar a[href="#top"]{background:transparent;color:#c9d2bd}
 }
 </style>
@@ -197,6 +197,27 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 <a class="q" href="#hoi-dap"><i>?</i>Hỏi đáp, góp ý</a>
 </div>
 </aside>
+</div>
+</div>
+<div class="wrap home hx">
+<div class="hx2">
+<div>
+<h2 class="ttl">Văn bản mới cập nhật</h2>
+<div class="box nvb">
+<a href="#van-ban"><span class="d"><b>20</b>08/2026</span><span><em>Công văn</em><b>Hướng dẫn nhiệm vụ GDQP-AN năm học 2026–2027</b><i>5628/BGDĐT-GDQPAN</i></span></a>
+<a href="#van-ban"><span class="d"><b>17</b>03/2026</span><span><em>Hợp nhất</em><b>Văn bản hợp nhất Luật Giáo dục quốc phòng và an ninh</b><i>48/VBHN-VPQH</i></span></a>
+<a href="#van-ban"><span class="d"><b>26</b>03/2026</span><span><em>Kế hoạch</em><b>Hội thi giáo viên dạy giỏi môn GDQP-AN năm 2026</b><i>476/KH-BGDĐT</i></span></a>
+<a href="#van-ban"><span class="d"><b>01</b>12/2026</span><span><em>Thông tư</em><b>Sửa đổi quy định đánh giá học sinh THCS, THPT (có hiệu lực)</b><i>89/2026/TT-BGDĐT</i></span></a>
+<a class="all" href="#van-ban">Xem tất cả 19 văn bản →</a>
+</div>
+</div>
+<div>
+<h2 class="ttl">Dành cho bạn</h2>
+<div class="who">
+<a class="gv" href="#giao-vien"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></i><b>Thầy cô giáo viên</b><span>Kế hoạch dạy học, giáo án, bài giảng, đề kiểm tra, hồ sơ, bồi dưỡng chuyên môn.</span><u>Vào tài liệu giáo viên →</u></a>
+<a class="hs" href="#hoc-sinh"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></i><b>Các em học sinh</b><span>Tóm tắt bài, câu hỏi tự kiểm tra và phiếu chuẩn bị bài cho lớp 10, 11, 12.</span><u>Vào tài liệu học sinh →</u></a>
+</div>
+</div>
 </div>
 </div>
 
@@ -513,7 +534,34 @@ body:has(#tin-tuc:target) .tabbar a[href="#them"],body:has(#cong-dong:target) .t
 .sw{margin-left:0}
 }
 </style>
+<style>
+/* khối trang chủ mới */
+.hx{padding-top:40px}
+.hx2{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+.nvb a{display:flex;gap:16px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);transition:background .15s}
+.nvb a:first-child{border-top:0}
+.nvb a:hover{background:#fbfaf3}
+.nvb .d{flex:none;width:58px;text-align:center;border-radius:10px;background:linear-gradient(135deg,#3d5230,#2a3a20);color:#e3c36a;font-size:11px;font-weight:600;padding:6px 0;line-height:1.2}
+.nvb .d b{display:block;font-size:20px;color:#f5f3ea}
+.nvb em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6d1f}
+.nvb span>b{display:block;font-size:14.5px;line-height:1.4;margin:2px 0}
+.nvb i{font-style:normal;font-size:12.5px;color:var(--muted)}
+.nvb a.all{justify-content:center;font-size:14px;font-weight:700;color:var(--red);background:var(--oll)}
+.who{display:grid;gap:16px}
+.who a{display:block;border-radius:12px;padding:22px 22px 20px;color:#f3f5ee;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s}
+.who a:hover{transform:translateY(-3px)}
+.who a:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:2px solid rgba(227,195,106,.35)}
+.who .gv{background:linear-gradient(135deg,#3d5230,#1f2e17)}
+.who .hs{background:linear-gradient(135deg,#8c1218,#5e0b10)}
+.who i{display:flex;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);align-items:center;justify-content:center;color:#f3d27a;margin-bottom:12px}
+.who i svg{width:24px;height:24px}
+.who b{display:block;font-size:18px;margin-bottom:6px}
+.who span{display:block;font-size:14px;opacity:.88;margin-bottom:12px}
+.who u{text-decoration:none;font-size:13.5px;font-weight:700;color:#f3d27a}
+@media (max-width:960px){.hx2{grid-template-columns:1fr}}
+@media (max-width:760px){.hx{padding-top:28px}.nvb a{padding:12px 14px;gap:12px}.tabbar a{font-size:10.5px}.tabbar svg{width:20px;height:20px}}
+</style>
 <nav class="sheet" id="them" aria-label="Mục khác"><div class="sh-in"><div class="sh-hd"><b>Mục khác</b></div><a href="#tin-tuc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/></svg></i><span><b>Tin tức – Sự kiện</b><em>Hoạt động, hội thao, thông báo</em></span></a><a href="#cong-dong"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/></svg></i><span><b>Cộng đồng giáo viên</b><em>Mạng lưới, sinh hoạt chuyên môn</em></span></a><a href="#hoi-dap"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.3c0 1.7-2.1 2-2.1 3.2M12 16.8h.01"/></svg></i><span><b>Hỏi đáp, góp ý</b><em>Thắc mắc, gửi tài liệu</em></span></a></div></nav>
-<nav class="tabbar" aria-label="Thanh điều hướng điện thoại"><a class="on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Trang chủ</a><a href="#van-ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Văn bản</a><a href="#giao-vien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Tài liệu</a><a href="#quoc-phong-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z"/></svg>QP số</a><a href="#them"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Thêm</a></nav>
+<nav class="tabbar" aria-label="Thanh điều hướng điện thoại"><a class="on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Trang chủ</a><a href="#van-ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Văn bản</a><a href="#giao-vien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Giáo viên</a><a href="#hoc-sinh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Học sinh</a><a href="#quoc-phong-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z"/></svg>QP số</a><a href="#them"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Thêm</a></nav>
 </body>
 </html>
