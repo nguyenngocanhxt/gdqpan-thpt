@@ -75,7 +75,10 @@ a.nw{color:inherit;text-decoration:none}a.nw:hover b{color:var(--red)}
 .send span.sm{opacity:.75;cursor:default}
 .qps .tile .qs{margin:0 0 8px;padding-left:18px;font-size:13.5px;color:var(--muted);grid-column:2}
 .qps .tile .qs li{margin:3px 0}
-.qps .tile .qn{font-size:13px!important;font-style:italic}
+.qps .tile .qn{font-size:13px!important;font-style:italic;grid-column:2}
+.qps .tile>b,.qps .tile>p,.qps .tile>ul,.qps .tile>ol{grid-column:2}
+.qps .tile>svg{grid-row:1/span 2!important}
+.qps .tile:after{grid-column:2!important}
 .qps .tile:after{content:"Đang cập nhật"!important;color:var(--muted)!important;font-weight:600!important}
 .qps .tile.t-tn:after{content:"Mở sau 03/01/2027"!important;color:var(--red)!important;font-weight:700!important}
 .qps .tile.t-ai:after{content:"Trợ lý dùng chung mở sau 04/04/2027"!important;color:var(--red)!important;font-weight:700!important}
