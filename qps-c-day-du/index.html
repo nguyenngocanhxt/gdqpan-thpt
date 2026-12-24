@@ -803,13 +803,18 @@ footer{font-size:14px}
  #nav.mo .nv-tl{bottom:calc(100% + 174px);border-radius:12px 12px 0 0}
 }
 </style>
+<link rel="icon" type="image/svg+xml" href="logo-khien.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b2913">
+<meta name="apple-mobile-web-app-title" content="Chuẩn bị bài">
 </head>
 <body>
 <div class="gh-top"><div class="wrap"><div class="meta" id="meta"><span class="pill">Đang tải dữ liệu…</span></div><span class="gh-nh">Năm học 2026–2027</span></div></div>
 <header class="gh-head">
   <div class="wrap">
     <div class="gh-brand">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#33482a" stroke="#d3a63f" stroke-width="2"/><circle cx="32" cy="32" r="26" fill="none" stroke="#d3a63f" stroke-width="1" stroke-dasharray="1 2.6"/><use href="#ghShield" x="16.5" y="11" width="31" height="41"/></svg>
+      <img class="gh-logo" src="logo-khien.svg" width="64" height="64" alt="Ảnh đại diện trang web" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))">
       <div><b>Giáo dục quốc phòng và an ninh</b><small>Chuẩn bị bài ở nhà · THPT Xuân Trường</small></div>
     </div>
     <button type="button" class="gh-tog" id="ghTog" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="ghFind"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
@@ -856,7 +861,7 @@ footer{font-size:14px}
 .gc-p{font-size:15px;margin-bottom:20px}.gc-bt a{flex:1;justify-content:center;padding:12px 10px;font-size:14px;gap:6px}.gc-bt svg{width:16px;height:16px}
 .gc-st{margin-top:22px}.gc-st div{padding:10px}.gc-st b{font-size:16px}.gc-st span{font-size:11px}}
 </style>
-<section class="gh-hero gc-hero" data-view="home" aria-label="Giới thiệu" style="background-color:#0d150a">
+<section class="gh-hero gc-hero" data-view="home" aria-label="Giới thiệu" style="background-color:#05080a">
   <div class="gc-in"><div class="gc-tx">
     <p class="gc-k"><i></i>GDQP&amp;AN · THPT Xuân Trường</p>
     <h1>Chuẩn bị bài<span>ở nhà</span></h1>
@@ -865,6 +870,26 @@ footer{font-size:14px}
     <div class="gc-st"><div><b>35</b><span>tuần, có lịch sẵn</span></div><div><b>Hằng tuần</b><span>nhiệm vụ chuẩn bị</span></div><div><b>Điểm TX</b><span>từ bài chuẩn bị</span></div></div>
   </div></div>
 </section>
+<style>
+/* đồng bộ với trang GDQP-AN: nền sông Thạch Hãn đêm 27/7 thả hoa đăng, hào quang tỏa từ khiên */
+.gh-brand .gh-logo{flex:0 0 auto;width:64px;height:64px}
+@media (min-width:721px) and (max-width:940px){.gh-brand .gh-logo{width:54px;height:54px}}
+@media (max-width:720px){.gh-brand .gh-logo{width:42px;height:42px}}
+@media (min-width:761px){
+.gc-hero{--sx:min(calc(50vw + 380px),calc(100vw - 250px));background:
+url('hero-d-nen-song.svg') calc(var(--sx) - 1028.5px) center/2057px 600px no-repeat,
+linear-gradient(90deg,rgba(5,9,8,.72),rgba(5,9,8,.45) 40%,rgba(5,9,8,0) 62%),
+url('hero-c-song.svg') calc(var(--sx) - 1800px) bottom/3600px 600px no-repeat,
+#05080a!important}
+.gc-hero h1{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.gc-p{color:#e9e4d4;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.gc-st{background:rgba(5,9,8,.6)}
+}
+@media (max-width:760px){
+.gc-hero{background:url('hero-d-m-song.svg') right -48px top -28px/220px 220px no-repeat,linear-gradient(rgba(5,9,8,.45),rgba(5,9,8,.45)),url('hero-c-song.svg') 56% bottom/auto 100% no-repeat,#05080a!important}
+.gc-hero h1,.gc-p{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+}
+</style>
 <!-- HẾT ĐẦU TRANG PHƯƠNG ÁN C -->
 <main class="wrap">
   <div id="banner"></div>
