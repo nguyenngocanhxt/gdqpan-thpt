@@ -65,13 +65,13 @@ body:has(.pg:target) .tabbar a[href="#top"],body:has(#them:target) .tabbar a[hre
 <body>
 <header>
 <div class="tb" style="background:#16220f;color:#dfe6d4;font-size:13px">
-<div style="max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px">
+<div style="max-width:var(--wmax,1200px);margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px">
 <span>Đường dây nóng: <span style="color:#e3c36a">[điền số]</span> · Email: <span style="color:#e3c36a">[điền email]</span></span>
 <span class="tb-soc">Facebook · Youtube · Zalo</span>
 </div>
 </div>
 <div style="background:var(--card);border-bottom:1px solid var(--line)">
-<div style="max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<div style="max-width:var(--wmax,1200px);margin:0 auto;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
 <a class="brand" href="#top" style="display:flex;align-items:center;gap:14px">
 <svg class="brand-logo" width="58" height="58" viewBox="0 0 120 120" role="img" aria-label="Ảnh đại diện trang web"><circle cx="60" cy="60" r="57" fill="#3d5230" stroke="#c9a13b" stroke-width="5"/><circle cx="60" cy="60" r="47" fill="none" stroke="#c9a13b" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M60 20 L90 31 V58 C90 78 77 92 60 99 C43 92 30 78 30 58 V31 Z" fill="#a3171d" stroke="#e3c36a" stroke-width="3"/><polygon transform="translate(60,58) scale(1.28) translate(-60,-52)" points="60,33 64.7,47 79.5,47 67.5,55.8 72,70 60,61.3 48,70 52.5,55.8 40.5,47 55.3,47" fill="#f2c94c"/></svg>
 <span style="line-height:1.25"><b class="brand-t" style="display:block;font-size:19px;color:var(--ol);letter-spacing:.01em">GIÁO DỤC QUỐC PHÒNG VÀ AN NINH</b><span class="brand-s" style="font-size:13px;letter-spacing:.14em;color:var(--red);font-weight:700">CỔNG HỌC LIỆU KHỐI THPT TOÀN QUỐC</span></span>
@@ -81,7 +81,7 @@ body:has(.pg:target) .tabbar a[href="#top"],body:has(#them:target) .tabbar a[hre
 </div>
 <style>
 .menu{background:#3d5230;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.12);border-bottom:3px solid #c9a13b}
-.menu .w{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap}
+.menu .w{max-width:var(--wmax,1200px);margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap}
 .menu .m{position:relative}
 .menu .m>a{display:block;padding:14px 16px;color:#f3f5ee;font-weight:700;font-size:14px;letter-spacing:.02em}
 .menu .m:hover>a{background:#2a3a20}
@@ -102,7 +102,7 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 <div class="m"><a href="#hoi-dap">HỎI ĐÁP</a></div>
 </div></nav>
 <div id="top" class="home hero" style="background-color:#16220f;background-image:url('hero-d.svg');background-size:cover;background-position:right center;padding:72px 20px 76px">
-<div style="max-width:1200px;margin:0 auto">
+<div style="max-width:var(--wmax,1200px);margin:0 auto">
 <div style="max-width:540px">
 <span class="hero-k" style="display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e3c36a;border-bottom:2px solid #c9a13b;padding-bottom:6px"><i></i>Dành cho các trường THPT toàn quốc</span>
 <h1 class="hero-h" style="margin:14px 0 10px;font-size:44px;line-height:1.15;font-weight:800;color:#f5f3ea">Giáo dục quốc phòng<br><span class="hero-g">và an ninh</span></h1>
@@ -119,7 +119,7 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 </header>
 
 <style>
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.wrap{max-width:var(--wmax,1200px);margin:0 auto;padding:0 20px}
 .ttl{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:22px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.01em}
 .ttl:before{content:"";width:5px;height:26px;background:var(--red);border-radius:2px}
 .ttl small{font-size:15px;font-weight:600;color:var(--muted);text-transform:none}
@@ -384,11 +384,11 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 
 <style>
 .foot{margin-top:52px;background:#16220f;color:#dfe6d4;padding:44px 20px 26px;font-size:14px;border-top:3px solid #c9a13b}
-.fc{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.fc{max-width:var(--wmax,1200px);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
 @media (max-width:760px){.fc{grid-template-columns:1fr}}
 .foot b{display:block;font-size:15px;margin-bottom:10px;color:#e3c36a}
 .foot p{margin:0 0 6px;opacity:.85}
-.cp{max-width:1200px;margin:30px auto 0;padding-top:16px;border-top:1px solid rgba(223,230,212,.15);font-size:12.5px;opacity:.65}
+.cp{max-width:var(--wmax,1200px);margin:30px auto 0;padding-top:16px;border-top:1px solid rgba(223,230,212,.15);font-size:12.5px;opacity:.65}
 </style>
 <footer class="foot">
 <div class="fc">
@@ -607,14 +607,13 @@ body{overflow-x:visible!important}
 .hero-f{margin-top:22px!important}.hero-f span{padding:10px!important;font-size:11px!important}.hero-f b{font-size:16px!important}}
 </style>
 <nav class="tabbar" aria-label="Thanh điều hướng điện thoại"><a class="on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Trang chủ</a><a href="#van-ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Văn bản</a><a href="#giao-vien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Giáo viên</a><a href="#hoc-sinh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Học sinh</a><a href="#quoc-phong-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z"/></svg>QP số</a><a href="#them"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Thêm</a></nav>
-<style>/* đầu trang D: khiên làm tâm, dải đỏ chéo và tia sáng quanh khiên, khiên nằm trong khung nội dung, chữ thẳng hàng logo (24/12/2026) */
+<style>/* đầu trang D: khiên làm tâm; trống đồng bên trái và cụm bánh răng bên phải đối xứng ngoài khung nội dung; khung rộng 1240 thẳng hàng logo, menu (24/12/2026) */
+:root{--wmax:1200px}
 @media (min-width:761px){
- .hero{background-color:#0d150a!important;background-image:url('hero-d-trong.svg'),url('hero-d-banhrang.svg'),linear-gradient(#0d150a,#0d150a)!important;background-size:420px 420px,2057px 600px,100% 100%!important;background-position:calc(max(80px,50vw - 700px) - 424px) center,min(calc(50vw - 717px),calc(100vw - 1497px)) center,0 0!important;background-repeat:no-repeat!important}
- .hero>div{max-width:min(1400px,calc(100vw - 160px))!important}
+ :root{--wmax:min(1280px,calc(100vw - 160px))}
+ .hero{background-color:#0d150a!important;background-image:url('hero-d-trong.svg'),url('hero-d-cumbanhrang.svg'),url('hero-d-nen2.svg'),linear-gradient(#0d150a,#0d150a)!important;background-size:380px 380px,380px 304px,2057px 600px,100% 100%!important;background-position:calc(max(50vw - 620px,100px) - 390px) center,calc(min(50vw + 620px,100vw - 100px) + 10px) bottom,min(calc(50vw - 797px),calc(100vw - 1517px)) center,0 0!important;background-repeat:no-repeat!important}
+ .hero>div{max-width:calc(var(--wmax) - 40px)!important}
 }
-
-@media (min-width:1500px){.hero>div{max-width:min(1400px,calc(100vw - 300px))!important}.hero{background-position:calc(max(150px,50vw - 700px) - 424px) center,min(calc(50vw - 717px),calc(100vw - 1567px)) center,0 0!important}}
-@media (min-width:761px) and (max-width:1499px){.hero{background-image:url('hero-d-trong-mo.svg'),url('hero-d-banhrang.svg'),linear-gradient(#0d150a,#0d150a)!important}}
 </style>
 </body>
 </html>
