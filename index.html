@@ -104,12 +104,12 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 <div id="top" class="home hero" style="background-color:#16220f;background-image:url('hero-d.svg');background-size:cover;background-position:right center;padding:72px 20px 76px">
 <div style="max-width:1200px;margin:0 auto">
 <div style="max-width:540px">
-<span class="hero-k" style="display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e3c36a;border-bottom:2px solid #c9a13b;padding-bottom:6px">Dành cho các trường THPT toàn quốc</span>
+<span class="hero-k" style="display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e3c36a;border-bottom:2px solid #c9a13b;padding-bottom:6px"><i></i>Dành cho các trường THPT toàn quốc</span>
 <h1 class="hero-h" style="margin:14px 0 10px;font-size:44px;line-height:1.15;font-weight:800;color:#f5f3ea">Giáo dục quốc phòng<br><span class="hero-g">và an ninh</span></h1>
 <p class="hero-p" style="margin:0 0 22px;font-size:17px;color:#d9e0cf;max-width:480px">Văn bản chỉ đạo, học liệu và công cụ số cho giáo viên và học sinh, sắp xếp khoa học, tra cứu thuận tiện, sử dụng miễn phí.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
-<a href="#van-ban" style="background:#a3171d;color:#fff;font-weight:700;padding:13px 24px;border-radius:6px;font-size:15px">Tra cứu văn bản</a>
-<a href="#quoc-phong-so" style="border:1.5px solid #c9a13b;color:#f0d68a;font-weight:700;padding:12px 22px;border-radius:6px;font-size:15px">Quốc phòng số</a>
+<a href="#van-ban" style="background:#a3171d;color:#fff;font-weight:700;padding:13px 24px;border-radius:6px;font-size:15px">Tra cứu văn bản<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#quoc-phong-so" style="border:1.5px solid #c9a13b;color:#f0d68a;font-weight:700;padding:12px 22px;border-radius:6px;font-size:15px"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>Quốc phòng số</a>
 </div>
 <div class="hero-f"><span><b>19</b> văn bản pháp lý</span><span><b>3</b> khối lớp 10, 11, 12</span><span><b>Miễn phí</b> cho mọi trường</span></div>
 
@@ -586,6 +586,26 @@ body{overflow-x:visible!important}
 .hero-f b{font-size:16px}}
 </style>
 <style>@media (max-width:760px){.hero{background-image:url('hero-d-m.svg'),linear-gradient(112deg,rgba(22,34,15,0) 64%,rgba(163,23,29,.5) 64.2%,rgba(120,13,19,.75) 100%)!important;background-size:124px 124px,100% 100%!important;background-position:right 2px top 20px,0 0!important;background-repeat:no-repeat!important}}</style>
+<style>/* Khối chữ đầu trang đồng bộ với trang Chuẩn bị bài */
+.hero{min-height:440px;display:flex;align-items:center;padding-top:44px!important;padding-bottom:44px!important}.hero>div{width:100%}
+.hero-k{display:inline-flex!important;align-items:center;gap:10px;border:1px solid rgba(227,195,106,.45)!important;background:rgba(227,195,106,.08);padding:7px 14px 7px 12px!important;border-radius:999px;font-size:12px!important;letter-spacing:.16em!important;position:relative}
+.hero-k i{width:8px;height:8px;border-radius:50%;background:#e3c36a;box-shadow:0 0 0 4px rgba(227,195,106,.18),0 0 12px #e3c36a}
+.hero-k:after{content:"";position:absolute;left:100%;top:50%;width:90px;height:1px;background:linear-gradient(90deg,rgba(227,195,106,.6),transparent)}
+.hero-h{font-size:62px!important;line-height:1.04!important;letter-spacing:-.02em;margin:20px 0 16px!important;padding-left:22px;border-left:5px solid #c3141c}
+.hero-h br{display:none}.hero-g{display:block}
+.hero-p{font-size:18px!important;color:#d3dbc8!important;max-width:500px!important;margin-bottom:30px!important}
+.hero a{display:inline-flex!important;align-items:center;gap:10px;padding:15px 24px!important;font-size:15.5px!important;border-radius:8px!important}
+.hero a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hero a[href="#van-ban"]{background:linear-gradient(180deg,#c0212a,#9a131a)!important}.hero a[href="#quoc-phong-so"]{background:rgba(227,195,106,.06)}
+.hero-f{margin-top:30px!important;padding-top:0!important;max-width:520px!important;border:1px solid rgba(227,195,106,.22)!important;border-radius:10px;background:rgba(13,21,10,.55)}
+.hero-f span{padding:12px 18px!important;font-size:12.5px!important}.hero-f span+span{border-left:1px solid rgba(227,195,106,.22)!important}
+.hero-f b{font-size:22px!important;margin-bottom:4px!important}
+@media (max-width:760px){.hero{min-height:0;display:block;padding:26px 16px 28px!important}
+.hero-k{font-size:10px!important;letter-spacing:.1em!important;padding:6px 11px 6px 10px!important}.hero-k:after{display:none}
+.hero-h{font-size:34px!important;margin:16px 0 12px!important;padding-left:14px;border-left-width:4px;max-width:calc(100% - 120px)!important}
+.hero-p{font-size:15px!important;margin-bottom:20px!important}.hero a{justify-content:center;padding:12px 10px!important;font-size:14px!important;gap:6px}.hero a svg{width:16px;height:16px}
+.hero-f{margin-top:22px!important}.hero-f span{padding:10px!important;font-size:11px!important}.hero-f b{font-size:16px!important}}
+</style>
 <nav class="tabbar" aria-label="Thanh điều hướng điện thoại"><a class="on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Trang chủ</a><a href="#van-ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Văn bản</a><a href="#giao-vien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Giáo viên</a><a href="#hoc-sinh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Học sinh</a><a href="#quoc-phong-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z"/></svg>QP số</a><a href="#them"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Thêm</a></nav>
 </body>
 </html>
