@@ -1797,6 +1797,16 @@ renderHome();
   tog.addEventListener("click",()=>{ const b=!wrap.classList.contains("open"); mo(b); if(b) q.focus(); });
 })();
 </script>
+<script>
+/* bấm mục trên thanh menu: phần trên cuộn khuất, chỉ còn thanh menu, giống trang GDQP-AN (24/12/2026) */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("#nav [data-v]"); if(!b||b.dataset.v==="home") return;
+  const t=document.querySelector(".gh-top"), h=document.querySelector(".gh-head");
+  const y=(t?t.offsetHeight:0)+(h?h.offsetHeight:0);
+  document.querySelector("main.wrap").style.minHeight="100vh";
+  window.scrollTo({top:y});
+});
+</script>
 </body>
 </html>
 
