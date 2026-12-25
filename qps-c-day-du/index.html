@@ -632,6 +632,14 @@ html:has(.nw[open]){overflow:hidden}
   .nw .sx>.sx-f{order:1} .nw .sx>.sx-cl{order:2}
   .nw .sx-h>div{grid-template-columns:minmax(0,1fr)} .nw .sx-h .status{grid-column:1;grid-row:auto;justify-self:start;margin-top:5px}
 }
+/* Cửa sổ Nộp bài: màu 3 khung (25/12/2026) */
+.nw .sx{--sxp:16px;box-shadow:0 4px 14px rgba(20,30,15,.08);overflow:hidden}
+.nw .sx>.sx-h{margin:calc(-1*var(--sxp)) calc(-1*var(--sxp)) 0;padding:14px var(--sxp) 13px;background:linear-gradient(180deg,var(--vn),#fff);border-bottom:1px solid var(--vl);box-shadow:inset 0 4px 0 var(--vt)}
+.nw .sx-h .status.s-info{background:#fff;color:var(--vt);border:1px solid var(--vl)}
+.nw .sx>.sx-hl{border-left:4px solid var(--vt)}
+.nw .sx-hl .count div{background:#fff;color:var(--vt);border:1px solid var(--vl);border-bottom:3px solid var(--gold);box-shadow:0 1px 3px rgba(20,30,15,.08)}
+.nw .sx-hl .count b{color:var(--vt);font-weight:800} .nw .sx-hl .count span{color:var(--muted);font-weight:600}
+@media (max-width:600px){ .nw .sx{--sxp:14px} }
 /* ===== Trang chủ (24/12/2026) ===== */
 .gh-hero .wrap{display:block;min-height:0;position:relative} .gh-tx{max-width:560px;padding:54px 0 92px}
 .hm button{cursor:pointer} .hm button:focus-visible,.hm a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
