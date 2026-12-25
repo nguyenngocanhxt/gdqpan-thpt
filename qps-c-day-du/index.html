@@ -657,7 +657,20 @@ html:has(.nw[open]){overflow:hidden}
    riêng tên học sinh chữ vàng ánh kim, khiên đỏ không nền (theo ý thầy) ===== */
 #honor .hk-h small{padding:2px 10px;border-radius:999px;background:var(--olive-50);border:1px solid var(--olive-100);font-size:13px;font-weight:700;color:var(--olive-800)}
 #honor .hp-top{gap:14px}
-#honor .hp-kh{flex:none;width:40px;height:46px}
+#honor .hp-kh{flex:none;width:44px;height:48px}
+/* Tuyên dương – trau chuốt (25/12/2026 tối): cùng màu các mục, chỉ thêm nhịp thở, vạch ngăn, huy chương */
+.hv-head[data-view=vang] h2{display:flex;align-items:center;gap:10px}
+.hv-head[data-view=vang] h2::before{content:"";flex:none;width:30px;height:33px;background:url('cup-tuyen-duong.svg') center/contain no-repeat}
+#honor .hk{margin-bottom:28px}
+#honor .hk-h{margin-bottom:14px}
+#honor .hp{padding:18px 18px 16px}
+#honor .hp-top{padding-bottom:12px;border-bottom:1px solid var(--line)}
+#honor .hp .thumb{margin-top:14px}
+#honor .hp-nx{margin-top:12px}
+#honor .td-k li:first-child{margin:0 -10px;padding:0 10px;border-radius:9px;background:var(--gold-100)}
+#honor .rk.top.r2{background:linear-gradient(180deg,#eef0f2,#b9c0c6);color:#2b3035}
+#honor .rk.top.r3{background:linear-gradient(180deg,#ecc4a0,#b97d4e);color:#2b1606}
+#honor .rk.top.r1{background:linear-gradient(180deg,#f3d98a,#d4a62a);color:#2a1f00}
 #honor .hp-top b{font-size:18px;font-weight:800;color:#9a6a00;background:linear-gradient(180deg,#b8860b 0%,#9a6a00 55%,#7a5200 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 #honor .hp-top small{display:block;margin-top:1px;color:var(--olive-700);font-weight:600}
 #honor .hp-mo{color:var(--olive-700);font-weight:700}
@@ -1392,7 +1405,7 @@ function renderHonor(){
   const tenHien=t=>{ const p=String(t||"").trim().split(/\s+/); return tenNgan&&p.length>1?p[p.length-1]:String(t||"").trim(); };
   const anDs=String((D.cfg.td_an||"")+" 10A1:16").split(/[\s,;]+/).filter(Boolean).map(v=>v.includes(":")?v.toUpperCase():v);
   const anBai=x=>{ const id=driveId(x.link||""); return anDs.includes(String(x.lop).trim().toUpperCase()+":"+(+x.tuan))||(!!id&&anDs.includes(id)); };
-  const person=x0=>{ const x=(anLink||anBai(x0))?{...x0,link:""}:x0; return `<article class="hp"><div class="hp-top"><img class="hp-kh" src="cup-tuyen-duong.svg" width="40" height="46" alt="" aria-hidden="true"><div><b>${esc(tenHien(x.ten))}</b><small>Lớp ${esc(x.lop)}</small></div></div>
+  const person=x0=>{ const x=(anLink||anBai(x0))?{...x0,link:""}:x0; return `<article class="hp"><div class="hp-top"><img class="hp-kh" src="cup-tuyen-duong.svg" width="44" height="48" alt="" aria-hidden="true"><div><b>${esc(tenHien(x.ten))}</b><small>Lớp ${esc(x.lop)}</small></div></div>
       ${x.link?thumb(x.link):""}
       ${x.nx?`<p class="hp-nx${x.nx.length>170?" gon":""}">${esc(x.nx)}</p>${x.nx.length>170?'<button type="button" class="hp-mo" aria-expanded="false">Đọc cả nhận xét</button>':""}`:""}
       ${x.link?`<a class="hp-view" href="${esc(x.link)}" target="_blank" rel="noopener">Xem sản phẩm</a>`:""}</article>`; };
