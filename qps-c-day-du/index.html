@@ -832,7 +832,7 @@ footer{font-size:14px}
     <button type="button" class="nv-p" data-v="so"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 3v18M12.500 8H16M12.500 12H16"/></svg></i><span class="lf">Sổ quản lý</span><span class="ls">Sổ QL</span></button>
     <button type="button" class="nv-p" data-v="lich"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg></i><span class="lf">Lịch 35 tuần</span><span class="ls">Lịch</span></button>
     <button type="button" class="nv-p" data-v="hd"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.1"/></svg></i><span class="lf">Hướng dẫn</span><span class="ls">Hướng dẫn</span></button>
-    <button type="button" class="nv-p nv-tl" title="Mở trợ lý ở thẻ mới"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H11l-5 4.5V16H4Z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/></svg></i><span class="lf">Trợ lý chuẩn bị bài</span><span class="ls">Trợ lý</span></button>
+    <button type="button" class="nv-p nv-tl" title="Trợ lý đang tạm dừng"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H11l-5 4.5V16H4Z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/></svg></i><span class="lf">Trợ lý chuẩn bị bài</span><span class="ls">Trợ lý</span></button>
     <button type="button" class="nv-them" id="nvThem" aria-expanded="false"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></i><span class="ls">Thêm</span></button>
   </div>
 </nav>
@@ -1272,7 +1272,7 @@ function renderTask(){
     <div class="tk-2"><div><h3 class="tk-h">Việc cần làm</h3><ol class="steps">${steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>
     <aside><div class="product${t.cosp&&t.sp?"":" ko"}"><b>Sản phẩm cần nộp</b>${t.cosp&&t.sp?esc(t.sp):"Tuần này chỉ chuẩn bị bài, không nộp sản phẩm."}</div>
     ${t.vids.length||t.pdf||f?`<h3 class="tk-h">Tài liệu</h3><div class="videos">${t.vids.map(([n,u])=>{ const id=ytId(u); const loai=id?"Video":ig(n)?"Infographic":"Trang web"; return `<a class="vid${id?"":ig(n)?" ig":" web"}" href="${esc(u)}" target="_blank" rel="noopener"><span class="th" style="${id?`background-image:url(https://i.ytimg.com/vi/${id}/mqdefault.jpg)`:""}"></span><span><b>${esc((n||loai).replace(/^infographic:\s*/i,""))}</b><small>${loai}</small></span></a>`; }).join("")}${t.pdf?`<a class="vid ig" href="${esc(t.pdf)}" target="_blank" rel="noopener"><span class="th"></span><span><b>File nhiệm vụ</b><small>PDF</small></span></a>`:""}${f?`<a class="vid ig" href="${esc(f.link)}" target="_blank" rel="noopener"><span class="th"></span><span><b>Bài hay khối ${khoi} · tuần ${w}</b><small>${esc(f.gc||"Bài thầy chọn để cả khối học hỏi")}</small></span></a>`:""}</div>`:""}
-    ${khoi<12?`<a class="tro-ly" href="https://notebook.google.com/notebook/293838da-d60e-41e3-8fb7-ea3c500f4415" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H11l-5 4.500V16H4Z"/><path d="M8.500 8.500h7M8.500 11.500h4.500"/></svg></i><span><b>Hỏi Trợ lý chuẩn bị bài</b><small>Để hiểu bài. Sản phẩm em phải tự làm.</small></span></a>`:""}</aside></div>`;
+    ${khoi<12?`<button type="button" class="tro-ly" onclick="tlTamDung()" style="width:100%;text-align:left;font:inherit;cursor:pointer"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H11l-5 4.500V16H4Z"/><path d="M8.500 8.500h7M8.500 11.500h4.500"/></svg></i><span><b>Trợ lý chuẩn bị bài</b><small>Đang tạm dừng</small></span></button>`:""}</aside></div>`;
 }
 
 function renderReport(){
@@ -1745,7 +1745,9 @@ window.addEventListener("hashchange",fromHash);
 })();
 </script>
 <script>
-const TRO_LY="https://notebook.google.com/notebook/293838da-d60e-41e3-8fb7-ea3c500f4415";
+/* Trợ lý cũ đã khoá ngày 25/12/2026: mọi lối vào trợ lý chỉ hiện thông báo tạm dừng */
+const TL_TB="Trợ lý chuẩn bị bài đang tạm dừng.";
+function tlTamDung(){ let d=document.getElementById("tl-tb"); if(!d){ d=document.createElement("div"); d.id="tl-tb"; d.setAttribute("role","status"); d.setAttribute("aria-live","polite"); d.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,420px);background:#1b2913;color:#f3d27a;border:2px solid #c9a13b;border-radius:12px;padding:14px 18px;font-weight:700;font-size:15px;line-height:1.4;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)"; document.body.appendChild(d); } d.textContent=TL_TB; d.style.display="block"; clearTimeout(d._t); d._t=setTimeout(()=>{d.style.display="none";},4000); }
 /* Trang chủ (24/12/2026): mốc giờ tối trước tiết học → nhiệm vụ 3 khối → kết quả tuần → lối tắt. Tuyên dương chỉ ghi số bài, lớp, không tên */
 let hmK=null;
 const hmKhien=k=>`<span class="hm-kh" aria-hidden="true"><svg viewBox="0 0 48 54"><path class="k1" d="M24 1.500C17 6 9.500 7.500 2 7.500V28c0 12.500 9 20.500 22 24.500C37 48.500 46 40.500 46 28V7.500C38.500 7.500 31 6 24 1.500Z"/><path class="k2" d="M24 6.200C18 9.700 12 11 6 11.300V28c0 10 7.200 16.700 18 20.300C34.800 44.700 42 38 42 28V11.300C36 11 30 9.700 24 6.200Z"/></svg><b>${k}</b></span>`;
@@ -1768,7 +1770,7 @@ function renderHome(){
     <section class="hm-sec"><div class="hm-hd"><h2 class="hm-h">Kết quả tuần ${tw}</h2><small>tỉ lệ bạn đã nộp bài, kể cả nộp muộn</small></div>
     <div class="hm-kq"><div class="hm-th">${top||'<p class="empty">Chưa có kết quả.</p>'}<button type="button" class="hm-b" data-hm="thidua">Xem bảng thi đua</button></div>
     <div class="hm-bv"><h3>Tuyên dương${bw&&bw!==tw?` tuần ${bw}`:""}</h3>${bw?`<p class="hm-n"><b>${bn}</b> bài hay</p><p class="hm-c">${bl.map(c=>`<span>${esc(c)}</span>`).join("")}</p>`:'<p>Chưa có bài tuyên dương.</p>'}<button type="button" class="hm-b" data-hm="vang">Xem bài và sản phẩm</button></div></div></section>
-    <nav class="hm-4" aria-label="Lối tắt">${muc.map(([v,t,m])=>`<button type="button" class="hm-m" data-hm="${v}"><i aria-hidden="true">${document.querySelector(`#nav [data-v="${v}"] i`).innerHTML}</i><span><b>${esc(t)}</b><small>${esc(m)}</small></span></button>`).join("")}<a class="hm-m" href="${TRO_LY}" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H11l-5 4.500V16H4Z"/><path d="M8.500 8.500h7M8.500 11.500h4.500"/></svg></i><span><b>Trợ lý chuẩn bị bài</b><small>Hỏi bài, ôn tập khối 10 và 11</small></span></a></nav>`;
+    <nav class="hm-4" aria-label="Lối tắt">${muc.map(([v,t,m])=>`<button type="button" class="hm-m" data-hm="${v}"><i aria-hidden="true">${document.querySelector(`#nav [data-v="${v}"] i`).innerHTML}</i><span><b>${esc(t)}</b><small>${esc(m)}</small></span></button>`).join("")}<button type="button" class="hm-m hm-tl" onclick="tlTamDung()"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H11l-5 4.500V16H4Z"/><path d="M8.500 8.500h7M8.500 11.500h4.500"/></svg></i><span><b>Trợ lý chuẩn bị bài</b><small>Đang tạm dừng</small></span></button></nav>`;
 }
 document.addEventListener("click",e=>{ const t=e.target.closest("[data-hmt]"); if(!t) return; hmK=t.dataset.hmt;
   document.querySelectorAll("[data-hmt]").forEach(b=>b.setAttribute("aria-pressed",b===t)); document.querySelectorAll(".hm-nv").forEach(a=>a.classList.toggle("on",a.id==="hmnv"+hmK)); });
@@ -1792,7 +1794,7 @@ renderHome();
     const out=[], add=(loai,t,s,them,run,uu=0)=>out.push({t,s,run,uu,loai,a:nm(t),b:nm(t+" "+s+" "+them)});
     document.querySelectorAll("#nav button").forEach(b=>add(0,b.querySelector(".lf").textContent,"Mục trên web",({lop:"nhiệm vụ hạn nộp",vang:"bài hay",so:"lớp trưởng giáo viên",lich:"lịch học",hd:"quy trình giúp"})[b.dataset.v]||"",()=>go(b.dataset.v)));
     add(0,"Nộp bài & báo cáo","Trong mục Lớp em","form tổ trưởng lớp trưởng",()=>{ setView("nop"); history.replaceState(null,"","#nop-"+cls); });
-    add(0,"Trợ lý chuẩn bị bài","Hỏi bài, ôn tập khối 10 và 11 · mở trang mới","ai chatbot gemini notebook hỏi đáp",()=>window.open(TRO_LY,"_blank","noopener"));
+    add(0,"Trợ lý chuẩn bị bài","Đang tạm dừng","ai chatbot gemini notebook hỏi đáp",()=>tlTamDung());
     document.querySelectorAll(".hd-nav button[data-hd]").forEach(b=>add(0,"Hướng dẫn: "+b.textContent.replace(/^[^\p{L}]+/u,""),"Mục Hướng dẫn","",()=>{ go("hd"); b.click(); }));
     allClasses().forEach(c=>add(1,"Lớp "+c,"Xem nhiệm vụ và hạn nộp của lớp",c+" khối "+khoiOf(c),()=>{ pickClass(c); setView("lop"); toi(".lop-layout"); }));
     if(!D) return out;
@@ -1839,7 +1841,7 @@ document.addEventListener("click",e=>{
 </script>
 <script>
 /* mục Trợ lý chuẩn bị bài: mở trợ lý ở thẻ mới (24/12/2026) */
-document.addEventListener("click",e=>{ if(e.target.closest("#nav .nv-tl")) window.open(TRO_LY,"_blank","noopener"); });
+document.addEventListener("click",e=>{ if(e.target.closest("#nav .nv-tl")) tlTamDung(); });
 </script>
 </body>
 </html>
