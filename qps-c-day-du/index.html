@@ -671,7 +671,7 @@ main.wrap:has(#honor:not([hidden])){padding-top:30px}
 #honor .hk-h small{padding:4px 11px;border-radius:999px;border:1px solid rgba(201,161,59,.55);background:#fbf4de;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a5200}
 #honor .hp{border:1px solid var(--line);border-bottom:3px solid var(--gold);box-shadow:0 12px 30px rgba(22,34,16,.12)}
 #honor .hp-top{gap:14px;padding-bottom:12px;border-bottom:1px solid #efe6c9}
-#honor .hp-kh{flex:none;width:40px;height:53px;filter:drop-shadow(0 3px 5px rgba(120,20,12,.18))}
+#honor .hp-kh{flex:none;width:44px;height:44px}
 #honor .hp-top b{font-size:19px;font-weight:800;color:#9a6a00;background:linear-gradient(180deg,#b8860b 0%,#9a6a00 55%,#7a5200 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 #honor .hp-top small{display:block;margin-top:2px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--olive-700)}
 #honor .hp-mo{color:var(--olive-700);font-weight:700;text-decoration-color:var(--gold)}
@@ -1432,7 +1432,7 @@ function renderHonor(){
   const tenHien=t=>{ const p=String(t||"").trim().split(/\s+/); return tenNgan&&p.length>1?p[p.length-1]:String(t||"").trim(); };
   const anDs=String((D.cfg.td_an||"")+" 10A1:16").split(/[\s,;]+/).filter(Boolean).map(v=>v.includes(":")?v.toUpperCase():v);
   const anBai=x=>{ const id=driveId(x.link||""); return anDs.includes(String(x.lop).trim().toUpperCase()+":"+(+x.tuan))||(!!id&&anDs.includes(id)); };
-  const person=x0=>{ const x=(anLink||anBai(x0))?{...x0,link:""}:x0; return `<article class="hp"><div class="hp-top"><img class="hp-kh" src="khien-tuyen-duong.svg" width="40" height="53" alt="" aria-hidden="true"><div><b>${esc(tenHien(x.ten))}</b><small>Lớp ${esc(x.lop)}</small></div></div>
+  const person=x0=>{ const x=(anLink||anBai(x0))?{...x0,link:""}:x0; return `<article class="hp"><div class="hp-top"><img class="hp-kh" src="sao-tuyen-duong.svg" width="44" height="44" alt="" aria-hidden="true"><div><b>${esc(tenHien(x.ten))}</b><small>Lớp ${esc(x.lop)}</small></div></div>
       ${x.link?thumb(x.link):""}
       ${x.nx?`<p class="hp-nx${x.nx.length>170?" gon":""}">${esc(x.nx)}</p>${x.nx.length>170?'<button type="button" class="hp-mo" aria-expanded="false">Đọc cả nhận xét</button>':""}`:""}
       ${x.link?`<a class="hp-view" href="${esc(x.link)}" target="_blank" rel="noopener">Xem sản phẩm</a>`:""}</article>`; };
