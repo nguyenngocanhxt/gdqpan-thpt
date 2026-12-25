@@ -609,7 +609,7 @@ html:has(.nw[open]){overflow:hidden}
 .nw-t[aria-selected=true]{background:var(--vt);border-color:var(--vt);color:#fff} .nw-t[aria-selected=true] small{color:#fff} .nw-t[aria-selected=true] i{background:#fff;border-color:#fff}
 .nw-t[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:-8px;width:14px;height:14px;margin-left:-7px;background:var(--vt);transform:rotate(45deg)}
 .nw .sx{--ac:var(--vt);--ac-bg:var(--vn);--ac-line:var(--vl);margin:16px 20px 20px;border:1.5px solid var(--vt);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;align-items:start}
-.nw .sx[hidden]{display:none} .nw .sx>*{grid-column:1/-1;margin:0} .nw .sx>div:empty{display:none}
+.nw .sx[hidden]{display:none} .nw .sx{align-content:start} .nw .sx>*{grid-column:1/-1;margin:0} .nw .sx>div:empty{display:none}
 .nw .sx>.sx-hl{grid-column:1;align-self:stretch;border-radius:10px} .nw .sx>.sx-cl{grid-column:2;padding:12px 0}
 .nw .sx-h{display:block} .nw .sx-n{display:none} .nw .sx-h>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
 .nw .sx-h h2{font-size:19px;line-height:1.3;color:var(--vt)} .nw .sx-m{grid-column:1;margin:0;font-size:14px;line-height:1.45;font-weight:600;color:var(--ink)} .nw .sx-m span:first-child{display:none} .nw .sx-m span:last-child::before{content:"Thời gian: ";font-weight:500;color:var(--muted)}
@@ -1596,6 +1596,7 @@ function renderNop(){
     ${sxL([["📣","Nhắc đủ <b>4 tổ trưởng</b> gửi báo cáo tổ."],["🏅","Cùng 4 tổ trưởng xếp hạng 8 bài (mỗi tổ 1 tốt nhất, 1 yếu nhất)."],["📋","Nhắc bạn chưa nộp: <b>Sao chép danh sách</b> trong Sổ quản lý, dán vào Zalo lớp."]])}
     <div class="sx-f"><small>Gửi lại được · bản mới nhất được tính</small><a class="btn sx-btn ${done?"ghost":""}" href="${bcLink(cls,w)}" target="_blank" rel="noopener">${done?"Gửi bổ sung":"Báo cáo"}</a></div>`;
   timer2=countdown("cd2",tgt,timer2,renderNop);
+  nwCao();
 }
 document.addEventListener("change",e=>{ if(e.target.id==="nopLop"&&e.target.value){ cls=e.target.value; selWeek=null; repWeek=null; store.set("gdqp_lop",cls); history.replaceState(null,"","#nop-"+cls); render(); } });
 document.addEventListener("click",e=>{ const g=e.target.closest("[data-go]"); if(g){ e.preventDefault(); const v=g.dataset.go; if(v==="nop"){ moNop(); return; } setView(v); history.replaceState(null,"","#"+(v==="nop"?"nop-"+cls:cls)); if(g.closest(".gh-hero")) document.querySelector(".lop-layout").scrollIntoView(); else window.scrollTo({top:0}); } });
@@ -1638,8 +1639,11 @@ function seasonStats(c){
   const v=ws.map(w=>rate(D.tile,c,w)); if(!v.length) return null;
   return {c,n:v.length,avg:Math.round(v.reduce((a,b)=>a+b,0)/v.length),max:Math.max(...v),min:Math.min(...v),tr:v.length>1?v[v.length-1]-v[v.length-2]:null,first:v[0],last:v[v.length-1],ws};
 }
-function nwChon(k){ [1,2,3].forEach(n=>{ const t=$("nwT"+n), on=n===k; t.setAttribute("aria-selected",on); t.tabIndex=on?0:-1; $(t.getAttribute("aria-controls")).hidden=!on; }); $("nopWin").scrollTop=0; }
-function moNop(){ const w=$("nopWin"); if(w.open) return; nwChon(1); w.showModal(); $("nwT1").focus({preventScroll:true}); }
+function nwChon(k){ [1,2,3].forEach(n=>{ const t=$("nwT"+n), on=n===k; t.setAttribute("aria-selected",on); t.tabIndex=on?0:-1; $(t.getAttribute("aria-controls")).hidden=!on; }); $("nopWin").scrollTop=0; nwCao(); }
+/* 3 khung Học sinh / Tổ trưởng / Lớp trưởng cao bằng nhau: lấy chiều cao khung cao nhất */
+function nwCao(){ const w=$("nopWin"); if(!w||!w.open) return; const st=w.scrollTop, s=["nopBox","ttCard","ltCard"].map(id=>$(id)), h=s.map(x=>x.hidden); s.forEach(x=>{ x.style.minHeight=""; x.hidden=false; }); const m=Math.max(...s.map(x=>x.offsetHeight)); s.forEach((x,i)=>{ x.hidden=h[i]; x.style.minHeight=m+"px"; }); w.scrollTop=st; }
+window.addEventListener("resize",nwCao);
+function moNop(){ const w=$("nopWin"); if(w.open) return; nwChon(1); w.showModal(); nwCao(); $("nwT1").focus({preventScroll:true}); }
 document.addEventListener("click",e=>{ const t=e.target.closest(".nw-t"); if(t) nwChon(+t.dataset.vt); else if(e.target.id==="nopWin"||e.target.closest("#nwX")) $("nopWin").close(); });
 document.addEventListener("keydown",e=>{ const t=e.target.closest&&e.target.closest(".nw-t"), d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(t&&d){ e.preventDefault(); const k=(+t.dataset.vt+d+2)%3+1; nwChon(k); $("nwT"+k).focus(); } });
 $("nopWin").addEventListener("close",()=>{ if(/^#nop/i.test(location.hash)) history.replaceState(null,"","#"+(view==="lop"?cls:view)); });
