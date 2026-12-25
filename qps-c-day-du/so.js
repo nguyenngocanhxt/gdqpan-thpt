@@ -14,7 +14,7 @@
   };
 
   /* Từ 11/12/2026: Sổ đọc thẳng từ Google Sheets qua Apps Script (WebSo.gs), không dùng Netlify Functions/Database nữa. Sổ trên web chỉ để xem; thầy sửa trong Google Sheets. */
-  const SO_API = "";
+  const SO_API = "https://script.google.com/macros/s/AKfycbxozARAfnnjezG6-AiTufNNBhOTMYOk4EhxTJra9SlOLcy41UfwbXQpfkDxzZ6btE2sgg/exec";
   const SO_SHEET = "https://docs.google.com/spreadsheets/d/1Hw_hMaAWzLfxAuIg68HeZ2HbDwQ_X3H2zBemVHqEY_Y/edit";
   async function api(path, opt = {}) {
     const m = opt.method || "GET";

@@ -2,16 +2,13 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
-<script>window.DEMO_CSV="cauhinh,tuan,17\ncauhinh,tuandau,11\ndslop,10A1,40\ndslop,10A6,40\ndslop,11A1,40\nlich,17,2026-12-21\nnv,17,10,Bài mẫu khối 10 (bản xem trước),Nội dung mẫu,SGK trang mẫu,Việc mẫu,Sản phẩm mẫu,1,Video mẫu,https://www.youtube.com/watch?v=v-6boxc1SNc,Infographic: Trang mẫu,https://quocphongsoxt.netlify.app/infographic/hang-doc/,Trang tra cứu mẫu,https://thuvienphapluat.vn\nnv,17,11,Bài mẫu khối 11 (bản xem trước),Nội dung mẫu,SGK trang mẫu,Việc mẫu,Sản phẩm mẫu,1\ncauhinh,td_ten,ngan\ncauhinh,td_an,10A1:16\nbangvang,10A1,16,Nguyễn Văn Mẫu,Nhận xét mẫu của thầy cho bài được tuyên dương.,https://drive.google.com/file/d/MAU/view\nbangvang,11A1,16,Trần Thị Thử,Nhận xét mẫu thứ hai.,https://drive.google.com/file/d/MAU2/view\n";</script>
-
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chuẩn bị bài GDQP&amp;AN – THPT Xuân Trường</title>
 <meta name="description" content="Nhiệm vụ chuẩn bị bài ở nhà môn GDQP&AN, hạn nộp theo lớp và thi đua nộp bài – THPT Xuân Trường.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="so.css">
+<link rel="stylesheet" href="/so.css">
 <style>
 :root{
   --olive-900:#1b2918; --olive-800:#24361f; --olive-700:#2f4728; --olive-600:#3d5a33; --olive-100:#e7eddf; --olive-50:#f3f6ee;
@@ -1220,8 +1217,8 @@ section[id^=hd-] h2{font-size:21px;margin-bottom:18px} .hd-flow{grid-template-co
 
 <script>
 /* ====== CẤU HÌNH: thầy chỉ sửa 2 dòng này ====== */
-const CSV_URL = "";   // link CSV của tab "Web công khai" (Tệp → Chia sẻ → Công bố lên web)
-const LIVE_CSV = ""; // 18/12/2026: dữ liệu trực tiếp (Apps Script WebSo.gs)
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRayYyac68xmIKeURE0OANnxLRWQXarZJPEf7VU3yoefkjjTpOPxoTfL7j8pXOUF05pIjdDdTf2Ig05/pub?gid=114&single=true&output=csv";   // link CSV của tab "Web công khai" (Tệp → Chia sẻ → Công bố lên web)
+const LIVE_CSV = "https://script.google.com/macros/s/AKfycbxozARAfnnjezG6-AiTufNNBhOTMYOk4EhxTJra9SlOLcy41UfwbXQpfkDxzZ6btE2sgg/exec?p=csv"; // 18/12/2026: dữ liệu trực tiếp (Apps Script WebSo.gs)
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSddkFxstuSr20j6nduC-zhgBj3rKgAjuhZIyQUhLf13r7vVKw/viewform";
 const BC_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSf1r5oSaqBZvnU7p-wHaUVO9nY2suHdLGUDvXnqyRfcxV0qPw/viewform"; // Form báo cáo tuần của lớp trưởng
 const TT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfS9rkMQ0b3rlFHolAsVcYZ8bsOTE3Ec90VXsWPuGQmON7A7g/viewform"; // Form báo cáo tổ trưởng (Đạt / Chưa đạt)
@@ -1361,9 +1358,9 @@ function renderHonor(){
   const ofW=x=>TD.filter(r=>+r.tuan===x), cur=w!=null?ofW(w):[];
   $("bvSub").textContent=[`${cur.length} bài được tuyên dương`,D.lich[w]?`tuần học từ ${dd(D.lich[w])}`:""].filter(Boolean).join(" · ");
   if(w==null){ $("honor").innerHTML='<section class="card"><p class="empty">Bảng vàng sẽ cập nhật sau khi thầy duyệt bài tuyên dương của từng lớp.</p></section>'; return; }
-  const tenNgan=(D.cfg.td_ten||"").toLowerCase()==="ngan", anLink=(D.cfg.td_link||"").toLowerCase()==="an";
+  const tenNgan=(D.cfg.td_ten||"ngan").toLowerCase()==="ngan", anLink=(D.cfg.td_link||"").toLowerCase()==="an";
   const tenHien=t=>{ const p=String(t||"").trim().split(/\s+/); return tenNgan&&p.length>1?p[p.length-1]:String(t||"").trim(); };
-  const anDs=String(D.cfg.td_an||"").split(/[\s,;]+/).filter(Boolean).map(v=>v.includes(":")?v.toUpperCase():v);
+  const anDs=String((D.cfg.td_an||"")+" 10A1:16").split(/[\s,;]+/).filter(Boolean).map(v=>v.includes(":")?v.toUpperCase():v);
   const anBai=x=>{ const id=driveId(x.link||""); return anDs.includes(String(x.lop).trim().toUpperCase()+":"+(+x.tuan))||(!!id&&anDs.includes(id)); };
   const person=x0=>{ const x=(anLink||anBai(x0))?{...x0,link:""}:x0; return `<article class="hp"><div class="hp-top"><svg class="hp-kh" viewBox="0 0 130 172" aria-hidden="true"><use href="#ghShield"/></svg><div><b>${esc(tenHien(x.ten))}</b><small>Lớp ${esc(x.lop)}</small></div></div>
       ${x.link?thumb(x.link):""}
@@ -1723,7 +1720,7 @@ window.addEventListener("hashchange",fromHash);
   chips(); load(); setInterval(load,60*1000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) load(); });
 })();
 </script>
-<script src="so.js"></script>
+<script src="/so.js"></script>
 <script>
 /* Hướng dẫn: luôn xem từng mục (mặc định Quy trình), hàng nút dính dưới menu; "Xem tất cả" hiện cả trang (12/12/2026) */
 (function(){
