@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="32" viewBox="-1 -1 32 23"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs><rect x="0.6" y="1.4" width="30" height="20" rx="2" fill="#000" opacity=".12"/><rect x="0" y="0" width="30" height="20" rx="2" fill="#da251d"/><polygon points="15.00,4.00 16.35,8.15 20.71,8.15 17.18,10.71 18.53,14.85 15.00,12.29 11.47,14.85 12.82,10.71 9.29,8.15 13.65,8.15" fill="#ffcd00"/><rect x="0" y="0" width="30" height="20" rx="2" fill="url(#sh)"/><rect x=".25" y=".25" width="29.5" height="19.5" rx="1.8" fill="none" stroke="#9e140e" stroke-opacity=".45" stroke-width=".5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="46" viewBox="0 0 42 46">
+<defs>
+<linearGradient id="pole" x1="0" x2="1"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".45" stop-color="#f3dc95"/><stop offset="1" stop-color="#9a7428"/></linearGradient>
+<radialGradient id="ball" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e2b241"/><stop offset="1" stop-color="#8a5d0c"/></radialGradient>
+<linearGradient id="wave" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".10"/><stop offset=".22" stop-color="#fff" stop-opacity=".14"/><stop offset=".45" stop-color="#000" stop-opacity=".10"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+</defs>
+<rect x="4" y="5" width="2.6" height="38" rx="1.2" fill="url(#pole)"/>
+<rect x="2" y="42" width="6.6" height="2.4" rx="1.1" fill="#8a6a2a"/>
+<circle cx="5.3" cy="3.4" r="2.6" fill="url(#ball)"/>
+<path d="M6.5,6 C13,3 20,9 27,6 C31,4.3 34,4.5 37,5.5 L37,25.5 C34,24.5 31,24.3 27,26 C20,29 13,23 6.5,26 Z" fill="#000" opacity=".10" transform="translate(.8 1.2)"/>
+<path d="M6.5,6 C13,3 20,9 27,6 C31,4.3 34,4.5 37,5.5 L37,25.5 C34,24.5 31,24.3 27,26 C20,29 13,23 6.5,26 Z" fill="#da251d"/>
+<polygon points="22.00,9.90 23.26,13.77 27.33,13.77 24.03,16.16 25.29,20.03 22.00,17.64 18.71,20.03 19.97,16.16 16.67,13.77 20.74,13.77" fill="#ffcd00"/>
+<path d="M6.5,6 C13,3 20,9 27,6 C31,4.3 34,4.5 37,5.5 L37,25.5 C34,24.5 31,24.3 27,26 C20,29 13,23 6.5,26 Z" fill="url(#wave)"/>
+</svg>
