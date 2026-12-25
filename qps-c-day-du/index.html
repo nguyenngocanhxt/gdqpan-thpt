@@ -653,14 +653,55 @@ html:has(.nw[open]){overflow:hidden}
 @media (max-width:600px){ .nw .sx{--sxp:14px} .nw .sx>.sx-cl{padding:12px 13px} }
 /* Màu vàng (Tổ trưởng): chữ màu vàng đậm cho dễ đọc trên nền sáng */
 .nw .s2 .sx-k,.nw .s2 .sx-h .status.s-info{color:#8a5800}
-/* ===== Tuyên dương (25/12/2026): cùng kiểu và màu với các mục khác (thẻ trắng, chữ xanh rêu);
-   riêng tên học sinh chữ vàng ánh kim, khiên đỏ không nền (theo ý thầy) ===== */
-#honor .hk-h small{padding:2px 10px;border-radius:999px;background:var(--olive-50);border:1px solid var(--olive-100);font-size:13px;font-weight:700;color:var(--olive-800)}
-#honor .hp-top{gap:14px}
-#honor .hp-kh{flex:none;width:40px;height:53px}
-#honor .hp-top b{font-size:18px;font-weight:800;color:#9a6a00;background:linear-gradient(180deg,#b8860b 0%,#9a6a00 55%,#7a5200 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-#honor .hp-top small{display:block;margin-top:1px;color:var(--olive-700);font-weight:600}
-#honor .hp-mo{color:var(--olive-700);font-weight:700}
+/* ===== Tuyên dương (25/12/2026, lần 2): theo ngôn ngữ trang chủ – khối mở đầu xanh đen kẻ ô, nhãn vàng,
+   tiêu đề trắng + vàng có vạch đỏ, khiên trong vòng vàng, nút viền vàng, dải số liệu 3 ô; bên dưới thẻ trắng viền đáy vàng ===== */
+.td-hero{min-height:0;padding:40px 0 56px}
+.td-hero h1 span{margin-top:2px}
+.td-tools{align-items:stretch}
+.td-tools>*{min-height:50px;margin:0;font:inherit;font-size:15.5px;font-weight:700;border-radius:8px;cursor:pointer}
+.td-hero .sel{min-width:150px;padding:0 14px;border:1.5px solid #c9a13b;background-color:rgba(13,21,10,.55);color:#f0d68a}
+.td-hero .sel option{color:#1b2414;background:#fff}
+.td-hero .gc-b2{padding:0 24px}
+.td-hero .gc-b2:hover,.td-hero .sel:hover{background-color:rgba(227,195,106,.16)}
+.td-hero .gc-st:empty{display:none}
+.td-hero .gc-st b{overflow-wrap:anywhere}
+main.wrap:has(#honor:not([hidden])){padding-top:30px}
+#honor .hk{margin-bottom:30px}
+#honor .hk-h{align-items:center;gap:12px;margin:0 0 14px;padding-left:12px;border-left:4px solid #c3141c;font-size:22px;line-height:1.2;color:var(--olive-800)}
+#honor .hk-h small{padding:4px 11px;border-radius:999px;border:1px solid rgba(201,161,59,.55);background:#fbf4de;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a5200}
+#honor .hp{border:1px solid var(--line);border-bottom:3px solid var(--gold);box-shadow:0 12px 30px rgba(22,34,16,.12)}
+#honor .hp-top{gap:14px;padding-bottom:12px;border-bottom:1px solid #efe6c9}
+#honor .hp-kh{flex:none;width:40px;height:53px;filter:drop-shadow(0 3px 5px rgba(120,20,12,.18))}
+#honor .hp-top b{font-size:19px;font-weight:800;color:#9a6a00;background:linear-gradient(180deg,#b8860b 0%,#9a6a00 55%,#7a5200 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#honor .hp-top small{display:block;margin-top:2px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--olive-700)}
+#honor .hp-mo{color:var(--olive-700);font-weight:700;text-decoration-color:var(--gold)}
+#honor .hp-view{border:0;background:linear-gradient(180deg,#c0212a,#9a131a);color:#fff;font-weight:700;box-shadow:0 6px 16px rgba(163,23,29,.28)}
+#honor .hp-view:hover{background:linear-gradient(180deg,#a81b23,#831017)}
+#honor .td-c{position:relative;overflow:hidden;border:1px solid rgba(227,195,106,.25);border-bottom:3px solid var(--gold);color:#e2e8d8;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 34px),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 34px),
+  linear-gradient(115deg,#0d150a 0%,#141f0e 55%,#1c2b14 100%);box-shadow:0 12px 30px rgba(22,34,16,.2)}
+#honor .td-c h2{padding-left:12px;border-left:4px solid #c3141c;font-size:21px;color:#f5f3ea}
+#honor .td-c .td-k h3{color:#e3c36a;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+#honor .td-c .td-k li{border-bottom-color:rgba(227,195,106,.18)}
+#honor .td-c .td-k li b{color:#f5f3ea}
+#honor .td-c .td-k li em{color:#f0d68a}
+#honor .td-c .td-k p,#honor .td-c .td-k dt,#honor .td-c .note{color:#aeb9a2}
+#honor .td-c .td-k dd{color:#e2e8d8} #honor .td-c .td-k dd b{color:#f0d68a}
+#honor .td-c .rk.top{background:rgba(255,255,255,.14);color:#fff}
+#honor .td-c .rk.top.r1{background:linear-gradient(180deg,#f7dc8a,#d6a63b);color:#2a1f00}
+#honor .td-c .rk.top.r2{background:linear-gradient(180deg,#eef0f2,#aeb6bd);color:#2b3035}
+#honor .td-c .rk.top.r3{background:linear-gradient(180deg,#e7b48a,#b07445);color:#2b1606}
+#honor .card:not(.td-c){border-bottom:3px solid var(--gold)}
+#honor .card:not(.td-c)>h2{padding-left:12px;border-left:4px solid #c3141c;color:var(--olive-800)}
+@media (max-width:760px){
+  .td-hero{padding:26px 0 40px}
+  .td-tools>*{flex:1 1 0;min-width:0;min-height:46px;font-size:14.5px}
+  .td-hero .gc-b2{padding:0 10px}
+  .td-hero .gc-st b{font-size:15px}
+  main.wrap:has(#honor:not([hidden])){padding-top:22px}
+  #honor .hk-h{font-size:20px}
+  #honor .td-c h2,#honor .card:not(.td-c)>h2{font-size:19px}
+}
 /* ===== Trang chủ (24/12/2026) ===== */
 .gh-hero .wrap{display:block;min-height:0;position:relative} .gh-tx{max-width:560px;padding:54px 0 92px}
 .hm button{cursor:pointer} .hm button:focus-visible,.hm a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -897,6 +938,15 @@ footer{font-size:14px}
     <div class="gc-st"><div><b>35</b><span>tuần, có lịch sẵn</span></div><div><b>Hằng tuần</b><span>nhiệm vụ chuẩn bị</span></div><div><b>Điểm TX</b><span>từ bài chuẩn bị</span></div></div>
   </div></div>
 </section>
+<section class="gh-hero gc-hero td-hero" data-view="vang" hidden aria-label="Tuyên dương">
+  <div class="gc-in"><div class="gc-tx">
+    <p class="gc-k"><i></i>Tuyên dương · GDQP&amp;AN</p>
+    <h1 id="bvTitle">Bảng vàng</h1>
+    <p class="gc-p" id="bvSub"></p>
+    <div class="gc-bt td-tools"><select class="sel" id="bvWeek" aria-label="Chọn tuần"></select><button type="button" class="gc-b2" id="bvCopy" title="Sao chép link gửi học sinh">Sao chép link</button></div>
+    <div class="gc-st" id="bvSt"></div>
+  </div></div>
+</section>
 <style>
 /* logo khiên kim loại mới, đồng bộ với trang GDQP-AN */
 .gh-brand .gh-logo{flex:0 0 auto;width:64px;height:64px}
@@ -961,16 +1011,6 @@ footer{font-size:14px}
   <div id="cal" data-view="lich" hidden></div>
 
   <!-- TUYÊN DƯƠNG -->
-  <section class="hv-head" data-view="vang" hidden>
-    <div>
-      <h2 id="bvTitle">Bài hay nhất tuần</h2>
-      <p class="hv-sub" id="bvSub"></p>
-    </div>
-    <div class="hv-tools">
-      <select class="sel" id="bvWeek" aria-label="Chọn tuần"></select>
-      <button type="button" class="sel" id="bvCopy" title="Sao chép link gửi học sinh">Sao chép link</button>
-    </div>
-  </section>
   <div id="honor" data-view="vang" hidden></div>
   <!-- HƯỚNG DẪN -->
   <!-- SỔ QUẢN LÝ -->
@@ -1384,7 +1424,7 @@ function renderHonor(){
   if(bvWeek==null||!ws.includes(bvWeek)) bvWeek=tdW[0]??ws[0]??null;
   const w=bvWeek, dd=s=>{ if(!s) return ""; const [y,m,d]=s.split("-"); return `${d}/${m}`; };
   $("bvWeek").innerHTML=ws.map(x=>`<option value="${x}" ${x===w?"selected":""}>Tuần ${x}</option>`).join("");
-  $("bvTitle").textContent=w!=null?`Bảng vàng tuần ${w}`:"Bảng vàng";
+  $("bvTitle").innerHTML=w!=null?`Bảng vàng<span>tuần ${w}</span>`:"Bảng vàng"; $("bvSt").innerHTML="";
   const ofW=x=>TD.filter(r=>+r.tuan===x), cur=w!=null?ofW(w):[];
   $("bvSub").textContent=[`${cur.length} bài được tuyên dương`,D.lich[w]?`tuần học từ ${dd(D.lich[w])}`:""].filter(Boolean).join(" · ");
   if(w==null){ $("honor").innerHTML='<section class="card"><p class="empty">Bảng vàng sẽ cập nhật sau khi thầy duyệt bài tuyên dương của từng lớp.</p></section>'; return; }
@@ -1409,6 +1449,8 @@ function renderHonor(){
     const lead=KHOI.map(k=>{ const r=tdRank(x,k); return r.length&&r[0].s>=50?r[0].c:""; }).filter(Boolean).join(", ");
     return `<details class="td-ar"><summary><b>Tuần ${x}</b><span>${ofW(x).length} bài tuyên dương</span>${lead?`<small>Lớp dẫn đầu: ${lead}</small>`:""}</summary>${cards(ofW(x))}</details>`;
   }).join("");
+  { const dau=KHOI.map(k=>{ const r=tdRank(w,k); return r.length&&r[0].s>=50?r[0].c:""; }).filter(Boolean), dat=KHOI.reduce((n,k)=>n+tdRank(w,k).filter(x=>x.dc>=80).length,0);
+    $("bvSt").innerHTML=`<div><b>${cur.length}</b><span>bài được tuyên dương</span></div><div><b>${dau.length?dau.join(", "):"–"}</b><span>lớp dẫn đầu</span></div><div><b>${dat}</b><span>lớp đạt chuẩn</span></div>`; }
   $("honor").innerHTML=`${cards(cur)||`<section class="card"><p class="empty">Tuần ${w} chưa có bài được tuyên dương.</p></section>`}
     ${td?`<section class="card td-c"><h2>Lớp dẫn đầu tuần ${w}</h2><div class="td-g">${td}</div><p class="note">Mỗi bài đúng hạn tính đủ, bài muộn tính một nửa, quy về thang 100 theo sĩ số. Đạt chuẩn: từ 80% bạn nộp đúng hạn.</p></section>`:""}
     ${old?`<section class="card"><h2>Các tuần trước</h2>${old}</section>`:""}`;
