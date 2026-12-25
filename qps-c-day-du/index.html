@@ -661,7 +661,7 @@ html:has(.nw[open]){overflow:hidden}
 #honor .td-k h3{color:var(--olive-900)}
 #honor .td-k li em{color:var(--red);font-weight:700}
 #honor .td-k dt{color:var(--olive-700);font-weight:600}
-#honor .td-ar summary b{color:var(--olive-900)} #honor .td-ar summary small{color:var(--olive-700)}
+#honor .hp-kh{width:52px;height:52px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.22))} #honor .td-ar summary b{color:var(--olive-900)} #honor .td-ar summary small{color:var(--olive-700)}
 /* ===== Trang chủ (24/12/2026) ===== */
 .gh-hero .wrap{display:block;min-height:0;position:relative} .gh-tx{max-width:560px;padding:54px 0 92px}
 .hm button{cursor:pointer} .hm button:focus-visible,.hm a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -1393,7 +1393,7 @@ function renderHonor(){
   const tenHien=t=>{ const p=String(t||"").trim().split(/\s+/); return tenNgan&&p.length>1?p[p.length-1]:String(t||"").trim(); };
   const anDs=String((D.cfg.td_an||"")+" 10A1:16").split(/[\s,;]+/).filter(Boolean).map(v=>v.includes(":")?v.toUpperCase():v);
   const anBai=x=>{ const id=driveId(x.link||""); return anDs.includes(String(x.lop).trim().toUpperCase()+":"+(+x.tuan))||(!!id&&anDs.includes(id)); };
-  const person=x0=>{ const x=(anLink||anBai(x0))?{...x0,link:""}:x0; return `<article class="hp"><div class="hp-top"><svg class="hp-kh" viewBox="0 0 130 172" aria-hidden="true"><use href="#ghShield"/></svg><div><b>${esc(tenHien(x.ten))}</b><small>Lớp ${esc(x.lop)}</small></div></div>
+  const person=x0=>{ const x=(anLink||anBai(x0))?{...x0,link:""}:x0; return `<article class="hp"><div class="hp-top"><img class="hp-kh" src="logo-khien.svg" width="52" height="52" alt="" aria-hidden="true"><div><b>${esc(tenHien(x.ten))}</b><small>Lớp ${esc(x.lop)}</small></div></div>
       ${x.link?thumb(x.link):""}
       ${x.nx?`<p class="hp-nx${x.nx.length>170?" gon":""}">${esc(x.nx)}</p>${x.nx.length>170?'<button type="button" class="hp-mo" aria-expanded="false">Đọc cả nhận xét</button>':""}`:""}
       ${x.link?`<a class="hp-view" href="${esc(x.link)}" target="_blank" rel="noopener">Xem sản phẩm</a>`:""}</article>`; };
