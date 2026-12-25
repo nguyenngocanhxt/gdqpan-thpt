@@ -653,43 +653,14 @@ html:has(.nw[open]){overflow:hidden}
 @media (max-width:600px){ .nw .sx{--sxp:14px} .nw .sx>.sx-cl{padding:12px 13px} }
 /* Màu vàng (Tổ trưởng): chữ màu vàng đậm cho dễ đọc trên nền sáng */
 .nw .s2 .sx-k,.nw .s2 .sx-h .status.s-info{color:#8a5800}
-/* ===== Tuyên dương – thiết kế mới (25/12/2026) =====
-   Hệ màu: xanh rêu = nền/chữ chính, vàng = vinh danh (tên, viền, huy chương), đỏ = khiên.
-   Kiểu A (mặc định): sáng, gần trang chính. Kiểu B (html.td-b, bản thử ?td=b): nổi bật, dải xanh rêu chữ vàng. */
-:root{--td-gold:linear-gradient(180deg,#f9e08f 0%,#e6b93f 45%,#c08a1d 100%);--td-gold-dk:linear-gradient(180deg,#e6b93f 0%,#c08a1d 52%,#8a5d0c 100%);--td-band:radial-gradient(220px 110px at 100% 0,rgba(241,200,87,.24),transparent 70%),linear-gradient(120deg,var(--olive-900),var(--olive-700))}
-.hv-head[data-view=vang]{padding:18px 20px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;box-shadow:var(--shadow)}
-#bvTitle{color:#9a6a17;background:var(--td-gold-dk);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:800}
-#honor .hk-h{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--olive-900)}
-#honor .hk-h::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),rgba(212,160,23,0))}
+/* ===== Tuyên dương (25/12/2026): cùng kiểu và màu với các mục khác (thẻ trắng, chữ xanh rêu);
+   riêng tên học sinh chữ vàng ánh kim, khiên đỏ không nền (theo ý thầy) ===== */
 #honor .hk-h small{padding:2px 10px;border-radius:999px;background:var(--olive-50);border:1px solid var(--olive-100);font-size:13px;font-weight:700;color:var(--olive-800)}
-#honor .hp{--p:18px;padding:var(--p);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
 #honor .hp-top{gap:14px}
 #honor .hp-kh{flex:none;width:40px;height:53px}
-#honor .hp-top b{font-size:18px;font-weight:800;color:#9a6a17;background:var(--td-gold-dk);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-#honor .hp-top small{display:block;margin-top:1px;font-size:14px;font-weight:600;color:var(--olive-700)}
-#honor .hp-mo{color:var(--olive-700);font-weight:700;text-decoration-color:var(--gold);text-decoration-thickness:2px}
-#honor .hp-view{border-color:var(--olive-600);color:var(--olive-800);font-weight:700} #honor .hp-view:hover{background:var(--olive-700);color:#fff}
-#honor .td-k h3{color:var(--olive-900)}
-#honor .rk.top.r1{background:linear-gradient(180deg,#f9e08f,#d4a017);color:#2a1f00;box-shadow:0 1px 2px rgba(0,0,0,.18)}
-#honor .rk.top.r2{background:linear-gradient(180deg,#f3f5f7,#b9c0c7);color:#2b3136;box-shadow:0 1px 2px rgba(0,0,0,.18)}
-#honor .rk.top.r3{background:linear-gradient(180deg,#f3cfa8,#c27c43);color:#3b1f08;box-shadow:0 1px 2px rgba(0,0,0,.18)}
-#honor .td-k li em{color:var(--olive-900);font-weight:800}
-#honor .td-k dt{color:var(--olive-700);font-weight:600}
-#honor .td-ar summary b{color:var(--olive-900)} #honor .td-ar summary small{color:var(--olive-700)}
-@media (max-width:720px){ #honor .hp{--p:16px} .hv-head[data-view=vang]{padding:16px} }
-/* Kiểu B: nổi bật */
-html.td-b .hv-head[data-view=vang]{border:0;border-bottom:3px solid var(--gold);border-radius:16px;background:var(--td-band)}
-html.td-b #bvTitle{background:var(--td-gold);-webkit-background-clip:text;background-clip:text}
-html.td-b .hv-head[data-view=vang] .hv-sub{color:#e9e3c8}
-html.td-b .hv-head[data-view=vang] .sel{background-color:#fff;border-color:var(--gold)}
-html.td-b #honor .hp{border-top-width:1px}
-html.td-b #honor .hp-top{margin:calc(-1*var(--p)) calc(-1*var(--p)) 0;padding:14px var(--p);background:var(--td-band);border-bottom:2px solid var(--gold)}
-html.td-b #honor .hp-top b{background:var(--td-gold);-webkit-background-clip:text;background-clip:text}
-html.td-b #honor .hp-top small{color:#e9e3c8}
-html.td-b #honor .hk-h small{background:var(--olive-800);border-color:var(--olive-800);color:#f6d77a}
-html.td-b #honor .card:has(>h2:first-child){--p:22px;padding-top:0;overflow:hidden}
-html.td-b #honor .card:has(>h2:first-child)>h2{margin:0 calc(-1*var(--p)) 16px;padding:14px var(--p);background:var(--td-band);border-bottom:2px solid var(--gold);color:#f6d77a}
-@media (max-width:720px){ html.td-b #honor .card:has(>h2:first-child){--p:16px} }
+#honor .hp-top b{font-size:18px;font-weight:800;color:#9a6a17;background:linear-gradient(180deg,#e6b93f 0%,#c08a1d 52%,#8a5d0c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#honor .hp-top small{display:block;margin-top:1px;color:var(--olive-700);font-weight:600}
+#honor .hp-mo{color:var(--olive-700);font-weight:700}
 /* ===== Trang chủ (24/12/2026) ===== */
 .gh-hero .wrap{display:block;min-height:0;position:relative} .gh-tx{max-width:560px;padding:54px 0 92px}
 .hm button{cursor:pointer} .hm button:focus-visible,.hm a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -864,7 +835,6 @@ footer{font-size:14px}
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1b2913">
 <meta name="apple-mobile-web-app-title" content="QPSXT">
-<script>if(/[?&]td=b\b/.test(location.search))document.documentElement.classList.add("td-b")</script>
 </head>
 <body>
 <div class="gh-top"><div class="wrap"><div class="meta" id="meta"><span class="pill">Đang tải dữ liệu…</span></div><span class="gh-nh">Năm học 2026–2027</span></div></div>
