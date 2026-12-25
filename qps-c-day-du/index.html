@@ -632,18 +632,27 @@ html:has(.nw[open]){overflow:hidden}
   .nw .sx>.sx-f{order:1} .nw .sx>.sx-cl{order:2}
   .nw .sx-h>div{grid-template-columns:minmax(0,1fr)} .nw .sx-h .status{grid-column:1;grid-row:auto;justify-self:start;margin-top:5px}
 }
-/* Cửa sổ Nộp bài: màu 3 khung (25/12/2026) */
-.nw .sx{--sxp:16px;box-shadow:0 4px 14px rgba(20,30,15,.08);overflow:hidden}
-.nw .sx>.sx-h{margin:calc(-1*var(--sxp)) calc(-1*var(--sxp)) 0;padding:14px var(--sxp) 13px;background:linear-gradient(180deg,var(--vn),#fff);border-bottom:1px solid var(--vl);box-shadow:inset 0 4px 0 var(--vt)}
-.nw .sx-h .status.s-info{background:#fff;color:var(--vt);border:1px solid var(--vl)}
-.nw .sx>.sx-hl{border-left:4px solid var(--vt)}
+/* Cửa sổ Nộp bài: thiết kế theo trang chính (25/12/2026) – nền kem, thẻ trắng có bóng, màu vai trò (đèn giao thông) chỉ làm điểm nhấn */
+.nw{background:var(--bg)}
+.nw-q{font-size:14px;font-weight:700;color:var(--muted)}
+.nw-t{border:1px solid var(--line);box-shadow:inset 0 -3px 0 var(--vl),var(--shadow);transition:box-shadow .15s,border-color .15s}
+.nw-t:hover{border-color:var(--vl)}
+.nw-t[aria-selected=true]{background:#fff;color:var(--olive-900);border-color:var(--vt);box-shadow:inset 0 0 0 1px var(--vt),inset 0 -5px 0 var(--vt),0 6px 18px rgba(20,30,15,.12)}
+.nw-t[aria-selected=true] small{color:var(--muted)}
+.nw-t[aria-selected=true] i{background:var(--vt);border-color:var(--vt);color:#fff}
+.nw .sx{--sxp:16px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.nw .sx>.sx-h{margin:calc(-1*var(--sxp)) calc(-1*var(--sxp)) 0;padding:16px var(--sxp) 13px;background:#fff;border-bottom:1px solid var(--line);box-shadow:inset 0 5px 0 var(--vt)}
+.nw .sx-h h2{color:var(--olive-900);font-weight:800}
+.nw .sx-h .status.s-info{background:var(--vn);color:var(--vt);border:1px solid var(--vl)}
+.nw .sx>.sx-hl{background:var(--vn);border:1px solid var(--vl);border-left:4px solid var(--vt)}
 .nw .sx-hl .count div{background:#fff;color:var(--vt);border:1px solid var(--vl);border-bottom:3px solid var(--gold);box-shadow:0 1px 3px rgba(20,30,15,.08)}
 .nw .sx-hl .count b{color:var(--vt);font-weight:800} .nw .sx-hl .count span{color:var(--muted);font-weight:600}
-@media (max-width:600px){ .nw .sx{--sxp:14px} }
-/* Màu vàng đèn giao thông (Tổ trưởng): nền vàng sáng, chữ nâu đậm cho dễ đọc */
-.nw .v2[aria-selected=true]{color:#2b1d00} .nw .v2[aria-selected=true] small{color:#3d2a00} .nw .v2 i{color:#a86f00}
-.nw .s2 .sx-h h2,.nw .s2 .sx-k,.nw .s2 .sx-h .status.s-info{color:#8a5800}
-
+.nw .sx>.sx-cl{background:#fbfbf7;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.nw .sx-btn{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 2px 6px rgba(20,30,15,.14)}
+.nw .sx-to{box-shadow:var(--shadow)}
+@media (max-width:600px){ .nw .sx{--sxp:14px} .nw .sx>.sx-cl{padding:12px 13px} }
+/* Màu vàng (Tổ trưởng): chữ màu vàng đậm cho dễ đọc trên nền sáng */
+.nw .s2 .sx-k,.nw .s2 .sx-h .status.s-info{color:#8a5800}
 /* ===== Trang chủ (24/12/2026) ===== */
 .gh-hero .wrap{display:block;min-height:0;position:relative} .gh-tx{max-width:560px;padding:54px 0 92px}
 .hm button{cursor:pointer} .hm button:focus-visible,.hm a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
