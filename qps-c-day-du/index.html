@@ -859,9 +859,10 @@ footer{font-size:14px}
 .ls-i .count span{font-size:12px;color:var(--muted)}
 @media (max-width:720px){ .pk-bar b{font-size:28px} .ls-i .count b{font-size:20px} }
 
-/* 26/12/2026: tên trang dài hơn (viết đủ Giáo dục quốc phòng và an ninh) nên cho xuống 2 dòng khi màn hình hẹp */
-@media (max-width:940px){ .gh-brand{min-width:0} .gh-brand>div{min-width:0} .gh-brand b{white-space:normal;text-wrap:balance} }
-@media (max-width:720px){ .gh-brand b{font-size:clamp(11.5px,3.4vw,15px);line-height:1.22} .gh-brand small{margin-top:2px} }
+/* 26/12/2026: tên trang: máy tính viết đủ, màn hình hẹp dùng tên ngắn GDQP&AN trên 1 dòng */
+.gh-brand .nm-s{display:none}
+@media (max-width:940px){ .gh-brand .nm-f{display:none} .gh-brand .nm-s{display:inline} .gh-brand b{white-space:nowrap} }
+@media (max-width:720px){ .gh-brand b{font-size:clamp(12.5px,3.7vw,16px)} }
 </style>
 <link rel="icon" type="image/svg+xml" href="logo-khien.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
@@ -875,7 +876,7 @@ footer{font-size:14px}
   <div class="wrap">
     <div class="gh-brand">
       <img class="gh-logo" src="logo-khien.svg" width="64" height="64" alt="Ảnh đại diện trang web" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))">
-      <div><b>Chuẩn bị bài Giáo dục quốc phòng và an ninh</b><small>THPT Xuân Trường</small></div>
+      <div><b><span class="nm-f">Chuẩn bị bài Giáo dục quốc phòng và an ninh</span><span class="nm-s">Chuẩn bị bài GDQP&amp;AN</span></b><small>THPT Xuân Trường</small></div>
     </div>
     <button type="button" class="gh-tog" id="ghTog" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="ghFind"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     <div class="gh-find" id="ghFind" role="search">
