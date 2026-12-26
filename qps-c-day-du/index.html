@@ -937,7 +937,7 @@ footer{font-size:14px}
     <h1>Chuẩn bị bài<span>ở nhà</span></h1>
     <p class="gc-p">Nhiệm vụ chuẩn bị bài hằng tuần, lịch học theo thời khoá biểu và hạn nộp sản phẩm, cập nhật cho từng lớp.</p>
     <div class="gc-bt"><a class="gc-b1 c1" href="#lop" data-go="lop">Nhiệm vụ của lớp em<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="gc-b2 c2" href="#nop" data-go="nop"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Nộp bài &amp; báo cáo</a></div>
-    <div class="gc-st"><button type="button" data-hm="hd"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><b>Trước 21h00</b><span>nộp bài tối trước tiết học</span></button><button type="button" data-hm="lich"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><b>35 tuần</b><span>lịch học cả năm</span></button><button type="button" data-hm="hd"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></i><b>Điểm TX</b><span>tính từ bài chuẩn bị</span></button></div>
+    <div class="gc-st"><button type="button" data-hm="lop"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.5 14.2c2.6-.3 4.5 1.3 5 4.3"/></svg></i><b id="gcLop">Các lớp</b><span id="gcKhoi">học GDQP&amp;AN</span></button><button type="button" data-hm="lich"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><b>35 tuần</b><span>lịch học cả năm</span></button><button type="button" data-hm="hd"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></i><b>Điểm TX</b><span>tính từ bài chuẩn bị</span></button></div>
   </div></div>
 </section>
 <style>
@@ -946,8 +946,7 @@ footer{font-size:14px}
 @media (min-width:721px) and (max-width:940px){.gh-brand .gh-logo{width:54px;height:54px}}
 @media (max-width:720px){.gh-brand .gh-logo{width:42px;height:42px}}
 #upd{display:none}
-.gc-hero{padding-bottom:60px} .gc-st{max-width:600px} .gc-st>button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start} .hm>.hm-sec:first-child{margin-top:28px}
-@media (max-width:760px){.gc-hero{padding-bottom:28px} .hm>.hm-sec:first-child{margin-top:20px}}
+.gc-st{max-width:600px} .gc-st>button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
 </style>
 <!-- HẾT ĐẦU TRANG PHƯƠNG ÁN C -->
 <main class="wrap">
@@ -1837,6 +1836,8 @@ function renderHome(){
   const el=$("home"); if(!el||!D) return; const w=D.tuan;
   const kE=store.get("gdqp_lop")?String(khoiOf(cls)):"";
   if(!KHOI.some(k=>String(k)===hmK)) hmK=kE||String(KHOI[0]);
+  const moc=[["Trước 21h00","Học sinh nộp bài qua Form"],["21h00 – 22h00","Tổ trưởng báo cáo"],["Trước 22h00","Lớp trưởng gửi báo cáo"],["Hôm sau","Vào tiết học"]];
+  { const g=groups(), kc=KHOI.filter(k=>g["k"+k].length), n=allClasses().length; if(n){ $("gcLop").textContent=n+" lớp"; $("gcKhoi").textContent="khối "+kc.join(" và "); } }
   const nv=KHOI.map(k=>{ const t=D.nv.find(x=>x.tuan===w&&x.khoi===+k), on=String(k)===hmK;
     return `<article class="hm-nv${on?" on":""}" id="hmnv${k}">${hmKhien(k)}<div class="hm-nt"><p class="hm-k">Khối ${k}${String(k)===kE?" · khối của em":""}</p>${t?`<h3>${esc(t.bai)}</h3>${t.sgk?`<p class="hm-s">${esc(t.sgk)}</p>`:""}</div><div class="hm-sp${t.cosp?"":" ko"}"><small>Sản phẩm cần nộp</small><p>${t.cosp?esc(t.sp):"Tuần này chỉ chuẩn bị bài, không nộp sản phẩm."}</p></div><button type="button" class="hm-b" data-hmk="${k}">Xem nhiệm vụ khối ${k}</button>`:`<h3>Thầy chưa đăng nhiệm vụ tuần này</h3></div>`}</article>`; }).join("");
   const tw=thWeek, top=KHOI.map(k=>{ const l=allClasses().filter(c=>khoiOf(c)===+k&&hasSP(c,tw)&&!pendingOf(c,tw)).map(c=>({c,v:rate(D.tile,c,tw)??0})).sort((a,b)=>b.v-a.v).slice(0,3);
@@ -1844,7 +1845,8 @@ function renderHome(){
   const bw=Math.max(0,...D.bv.map(x=>x.tuan)), bl=[...new Set(D.bv.filter(x=>x.tuan===bw).map(x=>x.lop.trim()))].sort((a,b)=>khoiOf(a)-khoiOf(b)||a.split("A")[1]-b.split("A")[1]);
   const bn=new Set(D.bv.filter(x=>x.tuan===bw).map(x=>x.lop.trim()+"|"+x.ten.trim().split(/\s+/).pop().toLowerCase())).size;
   const dau=D.lich[w]?`từ thứ Hai ${D.lich[w].split("-").reverse().slice(0,2).map(Number).join("/")}`:"";
-  el.innerHTML=`<section class="hm-sec"><div class="hm-hd"><h2 class="hm-h">Nhiệm vụ tuần ${w}</h2>${dau?`<small>${dau}</small>`:""}</div>
+  el.innerHTML=`<section class="hm-moc" aria-label="Các mốc giờ tối hôm trước tiết học"><h2>Tối hôm trước tiết học</h2><ol>${moc.map(([g,v])=>`<li><b>${g}</b><span>${v}</span></li>`).join("")}</ol></section>
+    <section class="hm-sec"><div class="hm-hd"><h2 class="hm-h">Nhiệm vụ tuần ${w}</h2>${dau?`<small>${dau}</small>`:""}</div>
     <div class="hm-tab" role="group" aria-label="Chọn khối">${KHOI.map(k=>`<button type="button" data-hmt="${k}" aria-pressed="${String(k)===hmK}">Khối ${k}</button>`).join("")}</div><div class="hm-3">${nv}</div></section>
     <section class="hm-sec"><div class="hm-hd"><h2 class="hm-h">Kết quả tuần ${tw}</h2><small>tỉ lệ bạn đã nộp bài, kể cả nộp muộn</small></div>
     <div class="hm-kq"><div class="hm-th">${top||'<p class="empty">Chưa có kết quả.</p>'}<button type="button" class="hm-b" data-hm="thidua">Xem bảng thi đua</button></div>
