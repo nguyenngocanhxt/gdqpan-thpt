@@ -1540,7 +1540,9 @@ document.addEventListener("click",e=>{
   const m=e.target.closest(".lb-tabs button"); if(m){ mode=m.dataset.m; document.querySelectorAll(".lb-tabs button").forEach(x=>x.setAttribute("aria-pressed",x===m)); renderBoard(); }
 });
 
-function fmt(d){ if(!d) return "—"; const h=String(d.getHours()).padStart(2,"0"), m=String(d.getMinutes()).padStart(2,"0"); return `${h}h${m} · ${DAYS[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`; }
+/* 26/12/2026: luôn hiện giờ Việt Nam (UTC+7) dù máy đặt múi giờ nào */
+const VN=d=>new Date(d.getTime()+252e5);
+function fmt(d){ if(!d) return "—"; d=VN(d); const h=String(d.getUTCHours()).padStart(2,"0"), m=String(d.getUTCMinutes()).padStart(2,"0"); return `${h}h${m} · ${DAYS[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth()+1}`; }
 
 function upcoming(c){
   const L=D.lop.filter(x=>x.lop===c).sort((a,b)=>a.hoc-b.hoc); const now=new Date();
@@ -1616,7 +1618,7 @@ function renderNop(){
     lt.innerHTML=sxH(3,"Lớp trưởng báo cáo","Lớp trưởng","trước 22h00")+`<div></div><p class="empty">Chọn lớp để gửi báo cáo tuần.</p><div></div>`; return; }
   const L=upcoming(cls), now=new Date(), k=khoiOf(cls), w=L?L.tuan:D.tuan, t=D.nv.find(x=>x.tuan===w&&x.khoi===k); $("nwW").textContent="Tuần "+w;
   const DN=["Chủ nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
-  const hm=d=>`${String(d.getHours()).padStart(2,"0")}h${String(d.getMinutes()).padStart(2,"0")}`, dm=d=>`${DN[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`;
+  const hm=d=>(d=VN(d),`${String(d.getUTCHours()).padStart(2,"0")}h${String(d.getUTCMinutes()).padStart(2,"0")}`), dm=d=>(d=VN(d),`${DN[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth()+1}`);
   const done=D.bc[cls+"|"+w];
   // ---- dải mốc thời gian
   if(L){
