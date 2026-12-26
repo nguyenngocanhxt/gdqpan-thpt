@@ -921,14 +921,25 @@ footer{font-size:14px}
 .gc-hero h1{font-size:36px;margin:16px 0 12px;padding-left:14px;border-left-width:4px}
 .gc-p{font-size:15px;margin-bottom:20px}.gc-bt a{flex:1;justify-content:center;padding:12px 10px;font-size:14px;gap:6px}.gc-bt svg{width:16px;height:16px}
 .gc-st{margin-top:22px}.gc-st div{padding:10px}.gc-st b{font-size:16px}.gc-st span{font-size:11px}}
+
+/* 26/12/2026: phần đầu trang chủ: nhấn 3 chữ Tự học, tự rèn, tự tin bằng màu vàng cho khớp dòng nhãn; ô số có biểu tượng; câu giới thiệu không chạm hình khiên */
+.gc-k{margin-bottom:4px}
+.gc-hero h1{margin-top:16px}
+.gc-p{max-width:470px}
+.gc-p b{color:#f0d68a;font-weight:700}
+.gc-st div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.gc-st i{grid-row:span 2;display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:rgba(227,195,106,.1);border:1px solid rgba(227,195,106,.28);color:#e3c36a}
+.gc-st i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gc-st b{margin-bottom:2px}
+@media (max-width:760px){ .gc-hero h1{margin-top:14px} .gc-st div{display:block} .gc-st i{width:28px;height:28px;border-radius:7px;margin-bottom:6px} .gc-st i svg{width:16px;height:16px} }
 </style>
 <section class="gh-hero gc-hero" data-view="home" aria-label="Giới thiệu" style="background-color:#0d150a">
   <div class="gc-in"><div class="gc-tx">
     <p class="gc-k"><i></i>Tự học · Tự rèn · Tự tin</p>
     <h1>Chuẩn bị bài<span>ở nhà</span></h1>
-    <p class="gc-p">Tự học để hiểu bài, tự rèn để vững động tác, tự tin bước vào mỗi tiết GDQP&amp;AN.</p>
+    <p class="gc-p"><b>Tự học</b> để hiểu bài, <b>tự rèn</b> để vững động tác, <b>tự tin</b> bước vào mỗi tiết GDQP&amp;AN.</p>
     <div class="gc-bt"><a class="gc-b1 c1" href="#lop" data-go="lop">Nhiệm vụ của lớp em<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="gc-b2 c2" href="#nop" data-go="nop"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Nộp bài &amp; báo cáo</a></div>
-    <div class="gc-st"><div><b>35 tuần</b><span>có lịch học sẵn</span></div><div><b>Hằng tuần</b><span>nhiệm vụ chuẩn bị</span></div><div><b>Điểm TX</b><span>tính từ bài chuẩn bị</span></div></div>
+    <div class="gc-st"><div><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><b>35 tuần</b><span>có lịch học sẵn</span></div><div><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5.5V21h13V5.5H17"/><path d="m8.5 13.5 2.5 2.5 4.5-5"/></svg></i><b>Hằng tuần</b><span>nhiệm vụ chuẩn bị</span></div><div><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></i><b>Điểm TX</b><span>tính từ bài chuẩn bị</span></div></div>
   </div></div>
 </section>
 <style>
