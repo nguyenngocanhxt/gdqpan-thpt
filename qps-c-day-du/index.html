@@ -841,12 +841,46 @@ footer{font-size:14px}
  #nav.mo .nv-p[data-v=so]{border-radius:0}
  #nav.mo .nv-tl{bottom:calc(100% + 174px);border-radius:12px 12px 0 0}
 }
+
+/* ===== Thanh lớp (26/12/2026): 2 phương án để thầy chọn. A = sáng, cùng màu các mục; B = xanh đậm như trang chủ ===== */
+/* --- A: sáng, khoa học --- */
+html.tb-a .lop-side>.picker{background:linear-gradient(180deg,var(--olive-50),#fff)}
+html.tb-a .pk-bar small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--olive-600)}
+html.tb-a .pk-bar b{font-size:34px;letter-spacing:-.01em;color:var(--olive-900)}
+html.tb-a .ls-i small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--olive-600)}
+html.tb-a .ls-i>b{margin-top:2px;font-size:21px;color:var(--olive-900)}
+html.tb-a .ls-i .count{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10px;border:1px solid var(--line);border-bottom:3px solid var(--gold);border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(20,30,15,.06)}
+html.tb-a .ls-i .count div{padding:8px 2px 7px;border:0;border-radius:0;background:none;box-shadow:none}
+html.tb-a .ls-i .count div+div{border-left:1px solid var(--line)}
+html.tb-a .ls-i .count b{font-size:22px;color:var(--red)}
+html.tb-a .ls-i .count span{font-size:12px;color:var(--muted)}
+/* --- B: xanh đậm, nhấn vàng như trang chủ --- */
+html.tb-b .lop-side{border-color:rgba(227,195,106,.35);color:#e2e8d8;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 34px),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 34px),
+  linear-gradient(115deg,#0d150a 0%,#141f0e 55%,#1c2b14 100%);box-shadow:0 10px 26px rgba(22,34,16,.22)}
+html.tb-b .lop-side>#lessonCard{border-left-color:rgba(227,195,106,.22)}
+html.tb-b .pk-bar small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e3c36a}
+html.tb-b .pk-bar b{font-size:34px;background:linear-gradient(90deg,#f7dc8a,#d6a63b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html.tb-b .pk-tog{border-color:#c9a13b;background:rgba(227,195,106,.06);color:#f0d68a}
+html.tb-b .pk-tog:hover{background:rgba(227,195,106,.16)}
+html.tb-b .ls-i small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e3c36a}
+html.tb-b .ls-i>b{margin-top:2px;font-size:21px;color:#f5f3ea}
+html.tb-b .ls-i .count{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10px;border:1px solid rgba(227,195,106,.3);border-radius:10px;background:rgba(13,21,10,.55);overflow:hidden}
+html.tb-b .ls-i .count div{padding:8px 2px 7px;border:0;border-radius:0;background:none;box-shadow:none}
+html.tb-b .ls-i .count div+div{border-left:1px solid rgba(227,195,106,.22)}
+html.tb-b .ls-i .count b{font-size:22px;color:#f0d68a}
+html.tb-b .ls-i .count span{font-size:12px;color:#aeb9a2}
+html.tb-b .lop-side .nop-strip{border-color:transparent;background:linear-gradient(180deg,#c0212a,#9a131a);box-shadow:0 6px 18px rgba(163,23,29,.35)}
+html.tb-b .lop-side .nop-strip small{color:#ffe1dc} html.tb-b .lop-side .np-ch{color:#fff}
+html.tb-b .picker.open .chip{background:rgba(255,255,255,.06);color:#e2e8d8;border-color:rgba(227,195,106,.3)}
+@media (max-width:720px){ html.tb-a .pk-bar b,html.tb-b .pk-bar b{font-size:28px} html.tb-a .ls-i .count b,html.tb-b .ls-i .count b{font-size:20px} }
 </style>
 <link rel="icon" type="image/svg+xml" href="logo-khien.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1b2913">
 <meta name="apple-mobile-web-app-title" content="QPSXT">
+<script>document.documentElement.classList.add(/[?&]tb=b\b/.test(location.search)?"tb-b":"tb-a")</script>
 </head>
 <body>
 <div class="gh-top"><div class="wrap"><div class="meta" id="meta"><span class="pill">Đang tải dữ liệu…</span></div><span class="gh-nh">Năm học 2026–2027</span></div></div>
