@@ -1317,11 +1317,11 @@ const oNop=(cl,w,nho)=>`<a class="nop-strip ${cl}" href="#nop" data-go="nop"><i 
 function renderLesson(){
   const el=$("lesson"), k=khoiOf(cls), L=isGrade(cls)?null:upcoming(cls);
   if(!L){ clearInterval(timer); const co=D.nv.some(x=>x.khoi===k&&x.tuan===D.tuan&&x.cosp);
-    el.innerHTML=`<div class="ls-i"><small>Tiết GDQP tuần ${D.tuan}</small><b>${isGrade(cls)?"Chọn lớp để xem giờ học":"Chưa có thời khoá biểu"}</b><p>${co?"Hạn nộp: trước 21h00 tối hôm trước tiết học.":"Tuần này không có sản phẩm cần nộp."}</p></div>${oNop("",D.tuan,"<small>Học sinh · Tổ trưởng · Lớp trưởng</small>")}`; return; }
+    el.innerHTML=`<div class="ls-i"><small>Tiết GDQP&amp;AN tuần ${D.tuan}</small><b>${isGrade(cls)?"Chọn lớp để xem giờ học":"Chưa có thời khoá biểu"}</b><p>${co?"Hạn nộp: trước 21h00 tối hôm trước tiết học.":"Tuần này không có sản phẩm cần nộp."}</p></div>${oNop("",D.tuan,"<small>Học sinh · Tổ trưởng · Lớp trưởng</small>")}`; return; }
   const now=new Date(), learned=now>=L.hoc;
   let hs="",hc="";
   if(L.sp){ if(now<=L.han){hs="đang mở";hc="ok";} else if(!learned){hs="quá hạn, tính muộn";hc="warn";} else {hs="đã đóng";hc="bad";} }
-  el.innerHTML=`<div class="ls-i"><small>${learned?"Đã học tiết GDQP":"Tiết GDQP"} tuần ${L.tuan}</small><b>${fmt(L.hoc)}</b>${learned?"":'<div class="count" id="cd" aria-label="Thời gian còn lại đến giờ học"></div>'}</div>${oNop(hc,L.tuan,`<small class="np-h">${L.sp?`Hạn: <b>${fmt(L.han)}</b> · ${hs}`:"Tuần này không có sản phẩm cần nộp"}</small>`)}`;
+  el.innerHTML=`<div class="ls-i"><small>${learned?"Đã học tiết GDQP&amp;AN":"Tiết GDQP&amp;AN"} tuần ${L.tuan}</small><b>${fmt(L.hoc)}</b>${learned?"":'<div class="count" id="cd" aria-label="Thời gian còn lại đến giờ học"></div>'}</div>${oNop(hc,L.tuan,`<small class="np-h">${L.sp?`Hạn: <b>${fmt(L.han)}</b> · ${hs}`:"Tuần này không có sản phẩm cần nộp"}</small>`)}`;
   timer=countdown("cd",learned?null:L.hoc,timer,renderLesson);
 }
 
@@ -1636,7 +1636,7 @@ function renderNop(){
       {ic:"📤",t:"Hạn nộp sản phẩm",v:L.sp?`${hm(L.han)} · ${dm(L.han)}`:"Tuần này không nộp",when:L.sp?L.han:null},
       {ic:"🛡️",t:"Tổ trưởng báo cáo",v:L.sp?`trước ${hm(bcT)} · ${dm(bcT)}`:"Không cần báo cáo",when:L.sp?bcT:null},
       {ic:"📝",t:"Lớp trưởng gửi báo cáo",v:L.sp?`trước ${hm(bcT)} · ${dm(bcT)}`:"Không cần báo cáo",when:L.sp?bcT:null,ok:!!done},
-      {ic:"🎖",t:"Tiết GDQP",v:`${hm(L.hoc)} · ${dm(L.hoc)}`,when:L.hoc}];
+      {ic:"🎖",t:"Tiết GDQP&amp;AN",v:`${hm(L.hoc)} · ${dm(L.hoc)}`,when:L.hoc}];
     let cur=ms.findIndex(m=>m.when&&now<m.when); if(cur<0) cur=ms.length;
     fl.innerHTML=`<div class="fl-h"><b>Tuần ${w}</b>${t?`<span>${esc(t.bai)}</span>`:""}</div><ol class="fl">${ms.map((m,i)=>`<li class="${!m.when?"na":i<cur||m.ok?"past":i===cur?"now":""}"><span class="dot">${(i<cur&&m.when)||m.ok?"✓":i+1}</span><div><small>${m.t}</small><b>${m.v}</b>${i===cur&&m.when?`<em>${i===0?"Đang mở":"Sắp tới"}</em>`:m.ok?`<em class="ok">Đã gửi ${esc(done)}</em>`:""}</div></li>`).join("")}</ol>`;
   } else fl.innerHTML=`<div class="fl-h"><b>Tuần ${w}</b></div><p class="empty" style="margin:0">Lớp chưa có thời khoá biểu trên sổ.</p>`;
