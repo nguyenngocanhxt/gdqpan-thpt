@@ -875,7 +875,7 @@ footer{font-size:14px}
 <header class="gh-head">
   <div class="wrap">
     <div class="gh-brand">
-      <img class="gh-logo" src="logo-khien.svg" width="64" height="64" alt="Ảnh đại diện trang web" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))">
+      <img class="gh-logo" src="logo-khien.svg" width="64" height="64" alt="Logo trang Chuẩn bị bài GDQP&amp;AN" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))">
       <div><b><span class="nm-f">Chuẩn bị bài Giáo dục quốc phòng và an ninh</span><span class="nm-s">Chuẩn bị bài GDQP&amp;AN</span></b><small>THPT Xuân Trường</small></div>
     </div>
     <button type="button" class="gh-tog" id="ghTog" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="ghFind"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
@@ -926,9 +926,9 @@ footer{font-size:14px}
   <div class="gc-in"><div class="gc-tx">
     <p class="gc-k"><i></i>Tự học · Tự rèn · Tự tin</p>
     <h1>Chuẩn bị bài<span>ở nhà</span></h1>
-    <p class="gc-p">Đọc trước, xem trước, làm trước ở nhà, để mỗi tiết GDQP&amp;AN trên thao trường là giờ luyện tập thật sự.</p>
+    <p class="gc-p">Đọc trước, xem trước, làm trước ở nhà để mỗi tiết GDQP&amp;AN, dù trên lớp hay ngoài thao trường, đều học thật, tập thật.</p>
     <div class="gc-bt"><a class="gc-b1 c1" href="#lop" data-go="lop">Nhiệm vụ của lớp em<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="gc-b2 c2" href="#nop" data-go="nop"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Nộp bài &amp; báo cáo</a></div>
-    <div class="gc-st"><div><b>35</b><span>tuần, có lịch sẵn</span></div><div><b>Hằng tuần</b><span>nhiệm vụ chuẩn bị</span></div><div><b>Điểm TX</b><span>từ bài chuẩn bị</span></div></div>
+    <div class="gc-st"><div><b>35 tuần</b><span>có lịch học sẵn</span></div><div><b>Hằng tuần</b><span>nhiệm vụ chuẩn bị</span></div><div><b>Điểm TX</b><span>tính từ bài chuẩn bị</span></div></div>
   </div></div>
 </section>
 <style>
@@ -1825,9 +1825,9 @@ function renderHome(){
   const el=$("home"); if(!el||!D) return; const w=D.tuan;
   const kE=store.get("gdqp_lop")?String(khoiOf(cls)):"";
   if(!KHOI.some(k=>String(k)===hmK)) hmK=kE||String(KHOI[0]);
-  const moc=[["Trước 21h00","Học sinh nộp bài"],["21h00 – 22h00","Tổ trưởng báo cáo"],["Trước 22h00","Lớp trưởng báo cáo"],["Hôm sau","Vào tiết học"]];
+  const moc=[["Trước 21h00","Học sinh nộp bài qua Form"],["21h00 – 22h00","Tổ trưởng báo cáo"],["Trước 22h00","Lớp trưởng gửi báo cáo"],["Hôm sau","Vào tiết học"]];
   const nv=KHOI.map(k=>{ const t=D.nv.find(x=>x.tuan===w&&x.khoi===+k), on=String(k)===hmK;
-    return `<article class="hm-nv${on?" on":""}" id="hmnv${k}">${hmKhien(k)}<div class="hm-nt"><p class="hm-k">Khối ${k}${String(k)===kE?" · khối của em":""}</p>${t?`<h3>${esc(t.bai)}</h3>${t.sgk?`<p class="hm-s">${esc(t.sgk)}</p>`:""}</div><div class="hm-sp${t.cosp?"":" ko"}"><small>Sản phẩm cần nộp</small><p>${t.cosp?esc(t.sp):"Tuần này không nộp sản phẩm."}</p></div><button type="button" class="hm-b" data-hmk="${k}">Xem nhiệm vụ khối ${k}</button>`:`<h3>Thầy chưa đăng nhiệm vụ tuần này</h3></div>`}</article>`; }).join("");
+    return `<article class="hm-nv${on?" on":""}" id="hmnv${k}">${hmKhien(k)}<div class="hm-nt"><p class="hm-k">Khối ${k}${String(k)===kE?" · khối của em":""}</p>${t?`<h3>${esc(t.bai)}</h3>${t.sgk?`<p class="hm-s">${esc(t.sgk)}</p>`:""}</div><div class="hm-sp${t.cosp?"":" ko"}"><small>Sản phẩm cần nộp</small><p>${t.cosp?esc(t.sp):"Tuần này chỉ chuẩn bị bài, không nộp sản phẩm."}</p></div><button type="button" class="hm-b" data-hmk="${k}">Xem nhiệm vụ khối ${k}</button>`:`<h3>Thầy chưa đăng nhiệm vụ tuần này</h3></div>`}</article>`; }).join("");
   const tw=thWeek, top=KHOI.map(k=>{ const l=allClasses().filter(c=>khoiOf(c)===+k&&hasSP(c,tw)&&!pendingOf(c,tw)).map(c=>({c,v:rate(D.tile,c,tw)??0})).sort((a,b)=>b.v-a.v).slice(0,3);
     return l.length?`<div class="hm-td"><h3>Khối ${k}</h3><ol>${l.map((x,i)=>`<li><span class="hm-r r${i+1}">${i+1}</span><b>${x.c}</b><span class="hm-bar"><i style="width:${x.v}%"></i></span><em>${x.v}%</em></li>`).join("")}</ol></div>`:""; }).join("");
   const bw=Math.max(0,...D.bv.map(x=>x.tuan)), bl=[...new Set(D.bv.filter(x=>x.tuan===bw).map(x=>x.lop.trim()))].sort((a,b)=>khoiOf(a)-khoiOf(b)||a.split("A")[1]-b.split("A")[1]);
