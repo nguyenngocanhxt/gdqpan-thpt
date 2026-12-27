@@ -950,7 +950,7 @@ footer{font-size:14px}
 <section class="gh-hero gd-hero" data-view="home" aria-label="Giới thiệu">
   <div class="gd-in">
     <div class="gd-tx">
-      <p class="gd-k" id="gdK">Học sinh THPT Xuân Trường</p>
+      <p class="gd-k">Dành cho học sinh THPT Xuân Trường</p>
       <h1>Chuẩn bị bài ở nhà,<span>tự tin vào tiết học</span></h1>
       <p class="gd-p">Mỗi tuần thầy giao một nhiệm vụ. Em chuẩn bị và nộp sản phẩm qua Form <b>trước 21h00 tối hôm trước tiết học</b>.</p>
       <div class="gd-bt"><a class="gd-b1 c1" href="#lop" data-go="lop">Nhiệm vụ lớp em<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="gd-b2 c2" href="#nop" data-go="nop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Nộp bài &amp; báo cáo</a></div>
@@ -1863,7 +1863,6 @@ function renderHome(){
   const bw=Math.max(0,...D.bv.map(x=>x.tuan)), bl=[...new Set(D.bv.filter(x=>x.tuan===bw).map(x=>x.lop.trim()))].sort((a,b)=>khoiOf(a)-khoiOf(b)||a.split("A")[1]-b.split("A")[1]);
   const bn=new Set(D.bv.filter(x=>x.tuan===bw).map(x=>x.lop.trim()+"|"+x.ten.trim().split(/\s+/).pop().toLowerCase())).size;
   const dau=D.lich[w]?`từ thứ Hai ${D.lich[w].split("-").reverse().slice(0,2).map(Number).join("/")}`:"";
-  { const k=$("gdK"); if(k) k.innerHTML=`Tuần <b>${w}</b>${dau?" · "+dau:""} · THPT Xuân Trường`; }
   el.innerHTML=`<section class="hm-sec"><div class="hm-hd"><h2 class="hm-h">Nhiệm vụ tuần ${w}</h2>${dau?`<small>${dau}</small>`:""}</div>
     <div class="hm-tab" role="group" aria-label="Chọn khối">${KHOI.map(k=>`<button type="button" data-hmt="${k}" aria-pressed="${String(k)===hmK}">Khối ${k}</button>`).join("")}</div><div class="hm-3">${nv}</div></section>
     <section class="hm-sec"><div class="hm-hd"><h2 class="hm-h">Kết quả tuần ${tw}</h2><small>tỉ lệ bạn đã nộp bài, kể cả nộp muộn</small></div>
@@ -1941,6 +1940,27 @@ document.addEventListener("click",e=>{
 /* mục Trợ lý chuẩn bị bài: mở trợ lý ở thẻ mới (24/12/2026) */
 document.addEventListener("click",e=>{ if(e.target.closest("#nav .nv-tl")) tlTamDung(); });
 </script>
+<!-- TINH CHỈNH TOÀN TRANG (27/12/2026): thống nhất chữ, màu, khoảng cách; đỏ chỉ dùng cho nút chính và hạn nộp -->
+<style>
+/* Đầu trang: tên trang giữ chữ in hoa, khẩu hiệu viết thường màu vàng sẫm (đỏ dành cho nút chính và hạn nộp) */
+.gh-brand small{color:#8a6510;text-transform:none;letter-spacing:.02em;font-weight:600;font-size:13px}
+/* Thanh mục: bỏ chữ in hoa toàn bộ cho dễ đọc */
+.nav button{text-transform:none;font-weight:600;font-size:15px;letter-spacing:0}
+@media (max-width:720px){ .nav button,.nav button[data-v]{font-size:11.5px} }
+/* Khoảng cách các khối đều nhau */
+.hm-sec{margin-top:44px} .hm>.hm-sec:first-child{margin-top:36px}
+.hm-hd{margin-bottom:16px}
+@media (max-width:900px){ .hm-sec{margin-top:30px} .hm>.hm-sec:first-child{margin-top:24px} .hm-hd{margin-bottom:12px} }
+/* Thẻ nhiệm vụ: bao nhiêu khối thì chia đều bấy nhiêu cột, không để trống bên phải */
+@media (min-width:901px){ .hm-3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px} }
+.hm-tab{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+/* Tuyên dương: số và nút cùng tông xanh, không dùng đỏ */
+.hm-n b{color:var(--olive-800)}
+.hm-bv .hm-b{border-color:var(--olive-800);background:var(--olive-800);color:#fff}
+.hm-bv .hm-b:hover{background:var(--olive-900,#1b2913);border-color:var(--olive-900,#1b2913)}
+/* Cùng một độ bo góc cho thẻ */
+.hm-nv,.hm-kq,.gd-moc{border-radius:12px}
+</style>
 </body>
 </html>
 
