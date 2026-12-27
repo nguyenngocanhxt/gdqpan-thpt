@@ -900,59 +900,73 @@ footer{font-size:14px}
     <button type="button" class="nv-them" id="nvThem" aria-expanded="false"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></i><span class="ls">Thêm</span></button>
   </div>
 </nav>
-<!-- ĐẦU TRANG PHƯƠNG ÁN C (thay cho khối section.gh-hero cũ) -->
+<!-- ĐẦU TRANG GỌN (27/12/2026, thay phương án C: bỏ đường mạch và hình khiên lớn, đưa mốc giờ lên đầu trang) -->
 <style>
-.gc-hero{position:relative;background:url('hero-c-khung.svg') right max(0px,calc(50vw - 612px)) center/auto 100% no-repeat,linear-gradient(115deg,#0d150a 0%,#141f0e 55%,#1c2b14 100%);min-height:440px;display:flex;align-items:center;padding:44px 0 100px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
-.gc-hero .gc-in{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:0 16px}.gc-tx{max-width:600px}
-.gc-k{display:inline-flex;align-items:center;gap:10px;position:relative;margin:0;border:1px solid rgba(227,195,106,.45);background:rgba(227,195,106,.08);padding:7px 14px 7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#e3c36a}
-.gc-k i{width:8px;height:8px;border-radius:50%;background:#e3c36a;box-shadow:0 0 0 4px rgba(227,195,106,.18),0 0 12px #e3c36a}
-.gc-k:after{content:"";position:absolute;left:100%;top:50%;width:90px;height:1px;background:linear-gradient(90deg,rgba(227,195,106,.6),transparent)}
-.gc-hero h1{font-size:66px;line-height:1.02;letter-spacing:-.02em;font-weight:800;color:#f5f3ea;margin:20px 0 16px;padding-left:22px;border-left:5px solid #c3141c;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-.gc-hero h1 span{display:block;background:linear-gradient(90deg,#f7dc8a,#d6a63b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.gc-p{font-size:18px;line-height:1.65;color:#d3dbc8;max-width:500px;margin:0 0 30px}
-.gc-bt{display:flex;gap:12px;flex-wrap:wrap}.gc-bt a{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;font-size:15.5px;font-weight:700;border-radius:8px;text-decoration:none}
-.gc-bt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.gc-b1{background:linear-gradient(180deg,#c0212a,#9a131a);color:#fff;box-shadow:0 6px 18px rgba(163,23,29,.35)}.gc-b2{border:1.5px solid #c9a13b;color:#f0d68a;background:rgba(227,195,106,.06)}
-.gc-st{display:flex;margin-top:30px;max-width:520px;border:1px solid rgba(227,195,106,.22);border-radius:10px;background:rgba(13,21,10,.55)}
-.gc-st>button{flex:1;padding:12px 18px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:10px}.gc-st>button:hover{background:rgba(227,195,106,.08)}.gc-st>button+button{border-left:1px solid rgba(227,195,106,.22)}
-.gc-st b{display:block;font-size:22px;color:#f0d68a;font-weight:800;line-height:1.1;margin-bottom:4px}.gc-st span{font-size:12.5px;color:#aeb9a2}
-@media (max-width:760px){.gc-hero{min-height:0;display:block;padding:26px 0 60px;background:#0d150a url('hero-c-m.svg') right 2px top 20px/124px 124px no-repeat}
-.gc-hero .gc-in{padding:0 16px}.gc-k{font-size:10px;letter-spacing:.1em;padding:6px 11px 6px 10px}.gc-k:after{display:none}
-.gc-hero h1{font-size:36px;margin:16px 0 12px;padding-left:14px;border-left-width:4px}
-.gc-p{font-size:15px;margin-bottom:20px}.gc-bt a{flex:1;justify-content:center;padding:12px 10px;font-size:14px;gap:6px}.gc-bt svg{width:16px;height:16px}
-.gc-st{margin-top:22px}.gc-st>button{padding:10px}.gc-st b{font-size:16px}.gc-st span{font-size:11px}}
-
-/* 26/12/2026: phần đầu trang chủ: nhấn 3 chữ Tự học, tự rèn, tự tin bằng màu vàng cho khớp dòng nhãn; ô số có biểu tượng; câu giới thiệu không chạm hình khiên */
-.gc-k{margin-bottom:4px}
-.gc-hero h1{margin-top:16px}
-.gc-p{max-width:470px}
-.gc-st i{display:grid;place-items:center;width:32px;height:32px;margin-bottom:8px;border-radius:8px;background:rgba(227,195,106,.1);border:1px solid rgba(227,195,106,.28);color:#e3c36a}
-.gc-st i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.gc-st b{white-space:nowrap}
-@media (max-width:760px){ .gc-k{max-width:calc(100% - 136px);line-height:1.5} .gc-br{display:block} .gc-hero h1{margin-top:14px} .gc-st i{width:26px;height:26px;border-radius:7px;margin-bottom:6px} .gc-st i svg{width:15px;height:15px} }
-</style>
-<section class="gh-hero gc-hero" data-view="home" aria-label="Giới thiệu" style="background-color:#0d150a">
-  <div class="gc-in"><div class="gc-tx">
-    <p class="gc-k"><i></i><span>Dành cho học sinh <span class="gc-br">trường THPT Xuân Trường</span></span></p>
-    <h1><i class="gc-l1">Giáo dục </i>quốc phòng<span>và an ninh</span></h1>
-    <p class="gc-p">Nhận nhiệm vụ hằng tuần, chuẩn bị và nộp sản phẩm trước tiết học. Bài tốt được tuyên dương, bài chưa đạt được củng cố.</p>
-    <div class="gc-bt"><a class="gc-b1 c1" href="#lop" data-go="lop">Nhiệm vụ của lớp em<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="gc-b2 c2" href="#nop" data-go="nop"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Nộp bài &amp; báo cáo</a></div>
-    <div class="gc-st"><button type="button" data-hm="lop"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.5 14.2c2.6-.3 4.5 1.3 5 4.3"/></svg></i><b id="gcLop">Các lớp</b><span id="gcKhoi">học GDQP&amp;AN</span></button><button type="button" data-hm="lich"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><b>35 tuần</b><span>lịch học cả năm</span></button><button type="button" data-hm="hd"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></i><b>Điểm TX</b><span>tính từ bài chuẩn bị</span></button></div>
-  </div></div>
-</section>
-<style>
-/* logo khiên kim loại mới, đồng bộ với trang GDQP-AN */
 .gh-brand .gh-logo{flex:0 0 auto;width:64px;height:64px}
 @media (min-width:721px) and (max-width:940px){.gh-brand .gh-logo{width:54px;height:54px}}
 @media (max-width:720px){.gh-brand .gh-logo{width:42px;height:42px}}
 #upd{display:none}
-.gc-hero h1 .gc-l1{display:block;font-style:normal}
-.gc-hero .gc-p{text-wrap:pretty}
 .gh-brand .nm-f{display:none} .gh-brand .nm-s{display:inline}
-@media (max-width:760px){.hm-moc ol{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)} .hm-moc li span{white-space:nowrap;font-size:clamp(11px,3.1vw,13.5px)}}
-.gc-st{max-width:600px} .gc-st>button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.gd-hero{position:relative;overflow:hidden;color:#fff;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:radial-gradient(900px 420px at 85% -10%,rgba(201,161,59,.16),transparent 65%),linear-gradient(160deg,#16220f 0%,#111a0c 60%,#0e1609 100%)}
+.gd-hero::before{display:none}
+.gd-in{max-width:1240px;margin:0 auto;padding:56px 16px 60px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.gd-k{margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e3c36a}
+.gd-k b{color:#fff;font-weight:800}
+.gd-hero h1{margin:0 0 18px;font-size:clamp(30px,4.2vw,50px);line-height:1.12;font-weight:800;letter-spacing:-.015em;color:#f5f3ea;text-wrap:balance}
+.gd-hero h1 span{display:block;color:#e3c36a}
+.gd-p{margin:0 0 28px;max-width:520px;font-size:17px;line-height:1.65;color:#cfd8c4;text-wrap:pretty}
+.gd-p b{color:#fff;font-weight:700}
+.gd-bt{display:flex;gap:12px;flex-wrap:wrap}
+.gd-bt a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border-radius:10px;font-size:15.5px;font-weight:700;text-decoration:none}
+.gd-bt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.gd-b1{background:#b81b23;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.28)}.gd-b1:hover{background:#a3161e}
+.gd-b2{border:1.5px solid rgba(227,195,106,.7);color:#f0d68a}.gd-b2:hover{background:rgba(227,195,106,.08)}
+.gd-moc{margin:0;padding:24px 26px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(227,195,106,.22)}
+.gd-moc h2{margin:0 0 16px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e3c36a}
+.gd-moc ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.gd-moc li{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 14px;padding:0 0 18px}
+.gd-moc li:last-child{padding-bottom:0}
+.gd-moc li::before{content:"";position:absolute;left:14px;top:30px;bottom:2px;width:2px;background:rgba(227,195,106,.25)}
+.gd-moc li:last-child::before{display:none}
+.gd-moc i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-size:13px;font-weight:800;background:#1f2d16;border:1.5px solid rgba(227,195,106,.6);color:#f0d68a}
+.gd-moc li:first-child i{background:#b81b23;border-color:#b81b23;color:#fff}
+.gd-moc b{display:block;font-size:17px;line-height:1.3;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.gd-moc li:first-child b{color:#ffd27a}
+.gd-moc span{display:block;font-size:14.5px;line-height:1.45;color:#b9c4ad}
+@media (max-width:860px){
+ .gd-in{grid-template-columns:1fr;gap:26px;padding:26px 16px 28px}
+ .gd-k{margin-bottom:12px;font-size:11.5px;letter-spacing:.1em}
+ .gd-hero h1{font-size:clamp(26px,7.4vw,34px);margin-bottom:12px}
+ .gd-p{font-size:15px;line-height:1.6;margin-bottom:20px}
+ .gd-bt{flex-wrap:nowrap}.gd-bt a{flex:1;min-height:48px;padding:0 10px;font-size:14.5px;gap:7px}.gd-bt svg{width:16px;height:16px}
+ .gd-moc{padding:18px 16px}.gd-moc h2{margin-bottom:12px;font-size:12px}
+ .gd-moc ol{grid-template-columns:1fr 1fr;gap:14px 12px}
+ .gd-moc li{grid-template-columns:26px minmax(0,1fr);gap:0 10px;padding:0}.gd-moc li::before{display:none}
+ .gd-moc i{width:26px;height:26px;font-size:12px}
+ .gd-moc b{font-size:15px}.gd-moc span{font-size:13px}
+}
+@media (max-width:360px){.gd-bt a{font-size:13.5px}}
 </style>
-<!-- HẾT ĐẦU TRANG PHƯƠNG ÁN C -->
+<section class="gh-hero gd-hero" data-view="home" aria-label="Giới thiệu">
+  <div class="gd-in">
+    <div class="gd-tx">
+      <p class="gd-k" id="gdK">Học sinh THPT Xuân Trường</p>
+      <h1>Chuẩn bị bài ở nhà,<span>tự tin vào tiết học</span></h1>
+      <p class="gd-p">Mỗi tuần thầy giao một nhiệm vụ. Em chuẩn bị và nộp sản phẩm qua Form <b>trước 21h00 tối hôm trước tiết học</b>.</p>
+      <div class="gd-bt"><a class="gd-b1 c1" href="#lop" data-go="lop">Nhiệm vụ lớp em<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="gd-b2 c2" href="#nop" data-go="nop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Nộp bài &amp; báo cáo</a></div>
+    </div>
+    <section class="gd-moc" aria-label="Các mốc giờ tối hôm trước tiết học">
+      <h2>Tối hôm trước tiết học</h2>
+      <ol>
+        <li><i>1</i><div><b>Trước 21h00</b><span>Học sinh nộp bài qua Form</span></div></li>
+        <li><i>2</i><div><b>21h00 – 22h00</b><span>Tổ trưởng báo cáo</span></div></li>
+        <li><i>3</i><div><b>Trước 22h00</b><span>Lớp trưởng gửi báo cáo</span></div></li>
+        <li><i>4</i><div><b>Hôm sau</b><span>Vào tiết học</span></div></li>
+      </ol>
+    </section>
+  </div>
+</section>
+<!-- HẾT ĐẦU TRANG GỌN -->
 <main class="wrap">
   <div id="banner"></div>
   <div id="tbao"></div>
@@ -1841,7 +1855,7 @@ function renderHome(){
   const kE=store.get("gdqp_lop")?String(khoiOf(cls)):"";
   if(!KHOI.some(k=>String(k)===hmK)) hmK=kE||String(KHOI[0]);
   const moc=[["Trước 21h00","Học sinh nộp bài qua Form"],["21h00 – 22h00","Tổ trưởng báo cáo"],["Trước 22h00","Lớp trưởng gửi báo cáo"],["Hôm sau","Vào tiết học"]];
-  { const g=groups(), kc=KHOI.filter(k=>g["k"+k].length), n=allClasses().length; if(n){ $("gcLop").textContent=n+" lớp"; $("gcKhoi").textContent="khối "+kc.join(" và "); } }
+  
   const nv=KHOI.map(k=>{ const t=D.nv.find(x=>x.tuan===w&&x.khoi===+k), on=String(k)===hmK;
     return `<article class="hm-nv${on?" on":""}" id="hmnv${k}">${hmKhien(k)}<div class="hm-nt"><p class="hm-k">Khối ${k}${String(k)===kE?" · khối của em":""}</p>${t?`<h3>${esc(t.bai)}</h3>${t.sgk?`<p class="hm-s">${esc(t.sgk)}</p>`:""}</div><div class="hm-sp${t.cosp?"":" ko"}"><small>Sản phẩm cần nộp</small><p>${t.cosp?esc(t.sp):"Tuần này chỉ chuẩn bị bài, không nộp sản phẩm."}</p></div><button type="button" class="hm-b" data-hmk="${k}">Xem nhiệm vụ khối ${k}</button>`:`<h3>Thầy chưa đăng nhiệm vụ tuần này</h3></div>`}</article>`; }).join("");
   const tw=thWeek, top=KHOI.map(k=>{ const l=allClasses().filter(c=>khoiOf(c)===+k&&hasSP(c,tw)&&!pendingOf(c,tw)).map(c=>({c,v:rate(D.tile,c,tw)??0})).sort((a,b)=>b.v-a.v).slice(0,3);
@@ -1849,8 +1863,8 @@ function renderHome(){
   const bw=Math.max(0,...D.bv.map(x=>x.tuan)), bl=[...new Set(D.bv.filter(x=>x.tuan===bw).map(x=>x.lop.trim()))].sort((a,b)=>khoiOf(a)-khoiOf(b)||a.split("A")[1]-b.split("A")[1]);
   const bn=new Set(D.bv.filter(x=>x.tuan===bw).map(x=>x.lop.trim()+"|"+x.ten.trim().split(/\s+/).pop().toLowerCase())).size;
   const dau=D.lich[w]?`từ thứ Hai ${D.lich[w].split("-").reverse().slice(0,2).map(Number).join("/")}`:"";
-  el.innerHTML=`<section class="hm-moc" aria-label="Các mốc giờ tối hôm trước tiết học"><h2>Tối hôm trước tiết học</h2><ol>${moc.map(([g,v])=>`<li><b>${g}</b><span>${v}</span></li>`).join("")}</ol></section>
-    <section class="hm-sec"><div class="hm-hd"><h2 class="hm-h">Nhiệm vụ tuần ${w}</h2>${dau?`<small>${dau}</small>`:""}</div>
+  { const k=$("gdK"); if(k) k.innerHTML=`Tuần <b>${w}</b>${dau?" · "+dau:""} · THPT Xuân Trường`; }
+  el.innerHTML=`<section class="hm-sec"><div class="hm-hd"><h2 class="hm-h">Nhiệm vụ tuần ${w}</h2>${dau?`<small>${dau}</small>`:""}</div>
     <div class="hm-tab" role="group" aria-label="Chọn khối">${KHOI.map(k=>`<button type="button" data-hmt="${k}" aria-pressed="${String(k)===hmK}">Khối ${k}</button>`).join("")}</div><div class="hm-3">${nv}</div></section>
     <section class="hm-sec"><div class="hm-hd"><h2 class="hm-h">Kết quả tuần ${tw}</h2><small>tỉ lệ bạn đã nộp bài, kể cả nộp muộn</small></div>
     <div class="hm-kq"><div class="hm-th">${top||'<p class="empty">Chưa có kết quả.</p>'}<button type="button" class="hm-b" data-hm="thidua">Xem bảng thi đua</button></div>
