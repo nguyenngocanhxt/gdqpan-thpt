@@ -2,6 +2,9 @@
 <style>body{margin:0;background:#888;display:flex;gap:10px;padding:10px;align-items:flex-start}iframe{border:0;background:#fff;flex:none}</style></head><body>
 <script>
 const q=new URLSearchParams(location.search);
-const W=+(q.get("w")||390), H=+(q.get("hh")||844);
-(q.get("h")||"home").split(",").forEach(h=>{const f=document.createElement("iframe");f.width=W;f.height=H;f.src="index.html?t="+Date.now()+"#"+h;if(q.get("y"))f.onload=()=>setTimeout(()=>f.contentWindow.scrollTo(0,+q.get("y")),3500);document.body.appendChild(f);});
+const W=+(q.get("w")||390), H=+(q.get("hh")||844), Y=(q.get("y")||"0").split(",").map(Number), C=q.get("c")||"11A8";
+(q.get("v")||"home").split(",").forEach((v,i)=>{const f=document.createElement("iframe");f.width=W;f.height=H;f.src="index.html?t="+Date.now()+i+"#"+C;
+ f.onload=()=>{const st=f.contentDocument.createElement("style");st.textContent="html{scrollbar-width:none}::-webkit-scrollbar{display:none}";f.contentDocument.head.appendChild(st);
+  setTimeout(()=>{const b=f.contentDocument.querySelector('.nav button[data-v="'+v+'"]');if(b)b.click();setTimeout(()=>f.contentWindow.scrollTo(0,Y[i]||Y[0]||0),800);},4000+i*700);};
+ document.body.appendChild(f);});
 </script></body></html>
