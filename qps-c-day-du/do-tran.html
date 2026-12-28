@@ -3,18 +3,18 @@
 <div id="f"></div><pre id="o">dang do...</pre>
 <script>
 const q=new URLSearchParams(location.search);
-const W=(q.get("w")||"360,390,430").split(",").map(Number);
-const H=(q.get("h")||"home,11A8,thidua,vang,hd,lich,so").split(",");
+const W=(q.get("w")||"320,360,375,390,414,430").split(",").map(Number);
+const V=(q.get("v")||"home,lop,thidua,vang,lich,hd,so").split(",");
 const out=[];const o=document.getElementById("o");const f=document.getElementById("f");
-let jobs=[];W.forEach(w=>H.forEach(h=>jobs.push([w,h])));
-function run(){ if(!jobs.length){o.textContent="XONG\n"+out.join("\n");return;}
- const [w,h]=jobs.shift(); const fr=document.createElement("iframe"); fr.width=w; fr.height=760;
- fr.src="index.html?t="+Date.now()+"#"+h; f.innerHTML=""; f.appendChild(fr);
- fr.onload=()=>setTimeout(()=>{ try{ const d=fr.contentDocument, win=fr.contentWindow, iw=d.documentElement.clientWidth;
-   const sw=d.documentElement.scrollWidth, bw=d.body.scrollWidth;
-   const bad=[]; d.querySelectorAll("body *").forEach(e=>{ const cs=win.getComputedStyle(e); if(cs.display==="none"||cs.visibility==="hidden") return; const r=e.getBoundingClientRect(); if(r.width===0) return; if(r.right>iw+0.5){ const p=e.parentElement, pr=p?p.getBoundingClientRect().right:0; if(pr<=iw+0.5 || !p) bad.push(e.tagName.toLowerCase()+(e.id?"#"+e.id:"")+(e.className&&typeof e.className==="string"?"."+e.className.trim().split(/\s+/).join("."):"")+" w="+Math.round(r.width)+" right="+Math.round(r.right)+" minw="+cs.minWidth+" ws="+cs.whiteSpace+" disp="+cs.display); }});
-   out.push(`== w=${w} #${h} client=${iw} scrollW=${sw} bodyW=${bw}`); out.push(...bad.slice(0,25).map(s=>"  "+s));
- }catch(e){out.push("ERR "+w+" "+h+" "+e)} o.textContent=out.join("\n"); run(); },5000);
-}
-run();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function desc(e,win){const cs=win.getComputedStyle(e),r=e.getBoundingClientRect();return e.tagName.toLowerCase()+(e.id?"#"+e.id:"")+(typeof e.className==="string"&&e.className.trim()?"."+e.className.trim().split(/\s+/).join("."):"")+" w="+Math.round(r.width)+" L="+Math.round(r.left)+" R="+Math.round(r.right)+" ws="+cs.whiteSpace+" d="+cs.display+" pos="+cs.position+' "'+(e.textContent||"").trim().slice(0,30)+'"';}
+function measure(fr,w,v){const d=fr.contentDocument,win=fr.contentWindow,iw=d.documentElement.clientWidth;const bad=[];
+ d.querySelectorAll("body *").forEach(e=>{const cs=win.getComputedStyle(e);if(cs.display==="none")return;const r=e.getBoundingClientRect();if(!r.width)return;
+  if(r.right>iw+0.5||r.left<-0.5){const p=e.parentElement;const pr=p.getBoundingClientRect();if(pr.right<=iw+0.5&&pr.left>=-0.5)bad.push(desc(e,win));}});
+ out.push(`== w=${w} ${v} client=${iw} scrollW=${d.documentElement.scrollWidth}`);out.push(...bad.slice(0,20).map(s=>"  "+s));o.textContent=out.join("\n");}
+(async()=>{for(const w of W){const fr=document.createElement("iframe");fr.width=w;fr.height=800;fr.src="index.html?t="+Date.now()+"#11A8";f.innerHTML="";f.appendChild(fr);
+ await new Promise(r=>fr.onload=r);const st=fr.contentDocument.createElement("style");st.textContent="html{scrollbar-width:none}::-webkit-scrollbar{display:none}";fr.contentDocument.head.appendChild(st);
+ await sleep(6000);
+ for(const v of V){const b=fr.contentDocument.querySelector('.nav button[data-v="'+v+'"]');if(b)b.click();await sleep(1500);fr.contentWindow.scrollTo(0,0);measure(fr,w,v);}
+ }o.textContent="XONG\n"+out.join("\n");})();
 </script></body></html>
