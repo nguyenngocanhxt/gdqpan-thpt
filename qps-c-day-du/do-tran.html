@@ -1,0 +1,20 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>do tran (tam)</title>
+<style>body{font:12px monospace;margin:8px}iframe{border:1px solid #999;vertical-align:top;margin:0 6px 6px 0}pre{white-space:pre-wrap}</style></head><body>
+<div id="f"></div><pre id="o">dang do...</pre>
+<script>
+const q=new URLSearchParams(location.search);
+const W=(q.get("w")||"360,390,430").split(",").map(Number);
+const H=(q.get("h")||"home,11A8,thidua,vang,hd,lich,so").split(",");
+const out=[];const o=document.getElementById("o");const f=document.getElementById("f");
+let jobs=[];W.forEach(w=>H.forEach(h=>jobs.push([w,h])));
+function run(){ if(!jobs.length){o.textContent="XONG\n"+out.join("\n");return;}
+ const [w,h]=jobs.shift(); const fr=document.createElement("iframe"); fr.width=w; fr.height=760;
+ fr.src="index.html?t="+Date.now()+"#"+h; f.innerHTML=""; f.appendChild(fr);
+ fr.onload=()=>setTimeout(()=>{ try{ const d=fr.contentDocument, win=fr.contentWindow, iw=d.documentElement.clientWidth;
+   const sw=d.documentElement.scrollWidth, bw=d.body.scrollWidth;
+   const bad=[]; d.querySelectorAll("body *").forEach(e=>{ const cs=win.getComputedStyle(e); if(cs.display==="none"||cs.visibility==="hidden") return; const r=e.getBoundingClientRect(); if(r.width===0) return; if(r.right>iw+0.5){ const p=e.parentElement, pr=p?p.getBoundingClientRect().right:0; if(pr<=iw+0.5 || !p) bad.push(e.tagName.toLowerCase()+(e.id?"#"+e.id:"")+(e.className&&typeof e.className==="string"?"."+e.className.trim().split(/\s+/).join("."):"")+" w="+Math.round(r.width)+" right="+Math.round(r.right)+" minw="+cs.minWidth+" ws="+cs.whiteSpace+" disp="+cs.display); }});
+   out.push(`== w=${w} #${h} client=${iw} scrollW=${sw} bodyW=${bw}`); out.push(...bad.slice(0,25).map(s=>"  "+s));
+ }catch(e){out.push("ERR "+w+" "+h+" "+e)} o.textContent=out.join("\n"); run(); },5000);
+}
+run();
+</script></body></html>
