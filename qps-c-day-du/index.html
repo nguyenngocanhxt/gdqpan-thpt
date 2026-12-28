@@ -987,7 +987,7 @@ footer{font-size:14px}
   </div>
 
   <!-- NỘP BÀI & BÁO CÁO -->
-  <div class="nop-m" id="nopM" data-view="lop" hidden></div>
+  <div class="nop-m lop-side" id="nopM" data-view="lop" hidden></div>
   <span id="nopTitle" hidden></span>
   <section class="card nop-flow" id="nopFlow" data-view="lop" hidden aria-label="Các mốc thời gian trong tuần"></section>
   <section class="card" id="report" data-view="lop" hidden></section>
@@ -1979,15 +1979,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
 @supports (overflow:clip){html,body{overflow-x:clip}}
 img,svg,video,iframe{max-width:100%}
 @media (max-width:1099px),(hover:none){
-  select,input,textarea,.sel,.so-in,.wknav select,.wknav button{font-size:16px!important}
+  select,input,textarea,select.sel,.so-in,.wknav select{font-size:16px!important}
   .hv-tools>*,.wknav>*,#report .seg>*{min-width:0}
 }
 .nop-m{margin:0 0 16px}
 @media (max-width:1099px){ #lesson .nop-strip{display:none} .lop-layout>.task{margin-bottom:16px} }
 @media (min-width:1100px){ .nop-m{display:none!important} }
 @media (max-width:860px){
-  .gd-bt{flex-wrap:wrap}
-  .gd-bt a{flex:1 1 auto;white-space:nowrap;padding:0 14px}
+  .gd-bt{flex-wrap:wrap;gap:8px}
+  .gd-bt a{flex:1 1 auto;white-space:nowrap;padding:0 10px}
 }
 </style>
 </body>
