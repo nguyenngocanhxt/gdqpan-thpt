@@ -1298,7 +1298,7 @@ section[id^=hd-] h2{font-size:21px;margin-bottom:18px} .hd-flow{grid-template-co
 </section>
 </main>
 
-<footer class="ft"><div class="ft-c"><div><span class="ft-h">Chuẩn bị bài GDQP&amp;AN</span><p>Tổ <b>GDTC – GDQP&amp;AN</b> · Trường THPT Xuân Trường</p></div><div><span class="ft-h">Dành cho thầy cô</span><p><a href="https://docs.google.com/spreadsheets/d/1Hw_hMaAWzLfxAuIg68HeZ2HbDwQ_X3H2zBemVHqEY_Y/edit#gid=120" target="_blank" rel="noopener">Khu giáo viên</a></p><p style="font-size:12.5px">(chỉ tài khoản thầy cô mở được)</p></div></div><div class="ft-cp">Năm học 2026–2027 · <span id="upd"></span></div></footer>
+<footer class="ft"><div class="ft-c"><div><span class="ft-h">Chuẩn bị bài GDQP&amp;AN</span><p>Tổ <b>GDTC – GDQP&amp;AN</b> · Trường THPT Xuân Trường</p></div><div><span class="ft-h">Dành cho thầy cô</span><p><a href="https://docs.google.com/spreadsheets/d/1Hw_hMaAWzLfxAuIg68HeZ2HbDwQ_X3H2zBemVHqEY_Y/edit#gid=120" target="_blank" rel="noopener">Khu giáo viên</a></p><p style="font-size:12.5px">(chỉ tài khoản thầy cô mở được)</p></div></div><div class="ft-cp">Năm học 2026–2027<span id="upd"></span></div></footer>
 <dialog class="nw" id="nopWin" aria-labelledby="nwH">
   <div class="nw-hd"><div><p id="nwW"></p><h2 id="nwH">Nộp bài &amp; báo cáo</h2></div><label class="sr" for="nopLop">Chọn lớp</label><select class="sel" id="nopLop" aria-label="Chọn lớp"></select><button type="button" class="nw-x" id="nwX" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <p class="nw-q" id="nwQ">Em là ai trong lớp?</p>
@@ -2044,6 +2044,7 @@ footer.ft .ft-h{display:block;font-size:15px;font-weight:700;margin-bottom:10px;
 footer.ft p{margin:0 0 6px;opacity:.85;line-height:1.6}
 footer.ft b{color:inherit!important;font-weight:700}
 footer.ft a{color:#e3c36a!important;font-weight:600;text-decoration:none}
+footer.ft #upd:not(:empty):before{content:" · "}
 footer.ft a:hover{color:#f3d27a!important;text-decoration:underline}
 footer.ft .ft-cp{max-width:calc(var(--wmax,1200px) - 40px);margin:30px auto 0;padding-top:16px;border-top:1px solid rgba(223,230,212,.15);font-size:12.5px;opacity:.65}
 @media (max-width:760px){
