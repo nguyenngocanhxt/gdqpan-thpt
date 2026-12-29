@@ -2280,6 +2280,16 @@ html:not(.nen2) .send{background:linear-gradient(160deg,#3a5830,#2b4322)!importa
 </style>
 <script>document.addEventListener('click',function(e){if(e.target.closest('#nav [data-v]'))setTimeout(function(){window.scrollTo(0,0)},0)});</script>
 <!-- HẾT TINH CHỈNH TỔNG THỂ -->
+<!-- VỪA MÁY TÍNH BẢNG (29/12/2026, thầy: "chỉnh cho tất cả các loại thiết bị"): máy tính bảng dọc 761–960px vẫn có thanh mục; mục Trợ lý không bị cắt -->
+<style>
+@media (min-width:721px) and (max-width:960px){
+html body #nav{padding:0 8px!important;justify-content:center!important;gap:0!important}
+html body .nav #nav>button{padding:8px 8px!important;font-size:13px!important}
+html body #nav>button.nv-tl .lf{display:none!important}
+html body #nav>button.nv-tl .ls{display:inline!important}
+}
+</style>
+<!-- HẾT VỪA MÁY TÍNH BẢNG -->
 </body>
 </html>
 
