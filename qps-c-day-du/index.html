@@ -2272,6 +2272,14 @@ html body #nav.mo>button.nv-p[aria-current=page] .lf::after{content:' · đang m
 }
 </style>
 <!-- HẾT MỤC THÊM -->
+<!-- TINH CHỈNH TỔNG THỂ (29/12/2026, thầy: "Tinh chỉnh lại tổng thể thật khoa học"): mở trang con thì hiện từ đầu trang; chân trang cùng tông xanh -->
+<style>
+/* chân trang và thẻ tối cùng tông xanh quân đội của đầu trang (phương án 1) */
+html:not(.nen2) footer.foot,html:not(.nen2) footer.ft{background:#2b4322!important;border-top-color:#c9a64a!important}
+html:not(.nen2) .send{background:linear-gradient(160deg,#3a5830,#2b4322)!important}
+</style>
+<script>document.addEventListener('click',function(e){if(e.target.closest('#nav [data-v]'))setTimeout(function(){window.scrollTo(0,0)},0)});</script>
+<!-- HẾT TINH CHỈNH TỔNG THỂ -->
 </body>
 </html>
 
