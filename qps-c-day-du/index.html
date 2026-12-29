@@ -2105,6 +2105,60 @@ body{background:#f3f4ef!important}
 }
 </style>
 <!-- HẾT THIẾT KẾ LẠI TRÊN ĐIỆN THOẠI -->
+<!-- DANH SÁCH LỚP KIỂU ZALO (29/12/2026, thầy: "Thiết kế lại 2 trang như giao diện zalo") -->
+<aside class="zl-list" aria-label="Danh sách lớp"><div class="zl-lh"><p>Lớp học</p></div><p class="zl-gh">Khối 10</p><button type="button" class="zl-row" data-zc="10A1"><span class="zl-ra">10A1</span><span class="zl-rt"><b>Lớp 10A1</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="10A6"><span class="zl-ra">10A6</span><span class="zl-rt"><b>Lớp 10A6</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="10A12"><span class="zl-ra">10A12</span><span class="zl-rt"><b>Lớp 10A12</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><p class="zl-gh">Khối 11</p><button type="button" class="zl-row" data-zc="11A1"><span class="zl-ra">11A1</span><span class="zl-rt"><b>Lớp 11A1</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="11A2"><span class="zl-ra">11A2</span><span class="zl-rt"><b>Lớp 11A2</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="11A3"><span class="zl-ra">11A3</span><span class="zl-rt"><b>Lớp 11A3</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="11A4"><span class="zl-ra">11A4</span><span class="zl-rt"><b>Lớp 11A4</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="11A5"><span class="zl-ra">11A5</span><span class="zl-rt"><b>Lớp 11A5</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="11A6"><span class="zl-ra">11A6</span><span class="zl-rt"><b>Lớp 11A6</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="11A7"><span class="zl-ra">11A7</span><span class="zl-rt"><b>Lớp 11A7</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="11A8"><span class="zl-ra">11A8</span><span class="zl-rt"><b>Lớp 11A8</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="11A9"><span class="zl-ra">11A9</span><span class="zl-rt"><b>Lớp 11A9</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="11A10"><span class="zl-ra">11A10</span><span class="zl-rt"><b>Lớp 11A10</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="11A11"><span class="zl-ra">11A11</span><span class="zl-rt"><b>Lớp 11A11</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button><button type="button" class="zl-row" data-zc="11A12"><span class="zl-ra">11A12</span><span class="zl-rt"><b>Lớp 11A12</b><small>Nhiệm vụ tuần, nộp bài, báo cáo</small></span></button></aside>
+<script>
+(function(){
+  function mark(c){document.querySelectorAll('.zl-row').forEach(function(r){r.classList.toggle('on',r.dataset.zc===c);});}
+  document.addEventListener('click',function(e){
+    var r=e.target.closest('[data-zc]'); if(r){ var b=document.querySelector('#nav [data-v="lop"]'); if(b) b.click(); if(window.pickClass) pickClass(r.dataset.zc); mark(r.dataset.zc); window.scrollTo({top:0}); return; }
+    var nb=e.target.closest('#nav [data-v]'); if(nb&&nb.dataset.v!=='lop') mark('');
+  });
+  try{ var v=JSON.parse(localStorage.getItem('gdqp_view')||'""'), c=JSON.parse(localStorage.getItem('gdqp_lop')||'""'); if(v==='lop') mark(c); }catch(_ ){}
+})();
+</script>
+<!-- HẾT DANH SÁCH LỚP KIỂU ZALO -->
+<!-- GIAO DIỆN KIỂU ZALO: CSS (29/12/2026) -->
+<style>
+:root{--zg:#e8ece3;--zl:#e3e7de;--zi:#1d2618;--zm:#66715f;--zg1:#2f4728;--zgl:#e6eedd;--zrail:#24331f}
+.zl-list{display:none}
+@media (min-width:1100px){
+body{background:var(--zg)!important;padding-left:372px!important}
+.nav{position:fixed!important;left:0!important;top:0!important;bottom:0!important;right:auto!important;width:72px!important;margin:0!important;background:var(--zrail)!important;border:0!important;box-shadow:none!important;z-index:90!important;padding:78px 0 12px!important;overflow-y:auto}
+.nav:before{content:'';position:absolute;left:12px;top:14px;width:44px;height:44px;border-radius:50%;border:2px solid #ecc96c;background:url('logo-tron-v8.png') center/cover}
+.nav .wrap,#nav{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;padding:0!important;max-width:none!important;height:auto!important;overflow:visible!important}
+#nav>button{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:62px!important;height:58px!important;min-width:0!important;padding:0!important;border-radius:12px!important;background:none!important;color:#b9c3af!important;font-size:10.5px!important;font-weight:600!important;line-height:1.15!important;box-shadow:none!important;border:0!important;text-align:center!important;inset:auto!important}
+#nav>button:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+#nav>button i{display:block!important;width:auto!important;height:auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;line-height:0}
+#nav>button i svg{width:23px!important;height:23px!important}
+#nav>button .lf{display:none!important}#nav>button .ls{display:block!important}
+#nav>button[aria-current=page]{background:rgba(236,201,108,.16)!important;color:#ecc96c!important}
+#nav>button[aria-current=page]:before,#nav>button[aria-current=page]:after{display:none!important}
+#nav>.nv-p{display:flex!important;position:relative!important;right:auto!important;bottom:auto!important}
+#nav>.nv-them{display:none!important}
+.zl-list{display:block;position:fixed;left:72px;top:0;bottom:0;width:300px;background:#fff;border-right:1px solid var(--zl);overflow-y:auto;z-index:80}
+.zl-lh{position:sticky;top:0;background:#fff;padding:22px 16px 0;border-bottom:1px solid var(--zl);z-index:1}
+.zl-lh p{margin:0;display:inline-block;padding-bottom:10px;border-bottom:2px solid var(--zg1);font-weight:800;font-size:15px;color:var(--zg1)}
+.zl-gh{margin:12px 16px 4px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--zm)}
+.zl-row{display:flex;align-items:center;gap:12px;width:100%;padding:8px 16px;border:0;background:none;font:inherit;color:var(--zi);text-align:left;cursor:pointer}
+.zl-row:hover{background:#f2f5ef}
+.zl-row.on{background:var(--zgl)}
+.zl-ra{flex:0 0 44px;height:44px;border-radius:50%;background:var(--zg1);color:#ecc96c;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;letter-spacing:-.02em}
+.zl-rt{min-width:0}.zl-rt b{display:block;font-size:14.5px;font-weight:700;line-height:1.3}.zl-rt small{display:block;font-size:12.5px;color:var(--zm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh-top{background:#fff!important;border-bottom:1px solid var(--zl)!important}
+.gh-head{top:0!important}
+.gh-head .wrap,.gh-top .wrap,main.wrap,.gd-in,.ft-c,.ft-cp{max-width:1080px!important}
+.gh-logo{width:44px!important;height:44px!important}
+}
+@media (max-width:720px){
+.gh-head{background:var(--zrail)!important;border-bottom:0!important}
+.gh-head .gh-brand b,.gh-head .gh-brand b span{color:#fff!important}
+.gh-head .gh-brand small{color:#ecc96c!important}
+.gh-head .gh-tog{background:rgba(255,255,255,.12)!important;color:#fff!important;border:0!important}
+.gh-head .gh-tog svg{color:#fff!important;stroke:#fff}
+}
+</style>
+<!-- HẾT GIAO DIỆN KIỂU ZALO -->
 </body>
 </html>
 
