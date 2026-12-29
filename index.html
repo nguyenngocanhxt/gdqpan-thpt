@@ -920,13 +920,12 @@ body:has(#van-ban:target) .tabbar a[href="#van-ban"],body:has(#giao-vien:target)
 }
 </style>
 <!-- HẾT THANH DƯỚI NỔI -->
-<!-- ĐẦU TRANG LUÔN HIỆN KHI CUỘN (29/12/2026, thầy chọn "Luôn hiện đầu trang") -->
+<!-- ĐẦU TRANG LUÔN HIỆN KHI CUỘN (29/12/2026, thầy chọn "Luôn hiện đầu trang"; 12:29 thầy sửa: "áp dụng với mỗi trang chủ thôi") -->
 <style>
-.tb{position:sticky!important;top:0;z-index:62}
-header>div:nth-child(2){position:sticky;top:var(--dt1,0px);z-index:61}
-.menu{top:calc(var(--dt1,0px) + var(--dt2,0px))!important;z-index:60!important}
-.pg,.qps.pg:target{scroll-margin-top:calc(var(--dth,60px) + 12px)!important}
-@media (max-width:760px){header>div:nth-child(2){box-shadow:0 2px 8px rgba(22,34,16,.08)}}
+html:not(:has(.pg:target)) .tb{position:sticky!important;top:0;z-index:62}
+html:not(:has(.pg:target)) header>div:nth-child(2){position:sticky;top:var(--dt1,0px);z-index:61}
+html:not(:has(.pg:target)) .menu{top:calc(var(--dt1,0px) + var(--dt2,0px))!important;z-index:60!important}
+@media (max-width:760px){html:not(:has(.pg:target)) header>div:nth-child(2){box-shadow:0 2px 8px rgba(22,34,16,.08)}}
 </style>
 <script>
 (function(){var r=document.documentElement,tb=document.querySelector('header>.tb'),br=document.querySelector('header>div:nth-child(2)'),mn=document.querySelector('nav.menu');
