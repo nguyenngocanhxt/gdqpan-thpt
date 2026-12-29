@@ -2204,16 +2204,20 @@ document.addEventListener('click',function(e){if(!f.contains(e.target)&&!t.conta
 document.addEventListener('keydown',function(e){if(e.key==='Escape')dong()});})();
 </script>
 <!-- HẾT ĐẦU TRANG MỘT HÀNG -->
-<!-- THỬ NỀN (29/12/2026, thầy hỏi "nền đen này có vẻ không đẹp"; xem bằng ?nen=1 hoặc ?nen=2, không có tham số thì như cũ) -->
+
+
+
+<!-- THỬ NỀN (29/12/2026, thầy hỏi "nền đen này có vẻ không đẹp"; thầy chọn phương án 1 làm mặc định; ?nen=2 còn để xem phương án 2) -->
 <script>(function(){var m=/[?&]nen=([12])/.exec(location.search);if(m)document.documentElement.classList.add('nen'+m[1])})();</script>
 <style>
-html.nen1 .h2top,html.nen1 body .gh-head{background:#34502a!important;border-bottom:1px solid rgba(236,201,108,.32)!important}
-html.nen1 .h2hero,html.nen1 .gd-hero{background:radial-gradient(900px 420px at 82% -25%,rgba(236,201,108,.22),transparent 60%),linear-gradient(165deg,#4a6b3c 0%,#3a5830 55%,#2f4a27 100%)!important}
-html.nen1 .h2mn a,html.nen1 body .nav #nav>button{color:#e3e9da!important}
-html.nen1 .h2lead,html.nen1 .gd-p{color:#eef2e6!important}
-html.nen1 .tabbar,html.nen1 body .nav{background:#34502a!important}
-@media (min-width:1100px){html.nen1 body .nav,html.nen1 body:has(#nav>button[data-v=home][aria-current=page]) nav.nav{background:transparent!important}}
-html.nen1 .tabbar a,html.nen1 #nav>button{color:#cfd8c4!important}
+/* phương án 1 thầy chọn 29/12 19:57: mặc định */
+html:not(.nen2) .h2top,html:not(.nen2) body .gh-head{background:#34502a!important;border-bottom:1px solid rgba(236,201,108,.32)!important}
+html:not(.nen2) .h2hero,html:not(.nen2) .gd-hero{background:radial-gradient(900px 420px at 82% -25%,rgba(236,201,108,.22),transparent 60%),linear-gradient(165deg,#4a6b3c 0%,#3a5830 55%,#2f4a27 100%)!important}
+html:not(.nen2) .h2mn a,html:not(.nen2) body .nav #nav>button{color:#e3e9da!important}
+html:not(.nen2) .h2lead,html:not(.nen2) .gd-p{color:#eef2e6!important}
+html:not(.nen2) .tabbar,html:not(.nen2) body .nav{background:#34502a!important}
+@media (min-width:1100px){html:not(.nen2) body .nav,html:not(.nen2) body:has(#nav>button[data-v=home][aria-current=page]) nav.nav{background:transparent!important}}
+html:not(.nen2) .tabbar a,html:not(.nen2) #nav>button{color:#cfd8c4!important}
 
 html.nen2 .h2top,html.nen2 body .gh-head{background:#fff!important;border-bottom:1px solid #e3e6dc!important;box-shadow:0 1px 0 rgba(0,0,0,.02)}
 html.nen2 .h2br b,html.nen2 body .gh-brand b,html.nen2 body .gh-brand b span{color:#1d2b16!important}
