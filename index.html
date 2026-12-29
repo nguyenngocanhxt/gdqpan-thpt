@@ -698,7 +698,7 @@ body{overflow-x:visible!important}
 .hero-p{font-size:15px!important;margin-bottom:20px!important}.hero a{justify-content:center;padding:12px 10px!important;font-size:14px!important;gap:6px}.hero a svg{width:16px;height:16px}
 .hero-f{margin-top:22px!important}.hero-f span{padding:10px!important;font-size:11px!important}.hero-f b{font-size:16px!important}}
 </style>
-<nav class="tabbar" aria-label="Thanh điều hướng điện thoại"><a class="on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Trang chủ</a><a href="#van-ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Văn bản</a><a href="#giao-vien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Giáo viên</a><a href="#hoc-sinh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Học sinh</a><a href="#quoc-phong-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z"/></svg>QP số</a><a href="#them"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Thêm</a></nav>
+<nav class="tabbar" aria-label="Thanh điều hướng điện thoại"><a class="on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Trang chủ</a><a href="#van-ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Văn bản</a><a href="#giao-vien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Tài liệu</a><a href="#quoc-phong-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z"/></svg>QP số</a><a href="#them"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Thêm</a></nav>
 <style>/* đầu trang D: khiên làm tâm; trống đồng bên trái và cụm bánh răng bên phải đối xứng ngoài khung nội dung; khung rộng 1240 thẳng hàng logo, menu (24/12/2026) */
 :root{--wmax:1200px}
 @media (min-width:761px){
@@ -859,5 +859,50 @@ a.nw:hover b{color:var(--ol)!important;text-decoration:underline;text-underline-
 .doc .t{color:#8a6d1f!important}
 .draft{background:#fffdf6!important}
 </style>
+<!-- HIỂN THỊ NHƯ TRANG CHUẨN BỊ BÀI (29/12/2026) -->
+<style>
+/* Ô chọn hai nửa (Giáo viên | Học sinh), giống ô chọn khối của Chuẩn bị bài */
+.sw{display:inline-flex!important;gap:3px;background:#e7eddf!important;border-radius:10px!important;padding:3px!important}
+.sw a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px!important;border-radius:8px!important;font-size:14.5px!important;color:#33482a!important}
+.sw a.on{background:#33482a!important;color:#fff!important}
+.lsw{display:none}
+@media (max-width:760px){
+/* Dải thông tin trên cùng, như dòng "Tuần 17 · Cập nhật" của Chuẩn bị bài */
+.tb{display:block!important;font-size:12px!important}
+.tb>div{padding:5px 16px!important;min-height:28px;align-items:center;justify-content:flex-start!important}
+.tb>div>span:first-child{display:none}
+/* Tiêu đề mục: vạch vàng, không kẻ đường dài phía sau */
+.ttl{font-size:22px!important;margin-bottom:14px!important}
+.ttl:after{display:none!important}
+.sw{display:flex!important;width:100%}
+.sw a{flex:1}
+/* Nhóm văn bản: chữ thường, dễ đọc như thẻ của Chuẩn bị bài */
+.dg summary{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:700!important;color:#24361f!important;padding:15px 16px!important}
+/* Thanh dưới cùng 5 mục, chữ 12px như Chuẩn bị bài */
+.tabbar a{font-size:12px!important}
+.tabbar svg{width:22px!important;height:22px!important}
+/* Quốc phòng số: chọn lớp 10, 11, 12 rồi hiện bài của lớp đó */
+.lsw{display:flex;gap:3px;margin:4px 0 14px;padding:3px;border-radius:10px;background:#e7eddf}
+.lsw button{flex:1;min-height:42px;border:0;border-radius:8px;background:none;font:inherit;font-size:14.5px;font-weight:700;color:#33482a;cursor:pointer}
+.lsw button[aria-pressed="true"]{background:#33482a;color:#fff}
+.lsw-an{display:none!important}
+.co-lsw .qb .qg>span,.co-lsw .qk .kt{display:none!important}
+.qb .qg>div{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+.qb .qg a{height:46px!important;border-radius:8px!important;background:#fff!important;border:1px solid #dde3d4!important;color:#24361f!important;font-size:15px!important;font-weight:700!important;box-shadow:none!important}
+.qb .qg a:active{border-color:#33482a!important;box-shadow:inset 0 -3px 0 #c9a13b!important}
+}
+/* Thanh dưới: sáng mục đang mở (Tài liệu gồm cả Giáo viên và Học sinh; Thêm) */
+body:has(#hoc-sinh:target) .tabbar a[href="#giao-vien"],body:has(#them:target) .tabbar a[href="#them"]{background:#2f4426;color:#f3d27a}
+</style>
+<script>
+(function(){var s=document.getElementById('quoc-phong-so');if(!s)return;var bo=[];
+function mk(gs,nhan){if(gs.length<2)return;var w=document.createElement('div');w.className='lsw';w.setAttribute('role','group');w.setAttribute('aria-label','Chọn lớp');
+gs.forEach(function(g,i){var t=g.querySelector(nhan),b=document.createElement('button');b.type='button';b.textContent=t?t.textContent.trim():'Lớp '+(10+i);b.addEventListener('click',function(){chon(i)});w.appendChild(b)});
+gs[0].parentNode.insertBefore(w,gs[0]);bo.push({w:w,gs:gs})}
+function chon(i){bo.forEach(function(x){x.gs.forEach(function(g,j){g.classList.toggle('lsw-an',j!==i)});[].forEach.call(x.w.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')})})}
+mk([].slice.call(s.querySelectorAll('.qb>.qg')),'span');mk([].slice.call(s.querySelectorAll('.qk>.kh')),'.kt');
+if(bo.length){s.classList.add('co-lsw');chon(0)}})();
+</script>
+<!-- HẾT HIỂN THỊ NHƯ TRANG CHUẨN BỊ BÀI -->
 </body>
 </html>
