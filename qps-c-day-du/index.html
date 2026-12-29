@@ -2144,6 +2144,7 @@ body:has(#nav>button[data-v=home][aria-current=page]) .gh-head{top:0!important}
 </style>
 <!-- HẾT GIAO DIỆN HƯỚNG 2 -->
 
+
 <!-- ĐẦU TRANG MỘT HÀNG (29/12/2026, thầy: "Thiết kế phần đầu trang chuẩn bị bài giống trang học liệu số") -->
 <style>
 /* một thanh xanh đậm như Học liệu số: logo tròn viền vàng, tên trắng, dòng phụ vàng */
@@ -2193,6 +2194,12 @@ body .gh-brand small{font-size:12px!important}
 body .gh-find.open{right:16px;width:calc(100vw - 32px)}
 }
 </style>
+<script>
+(function(){var f=document.getElementById('ghFind'),t=document.getElementById('ghTog');if(!f||!t)return;
+function dong(){if(f.classList.contains('open')){f.classList.remove('open');t.setAttribute('aria-expanded','false')}}
+document.addEventListener('click',function(e){if(!f.contains(e.target)&&!t.contains(e.target))dong()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')dong()});})();
+</script>
 <!-- HẾT ĐẦU TRANG MỘT HÀNG -->
 </body>
 </html>
