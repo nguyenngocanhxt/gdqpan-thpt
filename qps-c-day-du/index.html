@@ -2072,6 +2072,21 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 }
 </style>
 <!-- HẾT THANH DƯỚI NỔI -->
+<!-- ĐẦU TRANG LUÔN HIỆN KHI CUỘN (29/12/2026, như trang Học liệu số) -->
+<style>
+.gh-top{position:sticky;top:0;z-index:32}
+.gh-head{position:sticky!important;top:var(--dt1,0px);z-index:31}
+@media (min-width:721px){.nav{top:calc(var(--dt1,0px) + var(--dt2,0px))!important;z-index:30!important}}
+@media (max-width:720px){.gh-head{box-shadow:0 2px 8px rgba(22,34,16,.08)}}
+.hv-head,#task{scroll-margin-top:calc(var(--dth,60px) + 12px)!important}
+</style>
+<script>
+(function(){var r=document.documentElement,a1=document.querySelector('.gh-top'),a2=document.querySelector('.gh-head'),a3=document.querySelector('nav.nav');
+function h(e){return e&&e.offsetParent!==null?e.offsetHeight:0}
+function dat(){var a=h(a1),b=h(a2),c=innerWidth>720?h(a3):0;r.style.setProperty('--dt1',a+'px');r.style.setProperty('--dt2',b+'px');r.style.setProperty('--dth',(a+b+c)+'px')}
+dat();addEventListener('resize',dat);addEventListener('load',dat)})();
+</script>
+<!-- HẾT ĐẦU TRANG LUÔN HIỆN -->
 </body>
 </html>
 
