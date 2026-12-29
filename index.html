@@ -452,9 +452,9 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 <h2 class="ttl">Cộng đồng giáo viên</h2>
 <p class="lead">Kết nối giáo viên GDQP&amp;AN các trường, sinh hoạt chuyên môn, cùng nhau tiến bộ.</p>
 <div class="g3">
-<div class="box it"><i>MG</i><div><b>Mạng lưới giáo viên</b><p>Danh sách thầy cô theo tỉnh, nhóm trao đổi chung.</p><span class="dcn">Sắp mở</span></div></div>
-<div class="box it"><i>SH</i><div><b>Sinh hoạt chuyên môn</b><p>Lịch sinh hoạt trực tuyến, tài liệu từng buổi.</p><span class="dcn">Sắp mở</span></div></div>
-<div class="box it"><i>CS</i><div><b>Chia sẻ tài liệu</b><p>Tài liệu thầy cô đóng góp, góp ý thẩm định chéo.</p><a href="#hoi-dap">Góp ý →</a></div></div>
+<div class="box it"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/></svg></i><div><b>Mạng lưới giáo viên</b><p>Danh sách thầy cô theo tỉnh, nhóm trao đổi chung.</p><span class="dcn">Sắp mở</span></div></div>
+<div class="box it"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><div><b>Sinh hoạt chuyên môn</b><p>Lịch sinh hoạt trực tuyến, tài liệu từng buổi.</p><span class="dcn">Sắp mở</span></div></div>
+<div class="box it"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h10l6 6v10a0 0 0 0 1 0 0H4z"/><path d="M14 4v6h6M12 18v-6M9 15l3-3 3 3"/></svg></i><div><b>Chia sẻ tài liệu</b><p>Tài liệu thầy cô đóng góp, góp ý thẩm định chéo.</p><a href="#hoi-dap">Góp ý →</a></div></div>
 </div>
 </section>
 
@@ -774,6 +774,87 @@ body{overflow-x:visible!important}
 /* 27/12/2026: nền sáng như trang Chuẩn bị bài, luôn sáng kể cả khi điện thoại bật chế độ tối (theo ý thầy) */
 :root,:root[data-theme="light"]{--bg:#f7f7f2;--card:#ffffff;--line:#dbe0d1}
 html{color-scheme:light}
+</style>
+<style>
+/* TINH CHỈNH TRÌNH BÀY TỪNG MỤC (29/12/2026): thẳng hàng, một kiểu nhãn, ít màu đỏ, vừa điện thoại */
+/* 1. Thẳng hàng: mô tả, nút chuyển, chân trang cùng mép với nội dung */
+.lead{margin:-8px 0 22px 0!important;max-width:880px;line-height:1.65}
+.sw{margin:-4px 0 16px 0!important}
+.ttl:after{background:var(--line)!important;opacity:1!important;height:1px}
+@media (min-width:761px){.qps .wrap{padding:0 20px}}
+.fc,.cp{max-width:calc(var(--wmax,1200px) - 40px)!important}
+.fc{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)!important;gap:40px!important}
+.foot p{line-height:1.6}
+@media (max-width:760px){.fc{grid-template-columns:1fr!important;gap:22px!important}.foot{padding:32px 16px 90px!important}}
+/* 2. Thẻ không bấm được thì không nhấc lên khi rê chuột */
+.it,.qps .tile{transform:none!important}
+.it:hover,.qps .tile:hover{transform:none!important;border-top-color:transparent!important;box-shadow:var(--shadow)!important}
+/* 3. Tài liệu giáo viên: liên kết màu xanh, ô thư mục Drive nằm cuối thẻ, thẳng hàng giữa các thẻ */
+#giao-vien .g3>.it{align-items:stretch}
+.it>div{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;flex:1}
+.it>div br{display:none}
+.it>div>b{margin-bottom:0}
+.it>div>p{margin:0 0 4px}
+.it>div>a:not(.thm){color:var(--ol)!important;font-weight:700;font-size:13.5px}
+.it>div>a:not(.thm):hover{text-decoration:underline;text-underline-offset:3px}
+.it span.dcn{color:var(--muted)!important;font-weight:500!important;font-size:13px!important}
+.it a.thm{margin-top:auto;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#f6f8f1;color:var(--ol)!important;font-size:13.5px;line-height:1.35}
+.it a.thm:hover{border-color:var(--ol);background:#eef2e7}
+#giao-vien .it>div>span.dcn+a.thm,#giao-vien .it>div>a.thm{margin-top:auto}
+/* 4. Tài liệu học sinh */
+.gr li a{position:relative;padding-right:18px}
+.gr li a:after{content:"›";position:absolute;right:0;top:50%;transform:translateY(-55%);font-size:20px;color:var(--muted);font-weight:400}
+.gr li a:hover{color:var(--ol)!important}.gr li a:hover small{color:var(--ink2)}
+.hsa{border-left:1px solid var(--line)!important}
+.hsa span{color:var(--ol)!important}
+.hsa:hover{border-color:var(--ol)!important}
+/* 5. Quốc phòng số: công cụ ôn tập */
+.qh{font-size:13px!important;letter-spacing:.08em!important;color:var(--ol)!important;margin:26px 0 12px!important}
+.qps .qt{align-items:start}
+.qps .tile:after{display:inline-block;justify-self:start;margin-top:4px;padding:5px 12px;border-radius:999px;font-size:12.5px!important;line-height:1.3}
+.t-tn:after{background:#e4eedb!important;color:#2f4a22!important}
+.t-ai:after{background:#f1eee3!important;color:#6b6347!important}
+.qs a,.qn a{color:var(--ol)!important}
+/* các nút số bài trắc nghiệm: nhẹ, đều nhau, không trùng kiểu ô lối tắt */
+.qb .qg{display:flex!important;grid-template-columns:none!important;gap:12px;align-items:flex-start;margin:10px 0}
+.qb .qg>span{flex:0 0 56px;padding-top:9px;font-size:13px;font-weight:700;color:var(--ink2)}
+.qb .qg>div{display:grid!important;grid-template-columns:repeat(auto-fill,40px);gap:6px;flex:1}
+.qb .qg a{display:flex!important;grid-template-columns:none!important;align-items:center;justify-content:center;width:40px;min-width:0!important;height:38px;padding:0!important;border:1px solid #cfd8c3!important;border-radius:8px!important;background:#fff!important;color:var(--ol)!important;font-size:14.5px;font-weight:700;box-shadow:none!important;transform:none!important;transition:background .15s,color .15s,border-color .15s}
+.qb .qg a:hover{background:var(--ol)!important;border-color:var(--ol)!important;color:#fff!important}
+.qb .qg a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:760px){.qb .qg{display:block!important;margin:12px 0}.qb .qg>span{display:block;padding:0 0 6px}.qb .qg>div{grid-template-columns:repeat(6,minmax(0,1fr))}.qb .qg a{width:auto;height:40px}}
+/* học liệu theo bài: một kiểu nhãn, đỏ không dùng cho nhãn */
+.kh li>b{font-size:15px!important}
+.rs{background:#fff!important;border-color:var(--line)!important;padding:9px 12px!important}
+.rs:hover{border-color:var(--ol)!important;background:#f6f8f1!important}
+.rs em{background:#eef1e7!important;color:#3d5230!important;font-size:11px!important;letter-spacing:.05em!important;padding:2px 7px!important}
+.rs.lb{background:#f6f8f1!important}
+.rs.lb em{background:#3d5230!important;color:#f3d27a!important}
+.rs.tt em{background:#f3e8c6!important;color:#6b5414!important}
+.rn{padding-top:6px}
+/* 6. Tin tức: đường kẻ đều giữa các tin */
+.list .nw{border-top:1px solid var(--line)!important}
+.list .hd+.nw,.list>.nw:first-child{border-top:0!important}
+.nw .t.p{background:var(--gold)!important}
+.nw:hover b{color:inherit!important}
+a.nw:hover b{color:var(--ol)!important;text-decoration:underline;text-underline-offset:3px}
+#tin-tuc .nw:last-child b{color:var(--muted);font-weight:500;font-style:italic}
+/* 7. Cộng đồng: biểu tượng thay chữ viết tắt */
+#cong-dong .it i svg{width:22px;height:22px;fill:none;stroke:#f3d27a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* 8. Hỏi đáp: ô góp ý nền xanh, nút chính màu đỏ */
+.fq summary:after{color:var(--ol)!important}
+.fq summary:hover{color:var(--ol)}
+.send{background:linear-gradient(160deg,#22311a,#16220f)!important;border:1px solid rgba(227,195,106,.25)}
+.send b{color:#f0d68a}
+.send p{color:#d7dfcc;opacity:1!important}
+.send a.gy{background:#b81b23!important;color:#fff!important;border-radius:8px!important;padding:11px 18px!important}
+.send a.gy:hover{background:#a3161e!important}
+.send a.fbk{border-color:rgba(227,195,106,.7)!important;color:#f0d68a!important;border-radius:8px!important;padding:10px 16px!important}
+.send a.fbk:hover{background:rgba(227,195,106,.1)}
+@media (max-width:760px){.send a.gy,.send a.fbk{display:block;text-align:center;margin:0 0 8px!important}}
+/* 9. Văn bản: nhóm đang mở và dòng văn bản dễ đọc hơn */
+.doc .t{color:#8a6d1f!important}
+.draft{background:#fffdf6!important}
 </style>
 </body>
 </html>
