@@ -2072,13 +2072,13 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 }
 </style>
 <!-- HẾT THANH DƯỚI NỔI -->
-<!-- ĐẦU TRANG LUÔN HIỆN KHI CUỘN (29/12/2026, như trang Học liệu số) -->
+<!-- ĐẦU TRANG LUÔN HIỆN KHI CUỘN (29/12/2026, như trang Học liệu số; chỉ ở trang chủ theo ý thầy) -->
 <style>
-.gh-top{position:sticky;top:0;z-index:32}
-.gh-head{position:sticky!important;top:var(--dt1,0px);z-index:31}
-@media (min-width:721px){.nav{top:calc(var(--dt1,0px) + var(--dt2,0px))!important;z-index:30!important}}
-@media (max-width:720px){.gh-head{box-shadow:0 2px 8px rgba(22,34,16,.08)}}
-.hv-head,#task{scroll-margin-top:calc(var(--dth,60px) + 12px)!important}
+body:has(#nav>button[data-v=home][aria-current=page]) .gh-top{position:sticky;top:0;z-index:32}
+body:has(#nav>button[data-v=home][aria-current=page]) .gh-head{position:sticky!important;top:var(--dt1,0px);z-index:31}
+@media (min-width:721px){body:has(#nav>button[data-v=home][aria-current=page]) .nav{top:calc(var(--dt1,0px) + var(--dt2,0px))!important;z-index:30!important}}
+@media (max-width:720px){body:has(#nav>button[data-v=home][aria-current=page]) .gh-head{box-shadow:0 2px 8px rgba(22,34,16,.08)}}
+body:has(#nav>button[data-v=home][aria-current=page]) .hv-head,body:has(#nav>button[data-v=home][aria-current=page]) #task{scroll-margin-top:calc(var(--dth,60px) + 12px)!important}
 </style>
 <script>
 (function(){var r=document.documentElement,a1=document.querySelector('.gh-top'),a2=document.querySelector('.gh-head'),a3=document.querySelector('nav.nav');
