@@ -999,11 +999,12 @@ a.nw:after{content:'';width:16px;height:16px;flex:0 0 auto;background:var(--i-ch
 .nvb .d b{color:var(--g)!important}
 .nvb a.all{justify-content:center;font-weight:700;color:var(--g)!important;background:none!important}
 /* 4. Văn bản pháp lý: nhóm là dòng có ô thư mục và mũi tên */
-.dg summary{padding:14px 16px!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;line-height:1.35;gap:12px!important}
-.dg summary:before{content:'';flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--gL) var(--ic) center/22px no-repeat;--ic:var(--i-folder)}
-.dg summary:after{content:'';width:16px;height:16px;flex:0 0 auto;background:var(--i-chev) center/16px no-repeat;transition:transform .2s}
+.dg summary{display:grid!important;grid-template-columns:40px 1fr 16px;grid-template-rows:auto auto;column-gap:12px!important;padding:14px 16px!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;line-height:1.35;gap:12px!important}
+.dg summary:before{content:'';flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--gL) var(--ic) center/22px no-repeat;--ic:var(--i-folder);grid-row:1/3}
+.dg summary:after{content:'';width:16px;height:16px;flex:0 0 auto;background:var(--i-chev) center/16px no-repeat;transition:transform .2s;grid-column:3;grid-row:1/3}
+.dg summary span{grid-column:2;grid-row:1}
 .dg[open] summary:after{transform:rotate(90deg)}
-.dg summary em{font-size:12.5px!important;white-space:nowrap}
+.dg summary em{grid-column:2;grid-row:2;margin:2px 0 0!important;font-size:13px!important;font-weight:500!important;white-space:nowrap}
 .doc{padding:13px 16px!important}
 .box.draft{background:#fffaf0!important;border-left:3px solid var(--gd)!important}
 .note{font-size:13px!important;color:var(--mu)!important;line-height:1.55!important}
@@ -1011,7 +1012,7 @@ a.nw:after{content:'';width:16px;height:16px;flex:0 0 auto;background:var(--i-ch
 #giao-vien .xq{padding:16px!important;border-left:3px solid var(--gd)!important}
 #giao-vien .xq p{font-size:14px!important;line-height:1.55!important;margin:0 0 14px!important}
 #giao-vien .xqbs{flex-direction:column;gap:10px!important}
-#giao-vien .xq a.xqb{display:block!important;text-align:center;padding:13px 16px!important;border-radius:12px!important;font-size:15px!important;background:#fff!important;color:var(--g)!important;border:1.5px solid var(--g)!important}
+#giao-vien .xq a.xqb{display:block!important;width:100%;box-sizing:border-box;white-space:normal!important;text-align:center;padding:13px 16px!important;border-radius:12px!important;font-size:15px!important;background:#fff!important;color:var(--g)!important;border:1.5px solid var(--g)!important}
 #giao-vien .xq a.xqb.xqd{background:var(--rd)!important;color:#fff!important;border-color:var(--rd)!important}
 .g3{gap:12px!important}
 .it{display:grid!important;grid-template-columns:40px 1fr;column-gap:14px;padding:16px!important;border-top:1px solid var(--ln)!important}
