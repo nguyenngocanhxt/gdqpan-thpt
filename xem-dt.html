@@ -1,9 +1,0 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>xem dien thoai (tam)</title>
-<style>body{margin:0;background:#888;display:flex;gap:12px;padding:12px;align-items:flex-start}iframe{border:0;background:#fff;flex:none}</style></head><body>
-<script>
-const q=new URLSearchParams(location.search);const W=+(q.get("w")||390),H=+(q.get("hh")||844),Y=(q.get("y")||"0").split(",").map(Number);
-(q.get("u")||"index.html").split(",").forEach((u,i)=>{const f=document.createElement("iframe");f.width=W;f.height=H;
- const p=u.split("#");f.src=p[0]+(p[0].includes("?")?"&":"?")+"t="+Date.now()+i+(p[1]?"#"+p[1]:"");
- f.onload=()=>{try{const st=f.contentDocument.createElement("style");st.textContent="html{scrollbar-width:none}::-webkit-scrollbar{display:none}";f.contentDocument.head.appendChild(st);setTimeout(()=>f.contentWindow.scrollTo(0,Y[i]||Y[0]||0),900);}catch(e){}};
- document.body.appendChild(f);});
-</script></body></html>
