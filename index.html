@@ -131,6 +131,7 @@ a.nw{color:inherit;text-decoration:none}a.nw:hover b{color:var(--red)}
 </head>
 <body>
 
+
 <!-- ĐẦU TRANG HƯỚNG 2 (29/12/2026, thầy chọn "Hướng 2") -->
 <div class="h2top"><div class="h2w h2tin"><a class="h2br" href="#top"><img src="logo-tron-v8.png" alt="Ảnh đại diện trang web" width="46" height="46"><span><b>Học liệu số GDQP&amp;AN THPT</b><small>Giáo dục quốc phòng và an ninh</small></span></a><nav class="h2mn" aria-label="Chuyên mục"><a href="#top" data-t="top">Trang chủ</a><a href="#van-ban" data-t="van-ban">Văn bản</a><a href="#giao-vien" data-t="giao-vien">Giáo viên</a><a href="#hoc-sinh" data-t="hoc-sinh">Học sinh</a><a href="#quoc-phong-so" data-t="quoc-phong-so">Quốc phòng số</a><a href="#tin-tuc" data-t="tin-tuc">Tin tức</a><a href="#cong-dong" data-t="cong-dong">Cộng đồng</a><a href="#hoi-dap" data-t="hoi-dap">Hỏi đáp</a></nav></div></div>
 <!-- HẾT ĐẦU TRANG HƯỚNG 2 -->
@@ -203,6 +204,7 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 <div><div class="h2st"><h2>Mới cập nhật</h2><a href="#tin-tuc">Tin tức</a></div><div class="h2tl"><a href="#tin-tuc"><small>Hoạt động học sinh</small><b>Học sinh THPT Xuân Trường thực hành tháo lắp súng tiểu liên AK</b></a><a href="#tin-tuc"><small>24/12/2026 · Tin tức</small><b>Ra mắt Học liệu số GDQP&amp;AN THPT</b></a><a href="#van-ban"><small>01/12/2026 · Thông tư</small><b>Sửa đổi quy định đánh giá học sinh THCS, THPT</b><span>89/2026/TT-BGDĐT</span></a><a href="#van-ban"><small>20/08/2026 · Công văn</small><b>Hướng dẫn nhiệm vụ GDQP&amp;AN năm học 2026–2027</b><span>5628/BGDĐT-GDQPAN</span></a><a href="#van-ban"><small>26/03/2026 · Kế hoạch</small><b>Hội thi giáo viên dạy giỏi GDQP&amp;AN năm 2026</b><span>476/KH-BGDĐT</span></a><a href="#van-ban"><small>17/03/2026 · Hợp nhất</small><b>Văn bản hợp nhất Luật Giáo dục quốc phòng và an ninh</b><span>48/VBHN-VPQH</span></a></div></div></div></section>
 </div>
 <!-- HẾT TRANG CHỦ HƯỚNG 2 -->
+
 
 
 <style>
@@ -949,17 +951,19 @@ dat();addEventListener('resize',dat);addEventListener('load',dat)})();
 </script>
 <!-- HẾT ĐẦU TRANG LUÔN HIỆN -->
 
+
 <!-- GIAO DIỆN HƯỚNG 2: CSS (29/12/2026) -->
 <style>
 :root{--h9:#16220f;--h8:#24331f;--h7:#2f4728;--h1:#e8efe0;--h0:#f4f6f0;--hgd:#c9a13b;--hgd2:#ecc96c;--hrd:#a3171d;--hink:#1d2618;--hmu:#5f6b58;--hln:#e1e5da}
 header>.tb,header>div:nth-child(2),header>nav.menu,#top>*,#tin-noi-bat{display:none!important}
 #top{padding:0!important;margin:0!important;min-height:0!important;height:0!important;overflow:hidden;border:0!important;background:none!important;box-shadow:none!important}
 .h2w{max-width:1200px;margin:0 auto;padding:0 24px}.h2i{width:22px;height:22px;flex:0 0 auto}
-.h2top{background:var(--h9);color:#fff;position:relative;z-index:60;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.h2top{background:var(--h9);color:#fff;position:relative;z-index:60;border-bottom:1px solid rgba(236,201,108,.22)}
 html:not(:has(.pg:target)) .h2top{position:sticky;top:0}
 .pg{scroll-margin-top:0!important}.pg:target{padding-top:28px}
-.h2tin{display:flex;align-items:center;gap:20px;height:72px}
-.h2br{display:flex;align-items:center;gap:12px;flex:0 0 auto;color:#fff;text-decoration:none}.h2br img{width:46px;height:46px;border-radius:50%;border:2px solid var(--hgd2);display:block}.h2br b{display:block;font-size:17px;font-weight:800;line-height:1.2}.h2br small{display:block;font-size:12.5px;color:var(--hgd2);font-weight:600}
+html{scroll-behavior:auto!important}
+.h2tin{display:flex;align-items:center;gap:20px;height:64px}
+.h2br{display:flex;align-items:center;gap:12px;flex:0 0 auto;color:#fff;text-decoration:none}.h2br img{width:42px;height:42px;border-radius:50%;border:2px solid var(--hgd2);display:block}.h2br b{display:block;font-size:17px;font-weight:800;line-height:1.2}.h2br small{display:block;font-size:12.5px;color:var(--hgd2);font-weight:600}
 .h2mn{margin-left:auto;display:flex;gap:2px}.h2mn a{color:#c9d2bf;font-weight:600;font-size:14.5px;padding:8px 11px;border-radius:8px;text-decoration:none;white-space:nowrap}.h2mn a:hover{color:#fff;background:rgba(255,255,255,.07)}
 html:not(:has(:target)) .h2mn a[data-t=top],html:has(#top:target) .h2mn a[data-t=top],body:has(#van-ban:target) .h2mn a[data-t=van-ban],body:has(#giao-vien:target) .h2mn a[data-t=giao-vien],body:has(#hoc-sinh:target) .h2mn a[data-t=hoc-sinh],body:has(#quoc-phong-so:target) .h2mn a[data-t=quoc-phong-so],body:has(#tin-tuc:target) .h2mn a[data-t=tin-tuc],body:has(#cong-dong:target) .h2mn a[data-t=cong-dong],body:has(#hoi-dap:target) .h2mn a[data-t=hoi-dap]{color:#fff;background:rgba(255,255,255,.12)}
 .h2hero{background:radial-gradient(800px 380px at 80% -20%,rgba(201,161,59,.18),transparent 60%),linear-gradient(160deg,var(--h9),#101a0b);color:#fff}.h2hero .h2w{padding-top:46px;padding-bottom:56px}
