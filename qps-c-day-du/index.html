@@ -2143,6 +2143,55 @@ body:has(#nav>button[data-v=home][aria-current=page]) .gh-head{top:0!important}
 }
 </style>
 <!-- HẾT GIAO DIỆN HƯỚNG 2 -->
+<!-- ĐẦU TRANG MỘT HÀNG (29/12/2026, thầy: "Thiết kế phần đầu trang chuẩn bị bài giống trang học liệu số") -->
+<style>
+/* một thanh xanh đậm như Học liệu số: logo tròn viền vàng, tên trắng, dòng phụ vàng */
+body .gh-top{display:none!important}
+body .gh-head{background:#16220f!important;border:0!important;border-bottom:1px solid rgba(236,201,108,.22)!important;box-shadow:none!important}
+body .gh-head .wrap{max-width:1200px!important;margin:0 auto!important;padding:0 24px!important;min-height:0!important;height:64px;gap:12px!important;flex-wrap:nowrap!important;border:0!important;position:relative}
+body .gh-brand{gap:12px!important;flex:0 0 auto!important}
+body .gh-brand .gh-logo,body .gh-logo{width:42px!important;height:42px!important;border-radius:50%;border:2px solid #ecc96c;filter:none!important;box-sizing:border-box}
+body .gh-brand b{display:block;font-size:17px!important;font-weight:800!important;line-height:1.2!important;color:#fff!important;letter-spacing:0!important}
+body .gh-brand b .nm-f{display:none!important}body .gh-brand b .nm-s{display:inline!important}
+body .gh-brand small{display:block!important;font-size:12.5px!important;color:#ecc96c!important;font-weight:600!important;margin:0!important;letter-spacing:0!important;text-transform:none!important}
+body .gh-tog{display:grid!important;place-items:center;flex:0 0 auto;width:40px;height:40px;margin-left:auto;border-radius:8px!important;background:rgba(255,255,255,.08)!important;border:0!important;color:#c9d2bf!important;cursor:pointer}
+body .gh-tog:hover{color:#fff!important;background:rgba(255,255,255,.12)!important}
+body .gh-find{display:none!important}
+body .gh-find.open{display:block!important;position:absolute;z-index:70;top:calc(100% + 8px);right:24px;left:auto;width:min(460px,calc(100vw - 48px));max-width:none!important;margin:0!important}
+body .gh-find.open .gh-box{background:#fff!important;border:1px solid #dbe0d1!important;box-shadow:0 14px 34px rgba(22,34,16,.25)}
+body .gh-find.open .gh-box input{color:#1c2417!important}
+body .gh-find.open .gh-box input::placeholder{color:#666e5d!important}
+body .gh-find.open .gh-box svg{color:#666e5d!important}
+/* trang chủ: thanh đứng yên ở đầu khi cuộn; các trang khác cuộn đi như Học liệu số */
+body .gh-head{position:relative!important;top:auto!important;z-index:60}
+body:has(#nav>button[data-v=home][aria-current=page]) .gh-head{position:sticky!important;top:0!important}
+@media (min-width:1100px){
+/* menu nằm cùng hàng với tên trang, bên phải */
+html body .nav,html body:has(#nav>button[data-v=home][aria-current=page]) nav.nav{position:relative!important;top:auto!important;margin-top:-64px!important;height:64px;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:61!important;pointer-events:none}
+html body:has(#nav>button[data-v=home][aria-current=page]) nav.nav{position:sticky!important;top:0!important}
+body .nav #nav{max-width:1200px!important;margin:0 auto!important;padding:0 76px 0 24px!important;height:64px;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:2px!important;flex-wrap:nowrap!important;overflow:visible!important;border:0!important;background:none!important}
+body .nav #nav>button{pointer-events:auto;display:inline-flex!important;align-items:center;min-height:0!important;height:auto!important;flex:0 0 auto!important;background:none!important;color:#c9d2bf!important;font-size:14.5px!important;font-weight:600!important;padding:8px 11px!important;border-radius:8px!important;border:0!important;box-shadow:none!important;white-space:nowrap;letter-spacing:0!important;text-transform:none!important}
+body .nav #nav>button>i,body .nav #nav>button .ls,body .nav #nav>.nv-them{display:none!important}
+body .nav #nav>button .lf{display:inline!important;font:inherit!important;color:inherit!important}
+body .nav #nav>button:hover{color:#fff!important;background:rgba(255,255,255,.07)!important}
+body .nav #nav>button[aria-current=page]{color:#fff!important;background:rgba(255,255,255,.12)!important}
+body .nav #nav>button::before,body .nav #nav>button::after{display:none!important}
+}
+@media (min-width:1100px) and (max-width:1240px){
+body .nav #nav>button{font-size:14px!important;padding:8px 8px!important}
+}
+@media (min-width:721px) and (max-width:1099px){
+/* máy tính bảng: menu xuống hàng thứ hai, cùng màu, không đứng yên */
+html body .nav,html body:has(#nav>button[data-v=home][aria-current=page]) nav.nav{position:relative!important;top:auto!important;background:#16220f!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@media (max-width:720px){
+body .gh-head .wrap{height:60px;padding:0 16px!important}
+body .gh-brand b{font-size:16px!important}
+body .gh-brand small{font-size:12px!important}
+body .gh-find.open{right:16px;width:calc(100vw - 32px)}
+}
+</style>
+<!-- HẾT ĐẦU TRANG MỘT HÀNG -->
 </body>
 </html>
 
