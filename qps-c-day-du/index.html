@@ -2088,9 +2088,13 @@ dat();addEventListener('resize',dat);addEventListener('load',dat)})();
 </script>
 <!-- HẾT ĐẦU TRANG LUÔN HIỆN -->
 
+
 <!-- GIAO DIỆN HƯỚNG 2: CSS (29/12/2026, thầy chọn "Hướng 2", cùng khung với Học liệu số) -->
 <style>
 .gh-top{background:#16220f!important;color:#c9d2bf!important;border:0!important}
+html{scroll-behavior:auto!important}
+/* cuộn êm: chỉ một thanh đứng yên ở đầu màn hình */
+body .gh-top,body:has(#nav>button[data-v=home][aria-current=page]) .gh-top{position:relative!important;top:auto!important}
 .gh-head{background:#16220f!important;border:0!important;box-shadow:none!important}
 .gh-head .gh-brand b,.gh-head .gh-brand b span{color:#fff!important}
 .gh-head .gh-brand small{color:#ecc96c!important}
@@ -2119,6 +2123,8 @@ dat();addEventListener('resize',dat);addEventListener('load',dat)})();
 .gd-moc li:first-child b{color:#a3171d!important}
 .gd-moc span{color:#5f6b58!important}
 @media (min-width:721px){
+body .gh-head,body:has(#nav>button[data-v=home][aria-current=page]) .gh-head{position:relative!important;top:auto!important}
+html body .nav,html body:has(#nav>button[data-v=home][aria-current=page]) nav.nav{position:sticky!important;top:0!important}
 .nav{background:#16220f!important;border:0!important;box-shadow:0 2px 10px rgba(0,0,0,.18)!important}
 #nav>button{background:none!important;border:0!important;color:#c9d2bf!important;border-radius:8px!important;box-shadow:none!important;font-size:14.5px!important;font-weight:600!important;padding:8px 12px!important;margin:6px 0!important}
 #nav>button:hover{color:#fff!important;background:rgba(255,255,255,.07)!important}
@@ -2127,6 +2133,7 @@ dat();addEventListener('resize',dat);addEventListener('load',dat)})();
 #nav>button[data-v=home] i{background:none!important;padding:0!important;box-shadow:none!important;color:inherit!important}
 }
 @media (max-width:720px){
+body:has(#nav>button[data-v=home][aria-current=page]) .gh-head{top:0!important}
 .gd-in{padding:26px 14px 28px!important;gap:20px!important}
 .gd-tx h1 span{display:block!important}
 .gd-moc{padding:16px!important}
