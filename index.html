@@ -1035,5 +1035,15 @@ html.nen2 body .nav #nav>button[aria-current=page]{color:#1d2b16!important;backg
 html.nen2:not(:has(:target)) .h2mn a[data-t=top],html.nen2:has(#top:target) .h2mn a[data-t=top],html.nen2 body:has(#van-ban:target) .h2mn a[data-t=van-ban],html.nen2 body:has(#giao-vien:target) .h2mn a[data-t=giao-vien],html.nen2 body:has(#hoc-sinh:target) .h2mn a[data-t=hoc-sinh],html.nen2 body:has(#quoc-phong-so:target) .h2mn a[data-t=quoc-phong-so],html.nen2 body:has(#tin-tuc:target) .h2mn a[data-t=tin-tuc],html.nen2 body:has(#cong-dong:target) .h2mn a[data-t=cong-dong],html.nen2 body:has(#hoi-dap:target) .h2mn a[data-t=hoi-dap]{color:#1d2b16;background:#e9eee0}
 </style>
 <!-- HẾT THỬ NỀN -->
+<!-- MỤC THÊM VÀ ĐẦU TRANG ĐIỆN THOẠI (29/12/2026, thầy: "Phần thêm này không ổn, thiết kế lại"; ?dau=1 bỏ dòng phụ, ?dau=2 chỉ logo trên điện thoại để thầy chọn) -->
+<script>(function(){var m=/[?&]dau=([12])/.exec(location.search);if(m)document.documentElement.classList.add('dau'+m[1])})();</script>
+<style>
+@media (max-width:760px){
+html.dau1 .h2br small,html.dau1 body .gh-brand small{display:none!important}
+html.dau1 .h2br b,html.dau1 body .gh-brand b{font-size:16px!important}
+html.dau2 .h2br span,html.dau2 body .gh-brand>div{display:none!important}
+}
+</style>
+<!-- HẾT MỤC THÊM -->
 </body>
 </html>
