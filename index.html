@@ -1056,5 +1056,15 @@ html:not(.nen2) .send{background:linear-gradient(160deg,#3a5830,#2b4322)!importa
 </style>
 <script>(function(){function t(){var h=location.hash.slice(1),e=h&&document.getElementById(h);if(e&&e.classList.contains('pg'))setTimeout(function(){window.scrollTo(0,0)},0)}addEventListener('hashchange',t);if(document.readyState!=='loading')t();else addEventListener('DOMContentLoaded',t)})();</script>
 <!-- HẾT TINH CHỈNH TỔNG THỂ -->
+<!-- VỪA MÁY TÍNH BẢNG (29/12/2026, thầy: "chỉnh cho tất cả các loại thiết bị"): máy tính bảng dọc 761–960px vẫn có thanh mục; mục Trợ lý không bị cắt -->
+<style>
+@media (min-width:761px) and (max-width:960px){
+.h2tin{flex-wrap:wrap!important;height:auto!important;padding-top:8px!important;padding-bottom:0!important;row-gap:2px!important}
+.h2mn{display:flex!important;flex:1 1 100%;margin-left:0!important;justify-content:center;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.h2mn::-webkit-scrollbar{display:none}
+.h2mn a{font-size:13.5px!important;padding:7px 9px!important}
+}
+</style>
+<!-- HẾT VỪA MÁY TÍNH BẢNG -->
 </body>
 </html>
