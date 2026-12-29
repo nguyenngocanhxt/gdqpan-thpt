@@ -904,22 +904,21 @@ mk([].slice.call(s.querySelectorAll('.qb>.qg')),'span');mk([].slice.call(s.query
 if(bo.length){s.classList.add('co-lsw');chon(0)}})();
 </script>
 <!-- HẾT HIỂN THỊ NHƯ TRANG CHUẨN BỊ BÀI -->
-<!-- THANH DƯỚI NỔI, NÚT TRANG CHỦ TRÒN Ở GIỮA (29/12/2026, theo mẫu thầy gửi) -->
+<!-- THANH DƯỚI MẪU A: XANH ĐẬM LIỀN ĐÁY, MỤC ĐANG MỞ MÀU VÀNG (29/12/2026, thầy chọn "Mẫu A") -->
 <style>
 @media (max-width:760px){
-.tabbar{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;height:64px!important;padding:0 6px!important;background:#fff!important;border:0!important;border-radius:22px!important;box-shadow:0 10px 30px rgba(22,34,16,.20),0 2px 6px rgba(22,34,16,.08)!important;overflow:visible}
-.tabbar a{background:none!important;color:#8b9384!important;font-size:11.5px!important;font-weight:600!important;gap:4px!important;border-radius:0!important;min-width:0}
-.tabbar svg{width:23px!important;height:23px!important}
+.tabbar{left:0!important;right:0!important;bottom:0!important;height:calc(62px + env(safe-area-inset-bottom))!important;padding:0 4px env(safe-area-inset-bottom)!important;background:#24331f!important;border:0!important;border-radius:0!important;box-shadow:0 -4px 18px rgba(22,34,16,.18)!important;overflow:visible}
+.tabbar a{position:relative;background:none!important;color:#a9b3a0!important;font-size:11.5px!important;font-weight:600!important;gap:4px!important;border-radius:0!important;min-width:0;justify-content:center!important;padding:0!important}
+.tabbar svg{width:23px!important;height:23px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:inherit!important}
 .tabbar a:nth-child(1){order:3}.tabbar a:nth-child(2){order:1}.tabbar a:nth-child(3){order:2}.tabbar a:nth-child(4){order:4}.tabbar a:nth-child(5){order:5}
-body:has(#van-ban:target) .tabbar a[href="#van-ban"],body:has(#giao-vien:target) .tabbar a[href="#giao-vien"],body:has(#hoc-sinh:target) .tabbar a[href="#giao-vien"],body:has(#quoc-phong-so:target) .tabbar a[href="#quoc-phong-so"],body:has(#them:target) .tabbar a[href="#them"],body:has(#tin-tuc:target) .tabbar a[href="#them"],body:has(#cong-dong:target) .tabbar a[href="#them"],body:has(#hoi-dap:target) .tabbar a[href="#them"]{color:#2f4728!important;font-weight:800!important}
-.tabbar a[href="#top"]{justify-content:flex-end!important;padding-bottom:8px;color:#8a6510!important;font-weight:800!important}
-.tabbar a[href="#top"] svg{flex-shrink:0;box-sizing:content-box;width:26px!important;height:26px!important;padding:16px;border-radius:50%;background:linear-gradient(150deg,#3d5a33,#1f2f19);color:#f3d27a;border:3px solid #fff;box-shadow:0 0 0 2px #c9a13b,0 8px 18px rgba(22,34,16,.35)}
+html:not(:has(:target)) .tabbar a[href="#top"],html:has(#top:target) .tabbar a[href="#top"],body:has(#van-ban:target) .tabbar a[href="#van-ban"],body:has(#giao-vien:target) .tabbar a[href="#giao-vien"],body:has(#hoc-sinh:target) .tabbar a[href="#giao-vien"],body:has(#quoc-phong-so:target) .tabbar a[href="#quoc-phong-so"],body:has(#them:target) .tabbar a[href="#them"],body:has(#tin-tuc:target) .tabbar a[href="#them"],body:has(#cong-dong:target) .tabbar a[href="#them"],body:has(#hoi-dap:target) .tabbar a[href="#them"]{color:#ecc96c!important;font-weight:700!important}
+html:not(:has(:target)) .tabbar a[href="#top"]:before,html:has(#top:target) .tabbar a[href="#top"]:before,body:has(#van-ban:target) .tabbar a[href="#van-ban"]:before,body:has(#giao-vien:target) .tabbar a[href="#giao-vien"]:before,body:has(#hoc-sinh:target) .tabbar a[href="#giao-vien"]:before,body:has(#quoc-phong-so:target) .tabbar a[href="#quoc-phong-so"]:before,body:has(#them:target) .tabbar a[href="#them"]:before,body:has(#tin-tuc:target) .tabbar a[href="#them"]:before,body:has(#cong-dong:target) .tabbar a[href="#them"]:before,body:has(#hoi-dap:target) .tabbar a[href="#them"]:before{content:'';position:absolute;top:0;left:50%;width:34px;height:3px;margin-left:-17px;border-radius:0 0 3px 3px;background:#ecc96c}
 .sheet:target{inset:0!important}
-.sheet .sh-in{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
-.foot{padding-bottom:124px!important}
+.sheet .sh-in{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+.foot{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 }
 </style>
-<!-- HẾT THANH DƯỚI NỔI -->
+<!-- HẾT THANH DƯỚI -->
 <!-- ĐẦU TRANG LUÔN HIỆN KHI CUỘN (29/12/2026, thầy chọn "Luôn hiện đầu trang"; 12:29 thầy sửa: "áp dụng với mỗi trang chủ thôi") -->
 <style>
 html:not(:has(.pg:target)) .tb{position:sticky!important;top:0;z-index:62}
