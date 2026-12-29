@@ -1368,7 +1368,7 @@ function renderTask(){
     <div class="tk-bai"><h3>${esc(t.bai)}</h3><p>Khối ${khoi}${t.sgk?` · ${esc(t.sgk)}`:""}</p>${t.nd?`<details><summary>Nội dung tiết học</summary><p>${esc(t.nd)}</p></details>`:""}</div>
     <div class="tk-2"><div><h3 class="tk-h">Việc cần làm</h3><ol class="steps">${steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>
     <aside><div class="product${t.cosp&&t.sp?"":" ko"}"><b>Sản phẩm cần nộp</b>${t.cosp&&t.sp?esc(t.sp):"Tuần này chỉ chuẩn bị bài, không nộp sản phẩm."}</div>
-    ${t.vids.length||t.pdf||f?`<h3 class="tk-h">Tài liệu</h3><div class="videos">${t.vids.map(([n,u])=>{ const id=ytId(u); const loai=id?"Video":ig(n)?"Infographic":"Trang web"; return `<a class="vid${id?"":ig(n)?" ig":" web"}" href="${esc(u)}" target="_blank" rel="noopener"><span class="th" style="${id?`background-image:url(https://i.ytimg.com/vi/${id}/mqdefault.jpg)`:""}"></span><span><b>${esc((n||loai).replace(/^infographic:\s*/i,""))}</b><small>${loai}</small></span></a>`; }).join("")}${t.pdf?`<a class="vid ig" href="${esc(t.pdf)}" target="_blank" rel="noopener"><span class="th"></span><span><b>File nhiệm vụ</b><small>PDF</small></span></a>`:""}${f?`<a class="vid ig" href="${esc(f.link)}" target="_blank" rel="noopener"><span class="th"></span><span><b>Bài hay khối ${khoi} · tuần ${w}</b><small>${esc(f.gc||"Bài thầy chọn để cả khối học hỏi")}</small></span></a>`:""}</div>`:""}
+    ${t.vids.length||t.pdf||f?`<h3 class="tk-h">Tài liệu</h3><div class="videos">${t.vids.map(([n,u])=>{ const id=ytId(u); const tep=!id&&!ig(n)&&/drive\.google\.com\/(file|uc)|docs\.google\.com\/(document|presentation|spreadsheets)|\.(pdf|docx?)(\?|$)/i.test(u); const loai=id?"Video":ig(n)?"Infographic":tep?(/pdf/i.test(n)?"Tệp PDF":/word|docx?/i.test(n)?"Tệp Word":"Tệp tài liệu"):"Trang web"; return `<a class="vid${id?"":(ig(n)||tep)?" ig":" web"}" href="${esc(u)}" target="_blank" rel="noopener"><span class="th" style="${id?`background-image:url(https://i.ytimg.com/vi/${id}/mqdefault.jpg)`:""}"></span><span><b>${esc((n||loai).replace(/^infographic:\s*/i,""))}</b><small>${loai}</small></span></a>`; }).join("")}${t.pdf?`<a class="vid ig" href="${esc(t.pdf)}" target="_blank" rel="noopener"><span class="th"></span><span><b>File nhiệm vụ</b><small>PDF</small></span></a>`:""}${f?`<a class="vid ig" href="${esc(f.link)}" target="_blank" rel="noopener"><span class="th"></span><span><b>Bài hay khối ${khoi} · tuần ${w}</b><small>${esc(f.gc||"Bài thầy chọn để cả khối học hỏi")}</small></span></a>`:""}</div>`:""}
     ${khoi<12?`<button type="button" class="tro-ly" onclick="tlTamDung()" style="width:100%;text-align:left;font:inherit;cursor:pointer"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H11l-5 4.500V16H4Z"/><path d="M8.500 8.500h7M8.500 11.500h4.500"/></svg></i><span><b>Trợ lý chuẩn bị bài</b><small>Đang tạm dừng</small></span></button>`:""}</aside></div>`;
 }
 
@@ -1416,7 +1416,7 @@ function renderBoard(){
   $("rows").innerHTML=list.length?list.map(x=>{ if(!x.pending) rank++;
     const d=D.dem[x.c+"|"+w]||{X:0,G:0,M:0,K:0}, n=D.siso[x.c]||(d.X+d.G+d.M+d.K)||1, none=Math.max(0,n-d.X-d.G-d.M-d.K);
     const seg=(k,v)=>v?`<i class="c${k}" style="width:${v/n*100}%"></i>`:"", mo=`${d.X+d.G} đúng hạn, ${d.M} muộn, ${d.K} không nộp, sĩ số ${n}`;
-    return `<div class="row ${x.c===cls?"sel":""} ${x.pending?"pending":""}" title="${x.c}: ${mo}"><span class="rk ${!x.pending&&rank<=3?"top r"+rank:""}">${x.pending?"·":rank}</span><span class="nm">${x.c}</span><div class="bar" role="img" aria-label="${mo}">${seg("X",d.X+d.G)}${seg("M",d.M)}${seg("K",d.K)}${seg("N",none)}</div><span class="pc">${x.pending?"đang thu":(x.v??0)+"%"}</span></div>`;}).join("")
+    return `<div class="row ${x.c===cls?"sel":""} ${x.pending?"pending":""}" title="${x.c}: ${mo}"><span class="rk ${!x.pending&&rank<=3?"top r"+rank:""}">${x.pending?"–":rank}</span><span class="nm">${x.c}</span><div class="bar" role="img" aria-label="${mo}">${seg("X",d.X+d.G)}${seg("M",d.M)}${seg("K",d.K)}${seg("N",none)}</div><span class="pc">${x.pending?"đang thu":(x.v??0)+"%"}</span></div>`;}).join("")
     :`<p class="empty">Tuần ${w} khối ${tk} chưa có lớp nào có sản phẩm cần nộp.</p>`;
   $("boardTitle").textContent=`Xếp hạng tuần ${w}`;
 }
@@ -1989,6 +1989,26 @@ img,svg,video,iframe{max-width:100%}
   .gd-bt{flex-wrap:wrap;gap:8px}
   .gd-bt a{flex:1 1 auto;white-space:nowrap;padding:0 10px}
 }
+</style>
+<style>
+/* TINH CHỈNH TRÌNH BÀY (29/12/2026): phông nút đồng nhất, nhãn tài liệu đúng loại, ô tuần đang thu rõ ràng */
+button,input,select,textarea{font-family:inherit}
+.b-kt{background:var(--olive-100)!important;color:var(--olive-800)!important}
+/* bảng tỉ lệ nộp: tuần đang học nền vàng nhạt thay khung viền */
+td.cur{outline:0!important;background:#fbf4de!important;color:var(--muted)!important;font-weight:600}
+/* xếp hạng tuần: lớp đang thu vẫn thấy phần đã nộp, màu nhạt */
+.row.pending .bar i.cX{background:var(--ok)!important;opacity:.45}
+.row.pending .bar i.cM{background:#e0a21a!important;opacity:.45}
+.row.pending .bar i.cK{background:#c8473e!important;opacity:.45}
+.row.pending .bar{background:#e6eadf}
+.row.pending .rk{color:var(--muted)}
+/* trang chủ: số phần trăm thẳng cột */
+.hm-th li em{min-width:46px;text-align:right;font-variant-numeric:tabular-nums}
+/* tuyên dương: tên lớp không bị ngắt lẻ */
+.hm-c span{white-space:nowrap}
+/* đăng nhập Sổ quản lý: tiêu đề gọn */
+.so-login h2{display:flex;align-items:center;gap:10px}
+.so-login h2:before{content:"";width:34px;height:34px;flex:none;border-radius:10px;background:var(--olive-800) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1cf5b' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/18px no-repeat}
 </style>
 </body>
 </html>

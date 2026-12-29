@@ -79,7 +79,7 @@
         <div class="so-tabs" role="group" aria-label="Mục trong sổ">${tabs.map(([k, t]) => `<button type="button" data-so-tab="${k}" aria-pressed="${S.tab === k}">${t}</button>`).join("")}</div>
         <div class="so-tools" style="margin:0">
           ${isGv() ? `<label class="sr" for="soLop">Chọn lớp</label><select class="sel" id="soLop">${KHOI.map((k) => `<optgroup label="Khối ${k}">${groups()["k" + k].map((c) => `<option ${c === S.lop ? "selected" : ""}>${c}</option>`).join("")}</optgroup>`).join("")}</select>` : ""}
-          <span class="so-who ${isGv() ? "gv" : ""}">${isGv() ? "👨‍🏫 Giáo viên · chỉ xem" : "🎖️ Lớp trưởng " + esc(S.lop) + " · chỉ xem"}</span>${isGv() ? `<a class="so-b sm" href="${SO_SHEET}" target="_blank" rel="noopener">📊 Sửa trong Google Sheets</a>` : ""}
+          <span class="so-who ${isGv() ? "gv" : ""}">${isGv() ? "Giáo viên · chỉ xem" : "Lớp trưởng " + esc(S.lop) + " · chỉ xem"}</span>${isGv() ? `<a class="so-b sm" href="${SO_SHEET}" target="_blank" rel="noopener">Sửa trong Google Sheets</a>` : ""}
           <button type="button" class="so-b sm" data-so="logout">Đăng xuất</button>
         </div>
       </div>
@@ -93,9 +93,9 @@
   function loginView() {
     const lt = S.lgRole === "lt";
     return card(`<div class="so-login">
-      <h2><span class="ic">🔐</span>Đăng nhập Sổ quản lý</h2>
+      <h2>Đăng nhập Sổ quản lý</h2>
       <p class="note" style="margin:-4px 0 10px">Sổ có họ tên học sinh nên chỉ giáo viên và lớp trưởng được xem. Số liệu tự cập nhật từ Form nộp sản phẩm và Form báo cáo tuần. Web chỉ để xem: giáo viên xem mọi lớp (thầy cập nhật, duyệt trong Google Sheets), lớp trưởng xem sổ của lớp mình.</p>
-      <div class="seg" role="group" aria-label="Vai trò"><button type="button" data-so-role="gv" aria-pressed="${!lt}">👨‍🏫 Giáo viên</button><button type="button" data-so-role="lt" aria-pressed="${lt}">🎖️ Lớp trưởng</button></div>
+      <div class="seg" role="group" aria-label="Vai trò"><button type="button" data-so-role="gv" aria-pressed="${!lt}">Giáo viên</button><button type="button" data-so-role="lt" aria-pressed="${lt}">Lớp trưởng</button></div>
       <form class="so-f" id="soLoginF">
         ${lt ? `<label>Lớp<select class="so-in" name="lop" required>${KHOI.map((k) => `<optgroup label="Khối ${k}">${groups()["k" + k].map((c) => `<option ${c === cls ? "selected" : ""}>${c}</option>`).join("")}</optgroup>`).join("")}</select></label>
                <label>Mã xem của lớp (thầy cấp)<input class="so-in" name="code" autocomplete="off" autocapitalize="characters" maxlength="12" required placeholder="VD: K7M2QX"></label>`
@@ -136,7 +136,7 @@
         ${[1, 2, 3, 4].map((t) => `<div><b>${hs.filter((h) => h.to === t).length}</b><span>Tổ ${t}</span></div>`).join("")}</div>
       ${imp}
       <div class="so-tools"><input class="so-in" id="soQ" type="search" placeholder="🔎 Tìm theo tên hoặc STT" value="${esc(S.q)}" aria-label="Tìm học sinh">${toSeg()}
-        ${isGv() ? `<a class="so-b gold" href="${SO_SHEET}" target="_blank" rel="noopener">📊 Sửa danh sách trong Google Sheets</a>` : ""}${false ? `<button type="button" class="so-b pri" data-so="add">＋ Thêm học sinh</button><button type="button" class="so-b gold" data-so="file">📂 Tải tệp Excel từ máy tính</button><button type="button" class="so-b" data-so="imp">📥 Dán từ Google Sheets</button><input type="file" id="soFile" accept=".xls,.xlsx,.csv" hidden>` : ""}</div>
+        ${isGv() ? `<a class="so-b gold" href="${SO_SHEET}" target="_blank" rel="noopener">Sửa danh sách trong Google Sheets</a>` : ""}${false ? `<button type="button" class="so-b pri" data-so="add">＋ Thêm học sinh</button><button type="button" class="so-b gold" data-so="file">📂 Tải tệp Excel từ máy tính</button><button type="button" class="so-b" data-so="imp">📥 Dán từ Google Sheets</button><input type="file" id="soFile" accept=".xls,.xlsx,.csv" hidden>` : ""}</div>
       ${hs.length ? `<div class="tbox"><table class="tb"><thead><tr><th class="n">STT</th><th>Họ và tên</th><th>Giới tính</th><th>Ngày sinh</th><th>Tổ</th><th>Chức vụ</th><th>Ghi chú</th></tr></thead><tbody>
         ${list.map((h) => `<tr${isBL(h) ? ' style="opacity:.5" title="Bảo lưu – không tính sĩ số, nộp bài, thi đua"' : ""}><td class="n">${h.stt}</td><td class="nm">${esc(h.hoTen)}${isBL(h) ? ' <span class="so-role">Bảo lưu</span>' : ""}</td><td>${esc(h.gioiTinh)}</td><td>${esc(h.ngaySinh)}</td><td>Tổ ${h.to}</td><td>${roleTag(h)}</td><td>${esc(h.ghiChu)}</td>
           ${false ? `<td class="act"><button type="button" class="so-b sm" data-so-edit="${h.id}" aria-label="Sửa ${esc(h.hoTen)}">✏️ Sửa</button></td>` : ""}</tr>`).join("") || `<tr><td colspan="8" class="empty">Không có học sinh phù hợp.</td></tr>`}
