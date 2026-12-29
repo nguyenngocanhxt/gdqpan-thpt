@@ -2054,6 +2054,23 @@ footer.ft .ft-cp{max-width:calc(var(--wmax,1200px) - 40px);margin:30px auto 0;pa
  footer.ft .ft-c{grid-template-columns:1fr;gap:22px}
 }
 </style>
+<!-- THANH DƯỚI NỔI, NÚT TRANG CHỦ TRÒN Ở GIỮA (29/12/2026, theo mẫu thầy gửi) -->
+<style>
+@media (max-width:720px){
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+.nav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;background:#fff!important;border:0!important;border-radius:22px!important;box-shadow:0 10px 30px rgba(22,34,16,.20),0 2px 6px rgba(22,34,16,.08)!important;padding-bottom:0!important}
+.nav .wrap,#nav{padding:0 6px!important;height:64px;align-items:stretch}
+#nav>button:not(.nv-p){background:none!important;color:#8b9384!important;font-size:11.5px!important;font-weight:600!important;padding:0!important;justify-content:center;gap:4px;border-radius:0!important;box-shadow:none!important}
+#nav>button:not(.nv-p) i{color:inherit!important}
+#nav>button:not(.nv-p) i svg{width:23px;height:23px}
+#nav>button:not(.nv-p)[aria-current=page],#nav:has(.nv-p[aria-current=page])>.nv-them{color:#2f4728!important;font-weight:800!important}
+#nav>[data-v=lop]{order:1}#nav>[data-v=thidua]{order:2}#nav>[data-v=home]{order:3}#nav>[data-v=vang]{order:4}#nav>.nv-them{order:5}
+#nav>[data-v=home]{justify-content:flex-end!important;padding-bottom:8px!important;color:#8a6510!important;font-weight:800!important}
+#nav>[data-v=home] i{display:block!important;box-sizing:content-box;width:26px;height:26px;padding:16px;border-radius:50%;background:linear-gradient(150deg,#3d5a33,#1f2f19);color:#f3d27a!important;border:3px solid #fff;box-shadow:0 0 0 2px #c9a13b,0 8px 18px rgba(22,34,16,.35);line-height:0}
+#nav>[data-v=home] i svg{width:26px;height:26px}
+}
+</style>
+<!-- HẾT THANH DƯỚI NỔI -->
 </body>
 </html>
 
