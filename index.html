@@ -510,7 +510,7 @@ body:has(#giao-vien:target) .menu .sub a[href="#giao-vien"],body:has(#hoc-sinh:t
 <div><b>Chuyên mục</b><p><a href="#van-ban">Văn bản pháp lý</a></p><p><a href="#giao-vien">Tài liệu giáo viên</a></p><p><a href="#hoc-sinh">Tài liệu học sinh</a></p><p><a href="#quoc-phong-so">Quốc phòng số</a></p></div>
 <div><b>Kết nối</b><p><a href="#tin-tuc">Tin tức – Sự kiện</a></p><p><a href="#cong-dong">Cộng đồng giáo viên</a></p><p><a href="#hoi-dap">Hỏi đáp, góp ý</a></p><p><a href="/facebook" target="_blank" rel="noopener">Facebook: Học liệu số Giáo dục quốc phòng và an ninh THPT</a></p></div>
 </div>
-<div class="cp">© 2026 GDQP&amp;AN THPT. Cập nhật lần cuối: 25/12/2026.</div>
+<div class="cp">© 2026 GDQP&amp;AN THPT. Cập nhật lần cuối: 29/12/2026.</div>
 </footer>
 <style>
 /* Bản làm đẹp giao diện */
@@ -1048,5 +1048,13 @@ html .h2br b,html body .gh-brand b{font-size:16px!important}
 }
 </style>
 <!-- HẾT MỤC THÊM -->
+<!-- TINH CHỈNH TỔNG THỂ (29/12/2026, thầy: "Tinh chỉnh lại tổng thể thật khoa học"): mở trang con thì hiện từ đầu trang; chân trang cùng tông xanh -->
+<style>
+/* chân trang và thẻ tối cùng tông xanh quân đội của đầu trang (phương án 1) */
+html:not(.nen2) footer.foot,html:not(.nen2) footer.ft{background:#2b4322!important;border-top-color:#c9a64a!important}
+html:not(.nen2) .send{background:linear-gradient(160deg,#3a5830,#2b4322)!important}
+</style>
+<script>(function(){function t(){var h=location.hash.slice(1),e=h&&document.getElementById(h);if(e&&e.classList.contains('pg'))setTimeout(function(){window.scrollTo(0,0)},0)}addEventListener('hashchange',t);if(document.readyState!=='loading')t();else addEventListener('DOMContentLoaded',t)})();</script>
+<!-- HẾT TINH CHỈNH TỔNG THỂ -->
 </body>
 </html>
