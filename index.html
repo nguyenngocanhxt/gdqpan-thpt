@@ -778,7 +778,7 @@ html{color-scheme:light}
 <style>
 /* TINH CHỈNH TRÌNH BÀY TỪNG MỤC (29/12/2026): thẳng hàng, một kiểu nhãn, ít màu đỏ, vừa điện thoại */
 /* 1. Thẳng hàng: mô tả, nút chuyển, chân trang cùng mép với nội dung */
-.lead{margin:-8px 0 22px 0!important;max-width:880px;line-height:1.65}
+.lead{margin:-8px 0 22px 0!important;max-width:920px;line-height:1.65;text-wrap:pretty}
 .sw{margin:-4px 0 16px 0!important}
 .ttl:after{background:var(--line)!important;opacity:1!important;height:1px}
 @media (min-width:761px){.qps .wrap{padding:0 20px}}
@@ -812,13 +812,13 @@ html{color-scheme:light}
 .qh{font-size:13px!important;letter-spacing:.08em!important;color:var(--ol)!important;margin:26px 0 12px!important}
 .qps .qt{align-items:start}
 .qps .tile:after{display:inline-block;justify-self:start;margin-top:4px;padding:5px 12px;border-radius:999px;font-size:12.5px!important;line-height:1.3}
-.t-tn:after{background:#e4eedb!important;color:#2f4a22!important}
-.t-ai:after{background:#f1eee3!important;color:#6b6347!important}
+.qps .tile.t-tn:after{background:#e4eedb!important;color:#2f4a22!important}
+.qps .tile.t-ai:after{background:#f1eee3!important;color:#6b6347!important}
 .qs a,.qn a{color:var(--ol)!important}
 /* các nút số bài trắc nghiệm: nhẹ, đều nhau, không trùng kiểu ô lối tắt */
 .qb .qg{display:flex!important;grid-template-columns:none!important;gap:12px;align-items:flex-start;margin:10px 0}
 .qb .qg>span{flex:0 0 56px;padding-top:9px;font-size:13px;font-weight:700;color:var(--ink2)}
-.qb .qg>div{display:grid!important;grid-template-columns:repeat(auto-fill,40px);gap:6px;flex:1}
+.qb .qg>div{display:grid!important;grid-template-columns:repeat(6,40px);gap:6px;flex:1}
 .qb .qg a{display:flex!important;grid-template-columns:none!important;align-items:center;justify-content:center;width:40px;min-width:0!important;height:38px;padding:0!important;border:1px solid #cfd8c3!important;border-radius:8px!important;background:#fff!important;color:var(--ol)!important;font-size:14.5px;font-weight:700;box-shadow:none!important;transform:none!important;transition:background .15s,color .15s,border-color .15s}
 .qb .qg a:hover{background:var(--ol)!important;border-color:var(--ol)!important;color:#fff!important}
 .qb .qg a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
