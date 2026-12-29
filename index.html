@@ -1011,7 +1011,7 @@ a.nw:after{content:'';width:16px;height:16px;flex:0 0 auto;background:var(--i-ch
 /* 5. Tài liệu giáo viên và Cộng đồng: thẻ có ô biểu tượng, liên kết là dòng có mũi tên */
 #giao-vien .xq{padding:16px!important;border-left:3px solid var(--gd)!important}
 #giao-vien .xq p{font-size:14px!important;line-height:1.55!important;margin:0 0 14px!important}
-#giao-vien .xqbs{flex-direction:column;gap:10px!important}
+#giao-vien .xqbs{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
 #giao-vien .xq a.xqb{display:block!important;width:100%;box-sizing:border-box;white-space:normal!important;text-align:center;padding:13px 16px!important;border-radius:12px!important;font-size:15px!important;background:#fff!important;color:var(--g)!important;border:1.5px solid var(--g)!important}
 #giao-vien .xq a.xqb.xqd{background:var(--rd)!important;color:#fff!important;border-color:var(--rd)!important}
 .g3{gap:12px!important}
@@ -1059,7 +1059,10 @@ a.hsa span{color:var(--g)!important;font-weight:700!important}
 .qps a.rs.tt em{background:#f6ecd2!important;color:#7a5a10!important}
 .qps .rn{font-size:13px!important;color:var(--mu)!important}
 .qps .qf,.qps .kn{font-size:13px!important;line-height:1.55!important;color:var(--mu)!important}
-/* 8. Hỏi đáp */
+/* 8. Bảng Mục khác: ô biểu tượng sáng như các mục */
+.sheet a i{background:var(--gL)!important;color:var(--g)!important;box-shadow:none!important}
+.sheet a i svg *{stroke:var(--g)!important}
+/* 9. Hỏi đáp */
 .fq details{padding:15px 16px!important}
 .fq summary{font-size:15px!important;font-weight:600!important;line-height:1.4}
 .fq summary:after{content:'';width:16px;height:16px;flex:0 0 auto;background:var(--i-chev) center/16px no-repeat;content:''!important;transition:transform .2s;margin-top:2px}
