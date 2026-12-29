@@ -2241,6 +2241,7 @@ html.nen2 body .nav #nav>button[aria-current=page]{color:#1d2b16!important;backg
 
 </style>
 <!-- HẾT THỬ NỀN -->
+
 <!-- MỤC THÊM VÀ ĐẦU TRANG ĐIỆN THOẠI (29/12/2026, thầy: "Phần thêm này không ổn, thiết kế lại"; ?dau=1 bỏ dòng phụ, ?dau=2 chỉ logo trên điện thoại để thầy chọn) -->
 <script>(function(){var m=/[?&]dau=([12])/.exec(location.search);if(m)document.documentElement.classList.add('dau'+m[1])})();</script>
 <style>
@@ -2253,19 +2254,19 @@ html.dau2 .h2br span,html.dau2 body .gh-brand>div{display:none!important}
 @media (max-width:720px){
 /* mục Thêm: thẻ trắng rõ ràng nổi trên thanh dưới, có nền mờ phía sau */
 #nav.mo::before{content:'';position:fixed;left:0;right:0;top:0;bottom:calc(62px + env(safe-area-inset-bottom));background:rgba(10,16,7,.5);pointer-events:none}
-#nav.mo>button.nv-p{position:absolute!important;left:12px!important;right:12px!important;width:auto!important;height:58px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;padding:0 16px!important;background:#fff!important;color:#1d2b16!important;font-size:15.5px!important;font-weight:700!important;border-radius:0!important;border:0!important;border-top:1px solid #eceee6!important;box-shadow:none!important;z-index:6}
-#nav.mo>button.nv-p i{display:flex!important;align-items:center;justify-content:center;width:38px!important;height:38px!important;border-radius:11px!important;background:linear-gradient(135deg,#3d5a30,#2a4221)!important;color:#ecc96c!important;flex:none}
-#nav.mo>button.nv-p i svg{width:21px!important;height:21px!important}
-#nav.mo>button.nv-p .lf{display:inline!important;position:static!important;width:auto!important;height:auto!important;clip:auto!important;color:inherit!important}
-#nav.mo>button.nv-p .ls{display:none!important}
-#nav.mo>button.nv-p::after{content:'›';margin-left:auto;color:#8a9383;font-size:22px;font-weight:400}
-#nav.mo>button.nv-p::before{display:none!important}
-#nav.mo>button.nv-p[data-v=hd]{bottom:calc(100% + 12px)!important;border-radius:0 0 16px 16px!important}
-#nav.mo>button.nv-p[data-v=lich]{bottom:calc(100% + 70px)!important}
-#nav.mo>button.nv-p[data-v=so]{bottom:calc(100% + 128px)!important}
-#nav.mo>button.nv-tl{bottom:calc(100% + 186px)!important;border-radius:16px 16px 0 0!important;border-top:0!important;color:#6f7868!important}
-#nav.mo>button.nv-p[aria-current=page]{background:#f3f6ee!important;color:#24361c!important}
-#nav.mo>button.nv-p[aria-current=page] .lf::after{content:' · đang mở';font-weight:600;color:#9a7414;font-size:13px}
+html body #nav.mo>button.nv-p{position:absolute!important;left:12px!important;right:12px!important;width:auto!important;height:58px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;padding:0 16px!important;background:#fff!important;color:#1d2b16!important;opacity:1!important;font-size:15.5px!important;font-weight:700!important;border-radius:0!important;border:0!important;border-top:1px solid #eceee6!important;box-shadow:none!important;z-index:6}
+html body #nav.mo>button.nv-p i{display:flex!important;align-items:center;justify-content:center;width:38px!important;height:38px!important;border-radius:11px!important;background:linear-gradient(135deg,#3d5a30,#2a4221)!important;color:#ecc96c!important;flex:none}
+html body #nav.mo>button.nv-p i svg{width:21px!important;height:21px!important}
+html body #nav.mo>button.nv-p .lf{display:inline!important;position:static!important;width:auto!important;height:auto!important;clip:auto!important;color:#1d2b16!important;opacity:1!important}
+html body #nav.mo>button.nv-p .ls{display:none!important}
+html body #nav.mo>button.nv-p::after{content:'›';margin-left:auto;color:#8a9383;font-size:22px;font-weight:400}
+html body #nav.mo>button.nv-p::before{display:none!important}
+html body #nav.mo>button.nv-p[data-v=hd]{bottom:calc(100% + 12px)!important;border-radius:0 0 16px 16px!important}
+html body #nav.mo>button.nv-p[data-v=lich]{bottom:calc(100% + 70px)!important}
+html body #nav.mo>button.nv-p[data-v=so]{bottom:calc(100% + 128px)!important}
+html body #nav.mo>button.nv-tl{bottom:calc(100% + 186px)!important;border-radius:16px 16px 0 0!important;border-top:0!important}
+html body #nav.mo>button.nv-p[aria-current=page]{background:#f3f6ee!important;color:#24361c!important}
+html body #nav.mo>button.nv-p[aria-current=page] .lf::after{content:' · đang mở';font-weight:600;color:#9a7414;font-size:13px}
 }
 </style>
 <!-- HẾT MỤC THÊM -->
