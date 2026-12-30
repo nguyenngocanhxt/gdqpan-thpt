@@ -1885,7 +1885,7 @@ document.addEventListener("click",e=>{
 renderHome();
 </script>
 <script>
-/* Ô tìm kiếm (23/12/2026): tìm lớp, tuần, bài học, tài liệu, mục của web; không tìm tên học sinh */
+/* Ô tìm kiếm (23/12/2026; sửa 30/12: bỏ qua nút "Thêm" không có nhãn .lf, trước đây làm ô tìm không ra kết quả): tìm lớp, tuần, bài học, tài liệu, mục của web; không tìm tên học sinh */
 (function(){
   const q=$("ghQ"), box=$("ghRes"), wrap=$("ghFind"), tog=$("ghTog"); if(!q) return;
   const nm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();
@@ -1893,7 +1893,7 @@ renderHome();
   let hits=[], cur=-1;
   function items(){
     const out=[], add=(loai,t,s,them,run,uu=0)=>out.push({t,s,run,uu,loai,a:nm(t),b:nm(t+" "+s+" "+them)});
-    document.querySelectorAll("#nav button").forEach(b=>add(0,b.querySelector(".lf").textContent,"Mục trên web",({lop:"nhiệm vụ hạn nộp",vang:"bài hay",so:"lớp trưởng giáo viên",lich:"lịch học",hd:"quy trình giúp"})[b.dataset.v]||"",()=>go(b.dataset.v)));
+    document.querySelectorAll("#nav button[data-v]").forEach(b=>{ const lf=b.querySelector(".lf"); if(lf) add(0,lf.textContent,"Mục trên web",({lop:"nhiệm vụ hạn nộp",vang:"bài hay",so:"lớp trưởng giáo viên",lich:"lịch học",hd:"quy trình giúp"})[b.dataset.v]||"",()=>go(b.dataset.v)); });
     add(0,"Nộp bài & báo cáo","Trong mục Lớp em","form tổ trưởng lớp trưởng",()=>{ setView("nop"); history.replaceState(null,"","#nop-"+cls); });
     add(0,"Trợ lý chuẩn bị bài","Đang tạm dừng","ai chatbot gemini notebook hỏi đáp",()=>tlTamDung());
     document.querySelectorAll(".hd-nav button[data-hd]").forEach(b=>add(0,"Hướng dẫn: "+b.textContent.replace(/^[^\p{L}]+/u,""),"Mục Hướng dẫn","",()=>{ go("hd"); b.click(); }));
