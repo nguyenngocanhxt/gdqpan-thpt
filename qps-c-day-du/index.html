@@ -1455,7 +1455,7 @@ function renderHonor(){
   const ofW=x=>TD.filter(r=>+r.tuan===x), cur=w!=null?ofW(w):[];
   $("bvSub").textContent=[`${cur.length} bài được tuyên dương`,D.lich[w]?`tuần học từ ${dd(D.lich[w])}`:""].filter(Boolean).join(" · ");
   if(w==null){ $("honor").innerHTML='<section class="card"><p class="empty">Bảng vàng sẽ cập nhật sau khi thầy duyệt bài tuyên dương của từng lớp.</p></section>'; return; }
-  const tenNgan=(D.cfg.td_ten||"ngan").toLowerCase()==="ngan", anLink=(D.cfg.td_link||"").toLowerCase()==="an";
+  const tenNgan=(D.cfg.td_ten||"day").toLowerCase()==="ngan"   /* 02/01/2027: thầy muốn hiện đủ họ và tên (mặc định "day"); td_ten=ngan trong cauhinh thì chỉ tên gọi */, anLink=(D.cfg.td_link||"").toLowerCase()==="an";
   const tenHien=t=>{ const p=String(t||"").trim().split(/\s+/); return tenNgan&&p.length>1?p[p.length-1]:String(t||"").trim(); };
   const anDs=String((D.cfg.td_an||"")+" 10A1:16").split(/[\s,;]+/).filter(Boolean).map(v=>v.includes(":")?v.toUpperCase():v);
   const anBai=x=>{ const id=driveId(x.link||""); return anDs.includes(String(x.lop).trim().toUpperCase()+":"+(+x.tuan))||(!!id&&anDs.includes(id)); };
